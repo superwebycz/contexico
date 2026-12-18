@@ -1,0 +1,6 @@
+PURCHASE ORDER
+PO Number: PO-2026-1903
+Supplier: Riverside Logistics Ltd, Company ID: 70412583
+Buyer: Measurement Customer Inc., Company ID: 87654321
+Items: warehouse shelving, 14 units
+Total: 5 600.00 EUR

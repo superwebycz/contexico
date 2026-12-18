@@ -1,0 +1,12 @@
+{
+  "language": "cs",
+  "note": "špatně přečtený sken – hodnoty s chybami OCR",
+  "document_type_code": "faktura",
+  "department": "Finanční",
+  "fields": {
+    "invoice_number": "FV-2O26-0777"
+  },
+  "summary_keywords": [
+    "faktur"
+  ]
+}

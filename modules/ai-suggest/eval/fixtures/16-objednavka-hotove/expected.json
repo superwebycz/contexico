@@ -1,0 +1,17 @@
+{
+  "language": "cs",
+  "note": "objednávka v jedné větě",
+  "document_type_code": "objednavka",
+  "department": "Obchodní",
+  "fields": {
+    "order_number": "2026/18",
+    "order_total": {
+      "value": 2400,
+      "currency": "CZK"
+    },
+    "payment": "Hotově"
+  },
+  "summary_keywords": [
+    "objednáv"
+  ]
+}

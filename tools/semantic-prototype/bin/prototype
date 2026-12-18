@@ -1,0 +1,15 @@
+#!/usr/bin/env php
+<?php
+
+use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Support\Facades\DB;
+use SemanticPrototype\Cli;
+use SemanticPrototype\ReadOnlySession;
+
+$root = dirname(__DIR__, 3);
+require $root.'/vendor/autoload.php';
+$app = require $root.'/bootstrap/app.php';
+$app->make(Kernel::class)->bootstrap();
+ReadOnlySession::enforce(DB::connection()->getPdo());
+
+exit((new Cli($root.'/storage/prototype', STDOUT))->run(array_slice($argv, 1)));

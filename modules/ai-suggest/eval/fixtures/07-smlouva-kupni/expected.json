@@ -1,0 +1,16 @@
+{
+  "language": "cs",
+  "note": "kupní smlouva",
+  "document_type_code": "smlouva",
+  "department": "Obchodní",
+  "fields": {
+    "contract_number": "KS-2026-0042",
+    "price": {
+      "value": 150000,
+      "currency": "CZK"
+    }
+  },
+  "summary_keywords": [
+    "kupní"
+  ]
+}

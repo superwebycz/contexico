@@ -1,0 +1,9 @@
+Faktura – daňový doklad
+Číslo faktury: FV-2026-1050
+Dodavatel: Gama servis spol. s r.o.
+IČO: 24681357
+Vaše objednávka č.: 20261101
+Číslo objednávky: 2026
+Číslo smlouvy: 555
+Datum vystavení: 15. 10. 2026
+Celkem k úhradě: 1 210,00 Kč

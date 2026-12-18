@@ -1,0 +1,8 @@
+INVOICE
+Invoice No.: INV-2026-1042
+Northwind Components Ltd.
+Your PO number:
+PO-2026-1102
+Contract No.: CTR-2026-0311
+Invoice date: 2026-10-13
+Total due: 8 400.00 EUR

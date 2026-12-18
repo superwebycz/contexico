@@ -1,0 +1,13 @@
+{
+  "manifest_version": 1,
+  "id": "suggest-demo",
+  "name": "Suggest demo",
+  "version": "1.0.0",
+  "description": "Reads the text of new inbox items and suggests a document type by a keyword.",
+  "author": "Contexico",
+  "license": "MIT",
+  "requires": { "contexico": ">=0.9.0" },
+  "scopes": ["catalog:read", "inbox:read", "inbox:text", "inbox:suggest"],
+  "events": ["inbox.item_text_ready"],
+  "webhook_url": "http://127.0.0.1:9202/hook"
+}

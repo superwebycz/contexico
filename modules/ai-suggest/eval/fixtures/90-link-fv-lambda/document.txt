@@ -1,0 +1,7 @@
+Faktura – daňový doklad
+Číslo faktury: FV-2026-1910
+Odběratel: Měřicí odběratel a.s., IČO: 87654321, DIČ: CZ87654321
+Dodavatel: Lambda Facility s.r.o.
+Číslo objednávky: OBJ-2026-1908
+Revize hasicích přístrojů – duben 2026
+Celkem k úhradě: 8 712,00 Kč

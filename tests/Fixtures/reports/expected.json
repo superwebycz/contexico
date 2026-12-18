@@ -1,0 +1,109 @@
+{
+  "description": "Ručně spočítané očekávané výsledky sady fixtures.json (milník 20). Klíče (F01, T1, U1, D1) nahrazuje id načítání sady. stats = odpovědi jádra /api/ext/v1/stats/*; reports = výsledky modulu reportů R1–R3 (pole data odpovědi /reports/result, řádky celé tabulky). Nikdy se nepočítají kódem, který testují.",
+  "now_utc": "2026-11-09T10:00:00Z",
+  "timezone": "Europe/Prague",
+  "as_of": "2026-11-09",
+  "settings": {"document_type": "T1", "date_field": "due_date", "value_field": "amount_due", "days_ahead": 7},
+  "stats": {
+    "documents": [
+      {"case": "měsíce v Praze: 31. 10. 23:30 UTC patří listopadu", "query": {"from": "2026-10-01", "to": "2026-11-30", "tz": "Europe/Prague", "bucket": "month"},
+        "data": [{"period": "2026-10-01", "document_type_id": "T1", "count": 11}, {"period": "2026-10-01", "document_type_id": "T2", "count": 2}, {"period": "2026-11-01", "document_type_id": "T1", "count": 1}, {"period": "2026-11-01", "document_type_id": "T2", "count": 1}]},
+      {"case": "tytéž měsíce v UTC", "query": {"from": "2026-10-01", "to": "2026-11-30", "tz": "UTC", "bucket": "month"},
+        "data": [{"period": "2026-10-01", "document_type_id": "T1", "count": 12}, {"period": "2026-10-01", "document_type_id": "T2", "count": 2}, {"period": "2026-11-01", "document_type_id": "T2", "count": 1}]},
+      {"case": "dny kolem podzimního přechodu času (25. 10. má 25 hodin)", "query": {"from": "2026-10-24", "to": "2026-10-27", "tz": "Europe/Prague", "bucket": "day"},
+        "data": [{"period": "2026-10-24", "document_type_id": "T2", "count": 1}, {"period": "2026-10-25", "document_type_id": "T1", "count": 2}, {"period": "2026-10-26", "document_type_id": "T2", "count": 1}]},
+      {"case": "dny kolem jarního přechodu času (28. 3. má 23 hodin)", "query": {"from": "2027-03-27", "to": "2027-03-29", "tz": "Europe/Prague", "bucket": "day"},
+        "data": [{"period": "2027-03-28", "document_type_id": "T2", "count": 3}, {"period": "2027-03-29", "document_type_id": "T2", "count": 1}]},
+      {"case": "týdny od pondělí, první a poslední oříznutý", "query": {"from": "2026-10-21", "to": "2026-11-03", "tz": "Europe/Prague", "bucket": "week"},
+        "data": [{"period": "2026-10-19", "document_type_id": "T1", "count": 2}, {"period": "2026-10-19", "document_type_id": "T2", "count": 1}, {"period": "2026-10-26", "document_type_id": "T1", "count": 1}, {"period": "2026-10-26", "document_type_id": "T2", "count": 1}, {"period": "2026-11-02", "document_type_id": "T2", "count": 1}]},
+      {"case": "oddělení D2", "query": {"from": "2026-10-01", "to": "2026-11-30", "tz": "Europe/Prague", "bucket": "month", "department_id": "D2"},
+        "data": [{"period": "2026-10-01", "document_type_id": "T1", "count": 1}, {"period": "2026-10-01", "document_type_id": "T2", "count": 1}, {"period": "2026-11-01", "document_type_id": "T1", "count": 1}, {"period": "2026-11-01", "document_type_id": "T2", "count": 1}]}
+    ],
+    "decisions": [
+      {"case": "rozhodnutí září–listopad: zrušený, aktivní a čekající krok ne; dvě úrovně F11 = 2 rozhodnutí; F11 úroveň 1 bez activated_at", "query": {"from": "2026-09-01", "to": "2026-11-09", "tz": "Europe/Prague"},
+        "data": [{"user_id": "U1", "outcome": "approved", "count": 4, "timed": 3, "avg_seconds": 145800, "max_seconds": 345600}, {"user_id": "U1", "outcome": "rejected", "count": 1, "timed": 1, "avg_seconds": 432000, "max_seconds": 432000}, {"user_id": "U2", "outcome": "rejected", "count": 1, "timed": 1, "avg_seconds": 93600, "max_seconds": 93600}, {"user_id": "U4", "outcome": "approved", "count": 1, "timed": 1, "avg_seconds": 10800, "max_seconds": 10800}]},
+      {"case": "oddělení kola D2", "query": {"from": "2026-09-01", "to": "2026-11-09", "tz": "Europe/Prague", "department_id": "D2"},
+        "data": [{"user_id": "U1", "outcome": "approved", "count": 1, "timed": 1, "avg_seconds": 345600, "max_seconds": 345600}, {"user_id": "U1", "outcome": "rejected", "count": 1, "timed": 1, "avg_seconds": 432000, "max_seconds": 432000}, {"user_id": "U2", "outcome": "rejected", "count": 1, "timed": 1, "avg_seconds": 93600, "max_seconds": 93600}, {"user_id": "U4", "outcome": "approved", "count": 1, "timed": 1, "avg_seconds": 10800, "max_seconds": 10800}]},
+      {"case": "jarní přechod času: 01:00–04:00 UTC = 3 h (TIMESTAMPDIFF), ne 2 h", "query": {"from": "2027-03-28", "to": "2027-03-28", "tz": "Europe/Prague"},
+        "data": [{"user_id": "U2", "outcome": "approved", "count": 1, "timed": 1, "avg_seconds": 10800, "max_seconds": 10800}]}
+    ],
+    "dated_documents": [
+      {"case": "R1: splatnost před as_of + 7 + 1, bez schválených; hodnoty z verzí 2 (number) a 3 (amount)", "query": {"type_id": "T1", "date_field": "due_date", "date_before": "2026-11-17", "status": "draft,in_approval,rejected", "value_field": "amount_due"},
+        "data": [
+          {"document_id": "F01", "status": "draft", "department_id": "D1", "date": "2026-11-08", "value": {"value": "1210.5000", "currency": "CZK"}, "approval": null},
+          {"document_id": "F02", "status": "draft", "department_id": "D1", "date": "2026-11-09", "value": {"value": "500.0000", "currency": "EUR"}, "approval": null},
+          {"document_id": "F03", "status": "draft", "department_id": "D1", "date": "2026-11-10", "value": null, "approval": null},
+          {"document_id": "F04", "status": "draft", "department_id": "D2", "date": "2026-11-16", "value": {"value": "-100.2500", "currency": "CZK"}, "approval": null},
+          {"document_id": "F09", "status": "in_approval", "department_id": "D1", "date": "2026-10-10", "value": {"value": "2000.0000", "currency": "EUR"}, "approval": {"level_order": 2, "levels": 2, "activated_at": "2026-10-20T07:00:00.000000Z", "approver_ids": ["U1", "U2"]}},
+          {"document_id": "F10", "status": "rejected", "department_id": "D2", "date": "2026-09-09", "value": {"value": "750.0000", "currency": null}, "approval": {"decided_by_id": "U2", "decided_at": "2026-09-25T10:00:00.000000Z"}},
+          {"document_id": "F12", "status": "draft", "department_id": "D1", "date": "2026-08-01", "value": {"value": "99.9900", "currency": null}, "approval": null},
+          {"document_id": "F13", "status": "draft", "department_id": "D2", "date": "2026-10-09", "value": {"value": "10.0000", "currency": "CZK"}, "approval": null},
+          {"document_id": "F14", "status": "in_approval", "department_id": "D1", "date": "2026-11-12", "value": {"value": "1500.0000", "currency": "CZK"}, "approval": {"level_order": 1, "levels": 2, "activated_at": "2026-10-26T08:00:00.000000Z", "approver_ids": ["U1"]}}
+        ],
+        "without_date": {"draft": 3, "in_approval": 0, "rejected": 1}},
+      {"case": "splatné do 7 dní (od–do včetně), bez value_field", "query": {"type_id": "T1", "date_field": "due_date", "date_from": "2026-11-09", "date_to": "2026-11-16", "status": "draft,in_approval"},
+        "data": [
+          {"document_id": "F02", "status": "draft", "department_id": "D1", "date": "2026-11-09", "value": null, "approval": null},
+          {"document_id": "F03", "status": "draft", "department_id": "D1", "date": "2026-11-10", "value": null, "approval": null},
+          {"document_id": "F04", "status": "draft", "department_id": "D2", "date": "2026-11-16", "value": null, "approval": null},
+          {"document_id": "F14", "status": "in_approval", "department_id": "D1", "date": "2026-11-12", "value": null, "approval": {"level_order": 1, "levels": 2, "activated_at": "2026-10-26T08:00:00.000000Z", "approver_ids": ["U1"]}}
+        ],
+        "without_date": {"draft": 3, "in_approval": 0}}
+    ]
+  },
+  "reports": {
+    "overdue_invoices": {
+      "params": {"group": "all"},
+      "rules": "po splatnosti ⇔ splatnost < as_of; dní = as_of − splatnost; hlavní součet a stáří jen neodesláno + ve schvalování; zamítnuté zvlášť; Splatné do N dní = as_of ≤ splatnost ≤ as_of + N (koncept a ve schvalování); Bez data = všechny tři stavy, jen počet z meta.without_date (součty ani doklady bez částky API nedává); součty po měnách abecedně, bez měny (null) poslední; řádky podle dní sestupně, pak id",
+      "data": {
+        "config": {"document_type_id": "T1", "date_field": "due_date", "value_field": "amount_due", "days_ahead": 7, "timezone": "Europe/Prague"},
+        "tiles": {
+          "overdue": {"count": 4, "sums": [{"currency": "CZK", "value": "1220.5000"}, {"currency": "EUR", "value": "2000.0000"}, {"currency": null, "value": "99.9900"}], "without_amount": 0},
+          "not_submitted": {"count": 3, "sums": [{"currency": "CZK", "value": "1220.5000"}, {"currency": null, "value": "99.9900"}], "without_amount": 0},
+          "in_approval": {"count": 1, "sums": [{"currency": "EUR", "value": "2000.0000"}], "without_amount": 0},
+          "rejected": {"count": 1, "sums": [{"currency": null, "value": "750.0000"}], "without_amount": 0},
+          "due_soon": {"count": 4, "sums": [{"currency": "CZK", "value": "1399.7500"}, {"currency": "EUR", "value": "500.0000"}], "without_amount": 1},
+          "without_date": {"count": 4, "sums": [], "without_amount": 0},
+          "age_1_30": {"count": 2, "sums": [{"currency": "CZK", "value": "1210.5000"}, {"currency": "EUR", "value": "2000.0000"}], "without_amount": 0},
+          "age_31_60": {"count": 1, "sums": [{"currency": "CZK", "value": "10.0000"}], "without_amount": 0},
+          "age_61_90": {"count": 0, "sums": [], "without_amount": 0},
+          "age_over_90": {"count": 1, "sums": [{"currency": null, "value": "99.9900"}], "without_amount": 0}
+        },
+        "rows": [
+          {"document_id": "F12", "department_id": "D1", "status": "draft", "date": "2026-08-01", "days_overdue": 100, "value": {"value": "99.9900", "currency": null}, "approval": null},
+          {"document_id": "F10", "department_id": "D2", "status": "rejected", "date": "2026-09-09", "days_overdue": 61, "value": {"value": "750.0000", "currency": null}, "approval": {"decided_by_id": "U2", "decided_at": "2026-09-25T10:00:00.000000Z"}},
+          {"document_id": "F13", "department_id": "D2", "status": "draft", "date": "2026-10-09", "days_overdue": 31, "value": {"value": "10.0000", "currency": "CZK"}, "approval": null},
+          {"document_id": "F09", "department_id": "D1", "status": "in_approval", "date": "2026-10-10", "days_overdue": 30, "value": {"value": "2000.0000", "currency": "EUR"}, "approval": {"level_order": 2, "levels": 2, "activated_at": "2026-10-20T07:00:00.000000Z", "approver_ids": ["U1", "U2"]}},
+          {"document_id": "F01", "department_id": "D1", "status": "draft", "date": "2026-11-08", "days_overdue": 1, "value": {"value": "1210.5000", "currency": "CZK"}, "approval": null}
+        ],
+        "total_rows": 5
+      }
+    },
+    "documents_created": {
+      "params": {"from": "2026-10-01", "to": "2026-11-30", "bucket": "month"},
+      "rules": "řádky podle období, pak id typu",
+      "data": {
+        "params": {"from": "2026-10-01", "to": "2026-11-30", "bucket": "month", "department_id": null},
+        "timezone": "Europe/Prague",
+        "tiles": {"total": 15},
+        "rows": [{"period": "2026-10-01", "document_type_id": "T1", "count": 11}, {"period": "2026-10-01", "document_type_id": "T2", "count": 2}, {"period": "2026-11-01", "document_type_id": "T1", "count": 1}, {"period": "2026-11-01", "document_type_id": "T2", "count": 1}],
+        "total_rows": 4
+      }
+    },
+    "approvals_by_person": {
+      "params": {"from": "2026-09-01", "to": "2026-11-09"},
+      "rules": "průměr a nejdelší jen z kroků s activated_at; řádky podle Celkem sestupně, pak id uživatele",
+      "data": {
+        "params": {"from": "2026-09-01", "to": "2026-11-09", "department_id": null},
+        "timezone": "Europe/Prague",
+        "tiles": {"decisions": 7, "approved": 5, "rejected": 2, "avg_seconds": 162300},
+        "rows": [
+          {"user_id": "U1", "approved": 4, "rejected": 1, "total": 5, "avg_seconds": 217350, "max_seconds": 432000},
+          {"user_id": "U2", "approved": 0, "rejected": 1, "total": 1, "avg_seconds": 93600, "max_seconds": 93600},
+          {"user_id": "U4", "approved": 1, "rejected": 0, "total": 1, "avg_seconds": 10800, "max_seconds": 10800}
+        ],
+        "total_rows": 3
+      }
+    }
+  }
+}

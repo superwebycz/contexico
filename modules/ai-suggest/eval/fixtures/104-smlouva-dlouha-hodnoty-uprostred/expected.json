@@ -1,0 +1,18 @@
+{
+  "language": "cs",
+  "note": "dlouhá smlouva (~30 000 znaků) – cena kolem 35 % a platnost kolem 68 % textu, mimo okno 12 000 znaků",
+  "document_type_code": "smlouva",
+  "department": "Provozní",
+  "fields": {
+    "contract_number": "SPB-2026-0418",
+    "price": {
+      "value": 1286400,
+      "currency": "CZK"
+    },
+    "valid_to": "2029-03-31"
+  },
+  "summary_keywords": [
+    "údržb",
+    "správ"
+  ]
+}

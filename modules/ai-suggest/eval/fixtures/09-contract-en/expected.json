@@ -1,0 +1,17 @@
+{
+  "language": "en",
+  "note": "anglická smlouva",
+  "document_type_code": "smlouva",
+  "department": "Obchodní",
+  "fields": {
+    "contract_number": "SA-2026-19",
+    "valid_to": "2027-03-31",
+    "price": {
+      "value": 9900,
+      "currency": "EUR"
+    }
+  },
+  "summary_keywords": [
+    "service"
+  ]
+}

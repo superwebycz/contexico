@@ -1,0 +1,15 @@
+{
+    "language": "cs",
+    "note": "propojení (milník 18): Faktura FV-2026-1051 Gama",
+    "document_type_code": "faktura",
+    "department": "Finanční",
+    "fields": {},
+    "references": [],
+    "tolerated": [
+        {
+            "type_code": "objednavka",
+            "number": "24681357"
+        }
+    ],
+    "relations": []
+}

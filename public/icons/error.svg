@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<!-- Material Icons by Google (font MaterialIcons-Regular of 2016-02-08), Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0 -
+     https://github.com/google/material-design-icons. The "error" glyph of public/icons/material.svg, unchanged, as a file for
+     the CSS mask of error messages (milestone 17, part G). -->
+<path transform="matrix(1 0 0 -1 0 512)" d="M277 235v128h-42v-128h42zM277 149v43h-42v-43h42zM256 469c118 0 213 -95 213 -213s-95 -213 -213 -213s-213 95 -213 213s95 213 213 213z"/>
+</svg>

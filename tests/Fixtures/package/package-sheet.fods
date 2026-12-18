@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+ xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"
+ xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+ xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+ xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
+ xmlns:dc="http://purl.org/dc/elements/1.1/"
+ xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0"
+ xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0"
+ xmlns:of="urn:oasis:names:tc:opendocument:xmlns:of:1.2"
+ xmlns:calcext="urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0"
+ office:version="1.3" office:mimetype="application/vnd.oasis.opendocument.spreadsheet">
+ <office:meta>
+  <meta:initial-creator>Contexico Fixtures</meta:initial-creator>
+  <dc:creator>Contexico Fixtures</dc:creator>
+  <dc:title>Package sheet fixture</dc:title>
+  <meta:creation-date>2026-10-17T09:00:00</meta:creation-date>
+  <dc:date>2026-10-17T09:00:00</dc:date>
+ </office:meta>
+ <office:styles>
+  <style:default-style style:family="table-cell">
+   <style:text-properties fo:language="cs" fo:country="CZ"/>
+  </style:default-style>
+  <style:style style:name="Default" style:family="table-cell"/>
+ </office:styles>
+ <office:automatic-styles>
+  <number:date-style style:name="N1">
+   <number:day/><number:text>.</number:text><number:month/><number:text>.</number:text><number:year number:style="long"/>
+  </number:date-style>
+  <number:time-style style:name="N2">
+   <number:hours number:style="long"/><number:text>:</number:text><number:minutes number:style="long"/>
+  </number:time-style>
+  <number:time-style style:name="N3" number:truncate-on-overflow="false">
+   <number:hours number:style="long"/><number:text>:</number:text><number:minutes number:style="long"/>
+  </number:time-style>
+  <number:currency-style style:name="N4">
+   <number:number number:decimal-places="2" number:min-decimal-places="2" number:min-integer-digits="1" number:grouping="true"/>
+   <number:text> </number:text>
+   <number:currency-symbol number:language="cs" number:country="CZ">Kč</number:currency-symbol>
+  </number:currency-style>
+  <number:date-style style:name="N5">
+   <number:day/><number:text>.</number:text><number:month/><number:text>.</number:text><number:year number:style="long"/>
+   <number:text> </number:text>
+   <number:hours number:style="long"/><number:text>:</number:text><number:minutes number:style="long"/>
+  </number:date-style>
+  <number:number-style style:name="N6">
+   <number:number number:decimal-places="0" number:min-decimal-places="0" number:min-integer-digits="8"/>
+  </number:number-style>
+  <style:style style:name="ta1" style:family="table"><style:table-properties table:display="true"/></style:style>
+  <style:style style:name="ta2" style:family="table"><style:table-properties table:display="false"/></style:style>
+  <style:style style:name="ce1" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N1"/>
+  <style:style style:name="ce2" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N2"/>
+  <style:style style:name="ce3" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N3"/>
+  <style:style style:name="ce4" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N4"/>
+  <style:style style:name="ce5" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N5"/>
+  <style:style style:name="ce6" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N6"/>
+ </office:automatic-styles>
+ <office:body>
+  <office:spreadsheet>
+   <table:table table:name="Přehled" table:style-name="ta1">
+    <table:table-column table:number-columns-repeated="10"/>
+    <table:table-row>
+     <table:table-cell office:value-type="string"><text:p>Dodavatel</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>IČO</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>DIČ</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>Datum</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>Čas</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>Trvání</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>Částka</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>Dvojnásobek</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>Datum a čas</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>Popis</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell office:value-type="string"><office:annotation><dc:creator>Fixture Reviewer</dc:creator><dc:date>2026-10-17T10:00:00</dc:date><text:p>Komentář buňky poznamkovec</text:p></office:annotation><text:p>Kalcitovna s.r.o.</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>12345670</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>CZ12345670</text:p></table:table-cell>
+     <table:table-cell table:style-name="ce1" office:value-type="date" office:date-value="2026-10-17"><text:p>17.10.2026</text:p></table:table-cell>
+     <table:table-cell table:style-name="ce2" office:value-type="time" office:time-value="PT14H30M00S"><text:p>14:30</text:p></table:table-cell>
+     <table:table-cell table:style-name="ce3" office:value-type="time" office:time-value="PT26H30M00S"><text:p>26:30</text:p></table:table-cell>
+     <table:table-cell table:style-name="ce4" office:value-type="currency" office:currency="CZK" office:value="1250.5"><text:p>1 250,50 Kč</text:p></table:table-cell>
+     <table:table-cell table:style-name="ce4" table:formula="of:=[.G2]*2" office:value-type="currency" office:currency="CZK" office:value="2501"><text:p>2 501,00 Kč</text:p></table:table-cell>
+     <table:table-cell table:style-name="ce5" office:value-type="date" office:date-value="2026-10-17T14:30:00"><text:p>17.10.2026 14:30</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>Česky jalovcovka</text:p><text:p>English quillfeather</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell office:value-type="string"><text:p>IČO jako číslo</text:p></table:table-cell>
+     <table:table-cell table:style-name="ce6" office:value-type="float" office:value="1234567"><text:p>01234567</text:p></table:table-cell>
+     <table:table-cell office:value-type="boolean" office:boolean-value="true"><text:p>PRAVDA</text:p></table:table-cell>
+     <table:table-cell table:formula="of:=NA()" office:value-type="string" office:string-value="" calcext:value-type="error"><text:p>#N/A</text:p></table:table-cell>
+     <table:table-cell/>
+     <table:table-cell office:value-type="float" office:value="42"><text:p>42</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>Invoice line</text:p></table:table-cell>
+     <table:table-cell table:number-columns-repeated="3"/>
+    </table:table-row>
+   </table:table>
+   <table:table table:name="Sklad vlnovka" table:style-name="ta1">
+    <table:table-column table:number-columns-repeated="2"/>
+    <table:table-row>
+     <table:table-cell office:value-type="string"><text:p>Zásoba</text:p></table:table-cell>
+     <table:table-cell office:value-type="string"><text:p>jantarek</text:p></table:table-cell>
+    </table:table-row>
+    <table:table-row>
+     <table:table-cell office:value-type="string"><text:p>Stock</text:p></table:table-cell>
+     <table:table-cell office:value-type="float" office:value="125"><text:p>125</text:p></table:table-cell>
+    </table:table-row>
+   </table:table>
+   <table:table table:name="Skryto" table:style-name="ta2">
+    <table:table-column/>
+    <table:table-row>
+     <table:table-cell office:value-type="string"><text:p>Skrytý list skrytovka</text:p></table:table-cell>
+    </table:table-row>
+   </table:table>
+  </office:spreadsheet>
+ </office:body>
+</office:document>

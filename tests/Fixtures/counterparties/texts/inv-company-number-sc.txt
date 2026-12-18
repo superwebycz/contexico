@@ -1,0 +1,8 @@
+INVOICE
+Invoice No.: INV-2026-2209
+Glenmorrow Print Ltd, Company Number: SC123456
+Registered in Scotland
+CRN: 12345678
+Bill to: Měřicí odběratel a.s.
+Printing of 500 product brochures
+Total due: 1 150.00 GBP

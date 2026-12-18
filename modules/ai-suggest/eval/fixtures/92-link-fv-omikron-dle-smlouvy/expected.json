@@ -1,0 +1,14 @@
+{
+    "language": "cs",
+    "note": "propojení (milník 19): Faktura FV-2026-1921 Nábytek Omikron",
+    "document_type_code": "faktura",
+    "department": "Finanční",
+    "fields": {},
+    "references": [],
+    "relations": [
+        {
+            "type_code": "smlouva",
+            "quote": "dle smlouvy ze dne 15. 6. 2026"
+        }
+    ]
+}

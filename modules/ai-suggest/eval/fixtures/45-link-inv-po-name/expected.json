@@ -1,0 +1,14 @@
+{
+    "language": "en",
+    "note": "propojení (milník 18): Invoice INV-2026-1047 Brightline",
+    "document_type_code": "faktura",
+    "department": "Finanční",
+    "fields": {},
+    "references": [
+        {
+            "type_code": "objednavka",
+            "number": "PO-2026-1103"
+        }
+    ],
+    "relations": []
+}

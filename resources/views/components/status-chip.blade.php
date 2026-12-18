@@ -1,0 +1,2 @@
+@props(['status', 'label'])
+<span {{ $attributes->merge(['class' => 'chip status-chip']) }} :data-status="{{ $status }}"><svg class="icon" aria-hidden="true" focusable="false"><use :href="$dms.icon($dms.statusIcon({{ $status }}))"></use></svg><span x-text="{{ $label }}" :title="{{ $label }}"></span></span>

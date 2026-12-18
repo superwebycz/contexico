@@ -1,0 +1,7 @@
+INVOICE
+Invoice No.: INV-2026-2219
+Bluegate Freight Inc.
+Federal Tax ID: 123456789
+Bill to: Měřicí odběratel a.s.
+Freight Portland – Hamburg, 1 container
+Total due: 4 150.00 USD

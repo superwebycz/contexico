@@ -1,0 +1,10 @@
+FAKTURA – DAŇOVÝ DOKLAD
+Číslo faktury: FV-2026-1901
+Odběratel:Dodavatel:
+Měřicí odběratel a.s.Nábytek Omikron s.r.o.
+IČO: 87654321IČO: 61835297
+DIČ: CZ87654321DIČ: CZ61835297
+Číslo objednávky: OBJ-2026-1901
+Dodávka 10 ks kancelářská židle Komfort
+Datum vystavení: 9. 3. 2026
+Celkem k úhradě: 38 720,00 Kč

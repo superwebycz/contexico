@@ -1,0 +1,17 @@
+{
+  "language": "cs",
+  "note": "velmi dlouhý text – částka až na konci",
+  "document_type_code": "faktura",
+  "department": "Finanční",
+  "fields": {
+    "invoice_number": "FV-2026-3003",
+    "due_date": "2026-10-25",
+    "amount_total": {
+      "value": 4504500,
+      "currency": "CZK"
+    }
+  },
+  "summary_keywords": [
+    "faktur"
+  ]
+}

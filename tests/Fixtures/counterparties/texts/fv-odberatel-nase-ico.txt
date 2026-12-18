@@ -1,0 +1,14 @@
+Faktura – daňový doklad
+Číslo faktury: FV-2026-2203
+Odběratel:
+Měřicí odběratel a.s.
+Kancelářská 1, 110 00 Praha 1
+IČO: 87654321
+DIČ: CZ87654321
+Dodavatel:
+Úklidová firma Lesk s.r.o.
+Polní 8, 370 01 České Budějovice
+IČO: 52714069
+Bankovní spojení: IBAN CZ42 0300 0000 0002 7319 4105
+Pravidelný úklid kanceláří – listopad 2026
+Celkem k úhradě: 18 150,00 Kč

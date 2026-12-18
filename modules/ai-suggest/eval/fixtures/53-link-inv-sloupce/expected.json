@@ -1,0 +1,18 @@
+{
+    "language": "cs",
+    "note": "propojení (milník 18): Faktura FV-2026-1052 Kancelář Alfa",
+    "document_type_code": "faktura",
+    "department": "Finanční",
+    "fields": {},
+    "references": [
+        {
+            "type_code": "smlouva",
+            "number": "SML-2026-107"
+        },
+        {
+            "type_code": "objednavka",
+            "number": "OBJ-2026-1101"
+        }
+    ],
+    "relations": []
+}

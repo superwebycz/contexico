@@ -1,0 +1,14 @@
+{
+    "language": "en",
+    "note": "propojení (milník 19): Invoice INV-2026-1904 Riverside",
+    "document_type_code": "faktura",
+    "department": "Finanční",
+    "fields": {},
+    "references": [
+        {
+            "type_code": "objednavka",
+            "number": "PO-2026-1903"
+        }
+    ],
+    "relations": []
+}

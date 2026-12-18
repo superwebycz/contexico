@@ -1,0 +1,2 @@
+@props(['name', 'label' => null])
+<svg {{ $attributes->merge(['class' => 'icon']) }} @if ($label) role="img" aria-label="{{ $label }}" @else aria-hidden="true" @endif focusable="false"><use href="{{ asset(\App\View\Icons::SPRITE) }}#{{ $name }}"></use></svg>

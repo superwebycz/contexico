@@ -1,0 +1,6 @@
+PURCHASE ORDER
+PO Number: PO-2026-2212
+Vendor: Cedar Ridge Supply LLC, FEIN: 123456789
+Ship to: Měřicí odběratel a.s.
+Items: 4 pallet racks
+Total: 1 480.00 USD

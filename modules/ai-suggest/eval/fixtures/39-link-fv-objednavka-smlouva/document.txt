@@ -1,0 +1,10 @@
+FAKTURA – DAŇOVÝ DOKLAD
+Číslo faktury: FV-2026-1042
+Dodavatel: Kancelář Alfa s.r.o., IČO: 12345678, DIČ: CZ12345678
+Odběratel: Měřicí odběratel a.s., IČO: 87654321
+Číslo objednávky: OBJ-2026-01101
+Dle smlouvy č. SOD/2026/932
+Variabilní symbol: 20261042
+Datum vystavení: 12. 10. 2026
+Datum splatnosti: 26. 10. 2026
+Celkem k úhradě: 145 200,00 Kč

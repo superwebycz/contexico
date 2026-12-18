@@ -1,0 +1,14 @@
+{
+    "language": "cs",
+    "note": "propojení (milník 18): Dobropis DB-2026-1201 k faktuře FV-2026-1042",
+    "document_type_code": "faktura",
+    "department": "Finanční",
+    "fields": {},
+    "references": [
+        {
+            "type_code": "faktura",
+            "number": "FV-2026-1042"
+        }
+    ],
+    "relations": []
+}

@@ -1,0 +1,18 @@
+{
+    "language": "en",
+    "note": "propojení (milník 18): Invoice INV-2026-1042 Northwind",
+    "document_type_code": "faktura",
+    "department": "Finanční",
+    "fields": {},
+    "references": [
+        {
+            "type_code": "objednavka",
+            "number": "PO-2026-1102"
+        },
+        {
+            "type_code": "smlouva",
+            "number": "CTR-2026-0311"
+        }
+    ],
+    "relations": []
+}

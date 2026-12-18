@@ -1,0 +1,6 @@
+Faktura – daňový doklad
+Číslo faktury: FV-2026-2205
+Odběratel: Měřicí odběratel a.s., IČO: 87654321, DIČ: CZ87654321
+Dodavatel: Kominictví Vrána s.r.o.
+Kontrola a čištění spalinových cest – listopad 2026
+Celkem k úhradě: 7 744,00 Kč

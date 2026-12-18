@@ -1,0 +1,13 @@
+INVOICE
+Invoice No.: INV-2026-2207
+Harrowgate Joinery Ltd
+14 Mill Lane, Leeds LS6 2PQ
+Company No: 07294613
+VAT Reg No: GB 318 4072 65
+Bill to: Měřicí odběratel a.s., Company ID: 87654321, VAT ID: CZ87654321
+Customer Registration No: 2345678
+Bespoke oak reception desk
+Subtotal: 4 200.00 GBP
+VAT 20 %: 840.00 GBP
+Total due: 5 040.00 GBP
+IBAN: GB15 MIDL 4005 1572 9461 83

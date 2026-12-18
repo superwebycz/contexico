@@ -1,0 +1,6 @@
+Opravný daňový doklad č. DB-2026-1201
+Dodavatel: Kancelář Alfa s.r.o., IČO: 12345678
+Opravný daňový doklad k dokladu č. FV-2026-1042
+Důvod opravy: vrácení 2 ks poškozeného zboží
+Variabilní symbol: 20261201
+Celkem: -6 050,00 Kč

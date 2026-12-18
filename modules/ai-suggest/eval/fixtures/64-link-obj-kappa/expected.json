@@ -1,0 +1,14 @@
+{
+    "language": "cs",
+    "note": "propojení (milník 19): Objednávka OBJ-2026-1941 Sedadla Kappa",
+    "document_type_code": "objednavka",
+    "department": "Obchodní",
+    "fields": {},
+    "references": [
+        {
+            "type_code": "smlouva",
+            "number": "SML-2026-1940"
+        }
+    ],
+    "relations": []
+}

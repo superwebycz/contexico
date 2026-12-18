@@ -1,0 +1,14 @@
+{
+    "language": "cs",
+    "note": "propojení (milník 19): Objednávka letáků",
+    "document_type_code": "objednavka",
+    "department": "Obchodní",
+    "fields": {},
+    "references": [],
+    "relations": [
+        {
+            "type_code": "smlouva",
+            "quote": "na základě smlouvy o tisku firemních materiálů ze dne 3. 2. 2026"
+        }
+    ]
+}

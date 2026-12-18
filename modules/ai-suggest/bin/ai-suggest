@@ -1,0 +1,9 @@
+#!/usr/bin/env php
+<?php
+
+use AiSuggest\Cli\Application;
+use AiSuggest\Config\Config;
+
+require dirname(__DIR__).'/vendor/autoload.php';
+
+exit((new Application(Config::fromEnvironment(dirname(__DIR__).'/.env'), STDOUT))->run(array_slice($argv, 1)));

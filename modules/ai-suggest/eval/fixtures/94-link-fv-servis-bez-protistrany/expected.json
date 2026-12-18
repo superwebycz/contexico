@@ -1,0 +1,14 @@
+{
+    "language": "cs",
+    "note": "propojení (milník 19): Faktura FV-2026-1925 servis tiskáren",
+    "document_type_code": "faktura",
+    "department": "Finanční",
+    "fields": {},
+    "references": [],
+    "relations": [
+        {
+            "type_code": "smlouva",
+            "quote": "smlouvy o servisu tiskáren ze dne 12. 5. 2026"
+        }
+    ]
+}

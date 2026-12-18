@@ -1,0 +1,92 @@
+{
+  "description": "Smyšlená sada pro reporty milníku 20 (R1–R3 a souhrnné dotazy /api/ext/v1/stats/*). Časy jsou řetězce UTC, jak je zapisuje aplikace; klíče (F01, U1 …) mapuje načítání sady na id. Popis v tests/Fixtures/README.md.",
+  "departments": [
+    {"key": "D1", "name": "Účtárna sady reportů"},
+    {"key": "D2", "name": "Nákup sady reportů"}
+  ],
+  "users": [
+    {"key": "U1", "name": "Alena Sadová", "active": true},
+    {"key": "U2", "name": "Bořek Sadový", "active": true},
+    {"key": "U3", "name": "Cyril Zapisovatel", "active": true},
+    {"key": "U4", "name": "Dana Odešlá", "active": false}
+  ],
+  "document_types": [
+    {
+      "key": "T1", "name": "Faktura sady reportů", "code": "fa_sada_reportu", "version": 3,
+      "versions": {
+        "1": [
+          {"key": "invoice_number", "name": "Číslo faktury", "data_type": "text"},
+          {"key": "due_date", "name": "Splatnost (text)", "data_type": "text"}
+        ],
+        "2": [
+          {"key": "invoice_number", "name": "Číslo faktury", "data_type": "text"},
+          {"key": "due_date", "name": "Datum splatnosti", "data_type": "date"},
+          {"key": "amount_due", "name": "K úhradě", "data_type": "number"}
+        ],
+        "3": [
+          {"key": "invoice_number", "name": "Číslo faktury", "data_type": "text"},
+          {"key": "due_date", "name": "Datum splatnosti", "data_type": "date"},
+          {"key": "amount_due", "name": "K úhradě", "data_type": "amount"}
+        ]
+      }
+    },
+    {
+      "key": "T2", "name": "Smlouva sady reportů", "code": "sml_sada_reportu", "version": 1,
+      "versions": {
+        "1": [{"key": "contract_number", "name": "Číslo smlouvy", "data_type": "text"}]
+      }
+    }
+  ],
+  "documents": [
+    {"key": "F01", "type": "T1", "version": 3, "status": "draft", "department": "D1", "author": "U3", "created_at": "2026-10-01 08:00:00", "metadata": {"invoice_number": "SR-F01", "due_date": "2026-11-08", "amount_due": {"value": 1210.5, "currency": "CZK"}}, "note": "koncept splatný včera (1 den po splatnosti)"},
+    {"key": "F02", "type": "T1", "version": 3, "status": "draft", "department": "D1", "author": "U3", "created_at": "2026-10-02 08:00:00", "metadata": {"invoice_number": "SR-F02", "due_date": "2026-11-09", "amount_due": {"value": 500, "currency": "EUR"}}, "note": "splatná dnes — ještě ne po splatnosti"},
+    {"key": "F03", "type": "T1", "version": 3, "status": "draft", "department": "D1", "author": "U3", "created_at": "2026-10-05 08:00:00", "metadata": {"invoice_number": "SR-F03", "due_date": "2026-11-10"}, "note": "splatná zítra, bez částky"},
+    {"key": "F04", "type": "T1", "version": 3, "status": "draft", "department": "D2", "author": "U3", "created_at": "2026-10-06 08:00:00", "metadata": {"invoice_number": "SR-F04", "due_date": "2026-11-16", "amount_due": {"value": -100.25, "currency": "CZK"}}, "note": "splatná za 7 dní, záporná částka (dobropis)"},
+    {"key": "F05", "type": "T1", "version": 3, "status": "draft", "department": "D1", "author": "U3", "created_at": "2026-10-07 08:00:00", "metadata": {"invoice_number": "SR-F05", "due_date": "2026-11-17", "amount_due": {"value": 42, "currency": "CZK"}}, "note": "splatná za 8 dní — mimo Splatné do 7 dní"},
+    {"key": "F06", "type": "T1", "version": 3, "status": "draft", "department": "D1", "author": "U3", "created_at": "2026-10-08 08:00:00", "metadata": {"invoice_number": "SR-F06", "amount_due": {"value": 5, "currency": "CZK"}}, "note": "bez splatnosti"},
+    {"key": "F07", "type": "T1", "version": 3, "status": "draft", "department": "D1", "author": "U3", "created_at": "2026-10-09 08:00:00", "metadata": {"invoice_number": "SR-F07", "due_date": "2026-02-30"}, "note": "neplatné datum = bez splatnosti"},
+    {"key": "F08", "type": "T1", "version": 1, "status": "draft", "department": "D1", "author": "U3", "created_at": "2026-10-10 08:00:00", "metadata": {"invoice_number": "SR-F08", "due_date": "2026-10-01"}, "note": "verze 1, kde je splatnost text = bez splatnosti"},
+    {"key": "F09", "type": "T1", "version": 3, "status": "in_approval", "department": "D1", "author": "U3", "created_at": "2026-10-12 08:00:00", "metadata": {"invoice_number": "SR-F09", "due_date": "2026-10-10", "amount_due": {"value": 2000, "currency": "EUR"}}, "note": "ve schvalování, úroveň 2 z 2, dva schvalovatelé"},
+    {"key": "F10", "type": "T1", "version": 3, "status": "rejected", "department": "D2", "author": "U3", "created_at": "2026-09-01 08:00:00", "metadata": {"invoice_number": "SR-F10", "due_date": "2026-09-09", "amount_due": {"value": 750}}, "note": "zamítnutá ve 2. kole, částka bez měny"},
+    {"key": "F11", "type": "T1", "version": 3, "status": "approved", "department": "D1", "author": "U3", "created_at": "2026-09-20 08:00:00", "metadata": {"invoice_number": "SR-F11", "due_date": "2026-10-01", "amount_due": {"value": 300, "currency": "CZK"}}, "note": "schválená po splatnosti — nikdy v R1"},
+    {"key": "F12", "type": "T1", "version": 2, "status": "draft", "department": "D1", "author": "U3", "created_at": "2026-07-15 08:00:00", "metadata": {"invoice_number": "SR-F12", "due_date": "2026-08-01", "amount_due": 99.99}, "note": "verze 2: K úhradě je number (bez měny), 100 dní po splatnosti"},
+    {"key": "F13", "type": "T1", "version": 3, "status": "draft", "department": "D2", "author": "U3", "created_at": "2026-10-31 23:30:00", "metadata": {"invoice_number": "SR-F13", "due_date": "2026-10-09", "amount_due": {"value": 10, "currency": "CZK"}}, "note": "založená 31. 10. 23:30 UTC = 1. 11. v Praze"},
+    {"key": "F14", "type": "T1", "version": 3, "status": "in_approval", "department": "D1", "author": "U3", "created_at": "2026-10-24 22:30:00", "metadata": {"invoice_number": "SR-F14", "due_date": "2026-11-12", "amount_due": {"value": 1500, "currency": "CZK"}}, "note": "ve schvalování, úroveň 1 z 2; založená 25. 10. 00:30 SELČ (podzimní přechod)"},
+    {"key": "F15", "type": "T1", "version": 3, "status": "rejected", "department": "D1", "author": "U3", "created_at": "2026-10-25 22:30:00", "metadata": {"invoice_number": "SR-F15", "amount_due": {"value": 20, "currency": "EUR"}}, "note": "zamítnutá bez splatnosti; založená 25. 10. 23:30 SEČ"},
+    {"key": "S01", "type": "T2", "version": 1, "status": "draft", "department": "D1", "author": "U3", "created_at": "2026-10-25 23:30:00", "metadata": {"contract_number": "SR-S01"}, "note": "26. 10. 00:30 SEČ"},
+    {"key": "S02", "type": "T2", "version": 1, "status": "draft", "department": "D2", "author": "U3", "created_at": "2026-11-03 09:00:00", "metadata": {"contract_number": "SR-S02"}, "note": "listopad"},
+    {"key": "S03", "type": "T2", "version": 1, "status": "approved", "department": "D1", "author": "U3", "created_at": "2027-03-27 23:30:00", "metadata": {"contract_number": "SR-S03"}, "note": "28. 3. 2027 00:30 SEČ; schválení přes jarní přechod času"},
+    {"key": "S04", "type": "T2", "version": 1, "status": "draft", "department": "D1", "author": "U3", "created_at": "2027-03-28 03:30:00", "metadata": {"contract_number": "SR-S04"}, "note": "28. 3. 2027 05:30 SELČ, hodinu po hodině 02:00–02:59 UTC, která se od 0.32.3 ukládá jako kterákoli jiná (test ExtStatsTest a DaylightSavingTimeTest)"},
+    {"key": "S05", "type": "T2", "version": 1, "status": "draft", "department": "D1", "author": "U3", "created_at": "2027-03-28 21:30:00", "metadata": {"contract_number": "SR-S05"}, "note": "28. 3. 2027 23:30 SELČ"},
+    {"key": "S06", "type": "T2", "version": 1, "status": "draft", "department": "D1", "author": "U3", "created_at": "2027-03-28 22:30:00", "metadata": {"contract_number": "SR-S06"}, "note": "29. 3. 2027 00:30 SELČ"},
+    {"key": "S07", "type": "T2", "version": 1, "status": "approved", "department": "D2", "author": "U3", "created_at": "2026-10-24 20:00:00", "metadata": {"contract_number": "SR-S07"}, "note": "24. 10. 22:00 SELČ; schválila deaktivovaná Dana přes podzimní přechod času"}
+  ],
+  "approval_rounds": [
+    {"document": "F09", "round": 1, "department": "D1", "status": "in_progress", "submitted_by": "U3", "submitted_at": "2026-10-19 07:00:00", "finished_at": null, "steps": [
+      {"level_order": 1, "name": "Vedoucí", "status": "approved", "activated_at": "2026-10-19 07:00:00", "decided_by": "U1", "decided_at": "2026-10-20 07:00:00", "approvers": ["U1"]},
+      {"level_order": 2, "name": "Ředitel", "status": "active", "activated_at": "2026-10-20 07:00:00", "decided_by": null, "decided_at": null, "approvers": ["U1", "U2"]}
+    ]},
+    {"document": "F10", "round": 1, "department": "D2", "status": "rejected", "submitted_by": "U3", "submitted_at": "2026-09-10 08:00:00", "finished_at": "2026-09-15 08:00:00", "steps": [
+      {"level_order": 1, "name": "Vedoucí", "status": "rejected", "activated_at": "2026-09-10 08:00:00", "decided_by": "U1", "decided_at": "2026-09-15 08:00:00", "approvers": ["U1"]},
+      {"level_order": 2, "name": "Ředitel", "status": "cancelled", "activated_at": null, "decided_by": null, "decided_at": null, "approvers": ["U2"]}
+    ]},
+    {"document": "F10", "round": 2, "department": "D2", "status": "rejected", "submitted_by": "U3", "submitted_at": "2026-09-20 08:00:00", "finished_at": "2026-09-25 10:00:00", "steps": [
+      {"level_order": 1, "name": "Vedoucí", "status": "approved", "activated_at": "2026-09-20 08:00:00", "decided_by": "U1", "decided_at": "2026-09-24 08:00:00", "approvers": ["U1"]},
+      {"level_order": 2, "name": "Ředitel", "status": "rejected", "activated_at": "2026-09-24 08:00:00", "decided_by": "U2", "decided_at": "2026-09-25 10:00:00", "approvers": ["U2"]}
+    ]},
+    {"document": "F11", "round": 1, "department": "D1", "status": "approved", "submitted_by": "U3", "submitted_at": "2026-09-21 07:00:00", "finished_at": "2026-09-21 09:30:00", "steps": [
+      {"level_order": 1, "name": "Vedoucí", "status": "approved", "activated_at": null, "decided_by": "U1", "decided_at": "2026-09-21 08:00:00", "approvers": ["U1"], "note": "krok bez activated_at (nezapočte se do doby)"},
+      {"level_order": 2, "name": "Ředitel", "status": "approved", "activated_at": "2026-09-21 08:00:00", "decided_by": "U1", "decided_at": "2026-09-21 09:30:00", "approvers": ["U1"], "note": "tentýž schvalovatel na druhé úrovni = druhé rozhodnutí"}
+    ]},
+    {"document": "F14", "round": 1, "department": "D1", "status": "in_progress", "submitted_by": "U3", "submitted_at": "2026-10-26 08:00:00", "finished_at": null, "steps": [
+      {"level_order": 1, "name": "Vedoucí", "status": "active", "activated_at": "2026-10-26 08:00:00", "decided_by": null, "decided_at": null, "approvers": ["U1"]},
+      {"level_order": 2, "name": "Ředitel", "status": "waiting", "activated_at": null, "decided_by": null, "decided_at": null, "approvers": ["U2"]}
+    ]},
+    {"document": "S07", "round": 1, "department": "D2", "status": "approved", "submitted_by": "U3", "submitted_at": "2026-10-25 00:30:00", "finished_at": "2026-10-25 03:30:00", "steps": [
+      {"level_order": 1, "name": "Vedoucí", "status": "approved", "activated_at": "2026-10-25 00:30:00", "decided_by": "U4", "decided_at": "2026-10-25 03:30:00", "approvers": ["U4"], "note": "3 h podle řetězců UTC; rozdíl UNIX_TIMESTAMP by dal 4 h"}
+    ]},
+    {"document": "S03", "round": 1, "department": "D1", "status": "approved", "submitted_by": "U3", "submitted_at": "2027-03-28 01:00:00", "finished_at": "2027-03-28 04:00:00", "steps": [
+      {"level_order": 1, "name": "Vedoucí", "status": "approved", "activated_at": "2027-03-28 01:00:00", "decided_by": "U2", "decided_at": "2027-03-28 04:00:00", "approvers": ["U2"], "note": "3 h podle řetězců UTC; rozdíl UNIX_TIMESTAMP by dal 2 h"}
+    ]}
+  ]
+}

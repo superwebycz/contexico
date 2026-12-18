@@ -1,0 +1,5 @@
+Faktura – daňový doklad
+Číslo faktury: FV-2026-1044
+Dodavatel: Papírnictví Beta s.r.o., IČO: 11223344
+Fakturujeme Vám na základě objednávky č. OBJ-2026-1150 dodávku papíru.
+Celkem k úhradě: 18 150,00 Kč

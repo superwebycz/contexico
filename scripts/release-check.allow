@@ -1,0 +1,29 @@
+# Known non-findings for scripts/release-check.sh: one extended regular expression per line, matched against
+# "path:line:text" in the working tree and against "path (commit …)" in the history. Keep each entry narrow
+# and explain why it is safe.
+
+# The check itself contains the patterns it looks for.
+^scripts/release-check\.(sh|allow)
+# Example modules show placeholders "ctx_…" / "whsec_…" in their run instructions (no real values).
+^examples/modules/(hello-webhook|suggest-demo)/(README\.md|server\.php)(:[0-9]+:.*(ctx_|whsec_)(…|\.\.\.).*)?( \(commit [0-9a-f]+\))?$
+# A manifest-validation test case: credentials in a webhook URL must be rejected (fictitious example.org).
+^tests/Feature/ModuleRegistryTest\.php(:[0-9]+:.*http://user:pass@example\.org/hook.*)?( \(commit [0-9a-f]+\))?$
+# contexico:install tests: a fictitious APP_KEY that must stay unchanged in a temporary .env.
+^tests/Feature/InstallCommandTest\.php(:[0-9]+:.*existujici-klic-nemenit.*)?( \(commit [0-9a-f]+\))?$
+# Module settings tests and scenarios (milestones 12–13): fictitious provider keys that are never valid.
+^tests/Feature/ModuleSettingsStorageTest\.php(:[0-9]+:.*sk-ant-(tajny|druhy)-klic.*)?( \(commit [0-9a-f]+\))?$
+^tests/scenarios/1[78]-module-(settings|keys-usage)\.spec\.ts(:[0-9]+:.*sk-ant-(spatny-klic|scenario-platny-klic-0123456789|scenar-cil-klice-0123456789).*)?( \(commit [0-9a-f]+\))?$
+# Module health test (0.14.1): credentials in a fictitious webhook URL that must never reach the system status.
+^tests/Feature/ModuleHealthTest\.php(:[0-9]+:.*http://modul:heslo@127\.0\.0\.1:9301/webhook.*)?( \(commit [0-9a-f]+\))?$
+# Semantic search prototype (milestone 15): an Ollama address with fictitious credentials must be refused.
+^tests/Unit/SemanticPrototype/PrototypeTest\.php(:[0-9]+:.*http://user:secret@127\.0\.0\.1:11434.*)?( \(commit [0-9a-f]+\))?$
+# AI module user services test (0.14.1): a fictitious home directory of the test user "jana".
+^modules/ai-suggest/tests/Cli/UserServicesTest\.php(:[0-9]+:.*/home/jana.*)?( \(commit [0-9a-f]+\))?$
+# AI module serve test: the webhook secret is the test constant self::SECRET concatenated into a temporary .env.
+^modules/ai-suggest/tests/Webhook/ServeEntryTest\.php(:[0-9]+:.*CONTEXICO_WEBHOOK_SECRET='\.self::SECRET.*)?( \(commit [0-9a-f]+\))?$
+# Mail rule sources test: a deliberate near miss of the reserved domain acme.example that must not match it.
+^tests/Feature/MailRuleSourcesTest\.php(:[0-9]+:.*x@acme\.examples'.*)?( \(commit [0-9a-f]+\))?$
+# Module settings scenario: fictitious contract text with addresses under the reserved domain example.com.
+^tests/scenarios/17-module-settings\.spec\.ts(:[0-9]+:.*@objednatel\.example\.com.*)?( \(commit [0-9a-f]+\))?$
+# Administrator guide: the home directory of the example service account "contexico" in a services example.
+^docs/administrace\.md(:[0-9]+:.*/home/contexico/\.local/ollama/bin/ollama.*)?( \(commit [0-9a-f]+\))?$

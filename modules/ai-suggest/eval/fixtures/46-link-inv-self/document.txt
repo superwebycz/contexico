@@ -1,0 +1,4 @@
+INVOICE
+Invoice No.: INV-2026-1048
+Credit note for invoice INV-2026-1048
+Total due: 0.00 EUR

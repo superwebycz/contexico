@@ -1,0 +1,11 @@
+/vendor/
+/build/
+/storage/
+/.env
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+worker.lock
+job.lock
+.phpunit.cache

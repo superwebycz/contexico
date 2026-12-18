@@ -1,0 +1,52 @@
+{
+    "name": "contexico/ai-suggest",
+    "description": "Optional Contexico module: suggests document type, department and field values for incoming items using a language model.",
+    "type": "project",
+    "license": "AGPL-3.0-or-later",
+    "require": {
+        "php": "^8.3",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-pdo_sqlite": "*",
+        "anthropic-ai/sdk": "^0.59.0",
+        "nyholm/psr7": "^1.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "AiSuggest\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AiSuggest\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "require-dev": {
+        "laravel/pint": "^1.27",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.5"
+    },
+    "scripts": {
+        "lint": "find src tests bin public tools -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null",
+        "pint": "vendor/bin/pint --test",
+        "stan": "vendor/bin/phpstan analyse --memory-limit=1G --no-progress",
+        "test": [
+            "vendor/bin/phpunit --coverage-clover build/clover.xml",
+            "php tools/coverage-check.php build/clover.xml 90"
+        ],
+        "quality": [
+            "@lint",
+            "@pint",
+            "@stan",
+            "@test",
+            "@composer audit --no-interaction"
+        ]
+    }
+}

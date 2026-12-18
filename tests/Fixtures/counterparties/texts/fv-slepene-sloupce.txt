@@ -1,0 +1,9 @@
+FAKTURA – DAŇOVÝ DOKLAD
+Číslo faktury: FV-2026-2202
+Dodavatel:Odběratel:
+Elektro Rybník s.r.o.Měřicí odběratel a.s.
+IČO: 63195728IČO: 87654321
+DIČ: CZ63195728DIČ: CZ87654321
+Revize elektroinstalace v kancelářích
+Datum vystavení: 4. 11. 2026
+Celkem k úhradě: 12 100,00 Kč

@@ -1,0 +1,2 @@
+Contexico test file.
+Řádek s diakritikou.

@@ -1,0 +1,7 @@
+Faktura – daňový doklad
+Číslo faktury: FV-2026-1907
+Dodavatel: Tiskárna Éta a.s., IČO: 83057264
+Odběratel: Měřicí odběratel a.s., IČO: 87654321
+Číslo objednávky: OBJ-2026-1905
+Tisk 500 ks firemních brožur
+Celkem k úhradě: 14 520,00 Kč

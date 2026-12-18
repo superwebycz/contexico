@@ -1,0 +1,4 @@
+PURCHASE ORDER
+PO number: PO-55210
+Order total: 1,200.00 USD
+Payment: card

@@ -1,0 +1,4 @@
+Zálohová faktura ZF-2026-015
+Dodavatel: Ukázková dodávka s.r.o.
+Splatnost: 5. 10. 2026
+Záloha k úhradě: 10 000 Kč

@@ -1,0 +1,13 @@
+{
+  "language": "cs",
+  "note": "servisní smlouva",
+  "document_type_code": "smlouva",
+  "department": "Provozní",
+  "fields": {
+    "contract_number": "SP-77/2026",
+    "valid_to": "2028-06-30"
+  },
+  "summary_keywords": [
+    "servis"
+  ]
+}

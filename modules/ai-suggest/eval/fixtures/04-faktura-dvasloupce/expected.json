@@ -1,0 +1,18 @@
+{
+  "language": "cs",
+  "note": "dvousloupcová faktura",
+  "document_type_code": "faktura",
+  "department": "Finanční",
+  "fields": {
+    "invoice_number": "FV-2026-1002",
+    "due_date": "2026-10-30",
+    "amount_total": {
+      "value": 12100,
+      "currency": "CZK"
+    },
+    "supplier": "Ukázková dodávka s.r.o."
+  },
+  "summary_keywords": [
+    "faktur"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "manifest_version": 1,
+  "id": "reports",
+  "name": "Reporty",
+  "name_en": "Reports",
+  "version": "1.0.0-dev",
+  "description": "Přehledy pro správce: neschválené faktury po splatnosti, založené doklady a kdo kolik schválil. Modul počítá ze souhrnných statistik (id, data, částky, počty), nevidí názvy, texty ani přílohy; stránku Reporty vidí jen správce. Dokumentace: docs/administrace.md.",
+  "description_en": "Reports for the administrator: unapproved overdue invoices, documents created and approvals by person. The module computes from summary statistics only (IDs, dates, amounts, counts) and never sees names, texts or attachments; only the administrator sees the Reports page. Docs: docs/administrace.md.",
+  "author": "Contexico",
+  "license": "AGPL-3.0-or-later",
+  "requires": {
+    "contexico": ">=0.20.0"
+  },
+  "scopes": [
+    "catalog:read",
+    "stats:read"
+  ],
+  "events": [],
+  "webhook_url": "http://127.0.0.1:9302/hook",
+  "capabilities": [
+    {
+      "key": "reports",
+      "setting": "reports_enabled"
+    }
+  ],
+  "settings": [
+    {
+      "key": "reports_enabled",
+      "label": "Reporty",
+      "label_en": "Reports",
+      "type": "boolean",
+      "default": true,
+      "help": "Vypnuté: stránka Reporty tento modul nenabízí a nic se nepočítá.",
+      "help_en": "Off: the Reports page does not offer this module and nothing is computed."
+    },
+    {
+      "key": "invoice_type",
+      "label": "Typ faktury",
+      "label_en": "Invoice type",
+      "type": "select",
+      "options_from_module": true,
+      "help": "Typ dokladu pro report Neschválené faktury po splatnosti. Klikněte na Načíst.",
+      "help_en": "Document type for the Unapproved overdue invoices report. Click Load."
+    },
+    {
+      "key": "due_date_field",
+      "label": "Pole splatnosti",
+      "label_en": "Due date field",
+      "type": "select",
+      "options_from_module": true,
+      "help": "Pole typu datum. Po splatnosti je faktura od následujícího dne po splatnosti, dokud není schválená.",
+      "help_en": "A date field. An invoice is overdue from the day after its due date until it is approved."
+    },
+    {
+      "key": "amount_field",
+      "label": "Pole částky",
+      "label_en": "Amount field",
+      "type": "select",
+      "options_from_module": true,
+      "help": "Nepovinné. Pole typu částka se sčítá po měnách, pole typu číslo jako částka bez měny.",
+      "help_en": "Optional. An amount field is summed per currency, a number field as an amount without currency."
+    },
+    {
+      "key": "timezone",
+      "label": "Časové pásmo",
+      "label_en": "Time zone",
+      "type": "text",
+      "help": "Název IANA, např. Europe/Prague. Prázdné = pásmo serveru; když ho modul nezjistí, použije UTC (upozorní na to Ověřit nastavení).",
+      "help_en": "IANA name, e.g. Europe/Prague. Empty = the server time zone; if the module cannot determine it, it uses UTC (Check settings warns about this)."
+    },
+    {
+      "key": "days_ahead",
+      "label": "Dní dopředu",
+      "label_en": "Days ahead",
+      "type": "number",
+      "default": 7,
+      "help": "Dlaždice Splatné do N dní (1–60).",
+      "help_en": "Number of days in the window of the “Due soon” tile (1–60)."
+    },
+    {
+      "key": "approvals_report",
+      "label": "Report Kdo kolik schválil",
+      "label_en": "Approvals by person report",
+      "type": "boolean",
+      "default": true,
+      "help": "Ukazuje počty a doby rozhodnutí jednotlivých schvalovatelů (osobní údaje). Vypnutý se nenabízí, neukáže ani nevyexportuje.",
+      "help_en": "Shows how many decisions each approver made and how long they took (personal data). Off: the report is not offered, shown or exported."
+    }
+  ]
+}

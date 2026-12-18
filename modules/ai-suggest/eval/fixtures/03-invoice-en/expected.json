@@ -1,0 +1,18 @@
+{
+  "language": "en",
+  "note": "anglická faktura",
+  "document_type_code": "faktura",
+  "department": "Finanční",
+  "fields": {
+    "invoice_number": "INV-88123",
+    "due_date": "2026-12-05",
+    "amount_total": {
+      "value": 3480,
+      "currency": "USD"
+    },
+    "supplier": "Sample Supplies Ltd."
+  },
+  "summary_keywords": [
+    "invoice"
+  ]
+}

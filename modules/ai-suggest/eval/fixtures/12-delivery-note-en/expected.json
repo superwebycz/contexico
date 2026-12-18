@@ -1,0 +1,14 @@
+{
+  "language": "en",
+  "note": "anglický dodací list",
+  "document_type_code": "dodaci_list",
+  "department": "Provozní",
+  "fields": {
+    "delivery_number": "DN-4410",
+    "delivery_date": "2026-10-08",
+    "items_count": 3
+  },
+  "summary_keywords": [
+    "delivery"
+  ]
+}

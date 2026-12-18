@@ -1,0 +1,16 @@
+{
+  "language": "en",
+  "note": "anglická objednávka – způsob platby v jiném jazyce",
+  "document_type_code": "objednavka",
+  "department": "Obchodní",
+  "fields": {
+    "order_number": "PO-55210",
+    "order_total": {
+      "value": 1200,
+      "currency": "USD"
+    }
+  },
+  "summary_keywords": [
+    "order"
+  ]
+}

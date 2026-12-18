@@ -1,0 +1,7 @@
+PURCHASE ORDER
+PO Number: PO-2026-1102
+Vendor: Northwind Components Ltd.
+Ship to: Measurement Customer Inc.
+Order date: 2026-10-06
+Items: 12 network switches
+Total: 8 400.00 EUR

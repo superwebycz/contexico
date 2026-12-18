@@ -1,0 +1,6 @@
+INVOICE
+Invoice No.: INV-2026-1904
+Supplier: Riverside Logistics Ltd, Company ID: 70412583, VAT ID: CZ70412583
+Customer: Measurement Customer Inc.
+PO number: PO-2026-1903
+Total due: 5 600.00 EUR

@@ -1,0 +1,263 @@
+EQUIPMENT SUPPLY AND INSTALLATION AGREEMENT
+Agreement No.: ESA-2026-0732
+
+This Equipment Supply and Installation Agreement (the "Agreement") is made between:
+
+(1) Sampleford Laboratory Systems Ltd, a company registered under company number 12345678, whose registered office is at Unit 4, Example Business Park, Sampleton SM1 4AB, contact e-mail: contracts@example.net (the "Supplier"); and
+
+(2) Examplewood Research Institute, a not-for-profit research organisation registered under number 87654321, whose principal office is at 200 Sample Avenue, Exampleton EX2 7CD, contact e-mail: procurement@example.org (the "Customer"),
+
+each a "Party" and together the "Parties".
+
+BACKGROUND
+
+(A) The Customer is fitting out a new biological sample storage facility on the ground floor of its Laboratory Building C and wishes to purchase cold-storage and safety equipment for it, together with its installation, commissioning and subsequent support.
+
+(B) The Supplier designs, supplies, installs and maintains laboratory cold-storage and containment equipment and has submitted a tender in response to the Customer's invitation, which the Customer has accepted.
+
+(C) The Parties wish to record the terms on which the Supplier will deliver and install the Equipment and provide the Services.
+
+1. DEFINITIONS AND INTERPRETATION
+
+1.1 In this Agreement the following words have the following meanings:
+"Acceptance" means the written confirmation by the Customer that the Equipment has passed the Acceptance Tests in accordance with Clause 8, and "Accepted" shall be construed accordingly;
+"Acceptance Tests" means the tests described in Schedule 3 that demonstrate that the Equipment meets the Specification;
+"Business Day" means a day other than a Saturday, Sunday or public holiday at the Site;
+"Contract Price" means the price payable for the Equipment and the Services as set out in Clause 6;
+"Equipment" means the ultra-low temperature freezers, the biological safety cabinets, the cold-room monitoring system and the associated accessories, software and documentation described in Schedule 1;
+"Installation Services" means the delivery, positioning, connection, installation, configuration and commissioning of the Equipment at the Site and the training of the Customer's staff;
+"Services" means the Installation Services and the Support Services;
+"Site" means the ground floor of Laboratory Building C at the Customer's campus, including the plant room and the loading bay serving it;
+"Specification" means the technical and performance requirements for the Equipment set out in Schedule 1 and the Supplier's tender to the extent that it is consistent with Schedule 1;
+"Support Services" means the preventive maintenance, remote monitoring, corrective repairs and helpdesk services described in Clause 11 and Schedule 4.
+
+1.2 Clause and schedule headings do not affect the interpretation of this Agreement. The Schedules form part of this Agreement and references to this Agreement include its Schedules. Words in the singular include the plural and vice versa, and the words "including" and "in particular" are illustrative and do not limit the sense of the words preceding them.
+
+1.3 If there is any conflict or inconsistency between the clauses of this Agreement and the Schedules, the clauses shall prevail. If there is any conflict between Schedule 1 and the Supplier's tender, Schedule 1 shall prevail unless the Customer expressly agrees otherwise in writing.
+
+1.4 A reference to a statute or regulation is a reference to it as amended or re-enacted from time to time. A reference to writing or written includes e-mail only where this Agreement expressly says so.
+
+1.5 The Customer has entered into this Agreement following a competitive tender. The Supplier confirms that it has had the opportunity to inspect the Site and the Customer's requirements and that the Contract Price reflects that inspection.
+
+2. SCOPE OF SUPPLY
+
+2.1 The Supplier shall supply the Equipment and perform the Services in accordance with this Agreement, the Specification and good industry practice, using appropriately qualified and experienced personnel.
+
+2.2 The Equipment shall comprise in particular:
+(a) six ultra-low temperature upright freezers with dual refrigeration circuits, remote alarm contacts and inventory racking;
+(b) two class II biological safety cabinets with exhaust connection, ultraviolet lamps and integrated airflow monitors;
+(c) a cold-room monitoring system with wireless temperature probes, a central gateway, alarm escalation by text message and e-mail, and a web-based dashboard;
+(d) the stands, racks, sample boxes, cabling and minor accessories needed for the Equipment to operate as specified.
+
+2.3 The Equipment shall be new, unused and of the latest model available on the date of this Agreement, free from defects in design, materials and workmanship, and fit for the purposes described in the Specification. The Supplier shall not substitute any item of Equipment with an equivalent item without the prior written consent of the Customer.
+
+2.4 The Supplier shall provide, in English, operating manuals, maintenance instructions, wiring diagrams, declarations of conformity and calibration certificates for each item of Equipment, in electronic form and as one printed set, no later than the date of delivery of that item.
+
+2.5 The Supplier shall train up to twelve members of the Customer's staff in the safe operation, daily checks and basic troubleshooting of the Equipment. Training shall take place at the Site in at least two sessions agreed with the Customer and shall be repeated once, free of charge, within the first year after Acceptance.
+
+2.6 Any works or supplies that are not part of the Equipment or the Services, in particular building works, changes to the electrical distribution beyond the final connection points and the relocation of existing Customer equipment, are excluded from this Agreement and shall be carried out only under a separate written order.
+
+2.7 The Supplier shall ensure that the Equipment and the Services comply with all laws, regulations and standards applicable at the Site, in particular those on electrical safety, refrigerants, biological safety and electromagnetic compatibility, and that each item of Equipment bears the conformity markings required for its use.
+
+3. DELIVERY
+
+3.1 The Supplier shall deliver the Equipment to the loading bay of the Site no later than 15 June 2026 (the "Delivery Date") on a Business Day and at a time notified to the Customer at least five Business Days in advance.
+
+3.2 The Supplier shall be responsible for packing, transport, unloading and moving the Equipment to its final position, and shall provide all lifting equipment and protective materials required for that purpose. The Supplier shall protect floors, walls, doors and lifts along the delivery route and shall make good any damage it causes.
+
+3.3 Each delivery shall be accompanied by a delivery note stating this Agreement number, the description and serial numbers of the items delivered and the number of packages. Signature of a delivery note by the Customer confirms only the number of packages received and not their condition or conformity with this Agreement.
+
+3.4 The Supplier shall remove all packaging from the Site at its own cost and shall dispose of it in accordance with applicable waste legislation, unless the Customer asks for particular packaging to be retained for possible return shipments.
+
+3.5 If the Supplier becomes aware that delivery may be delayed, it shall notify the Customer without delay, stating the reasons, the expected length of the delay and the measures it is taking to minimise it. Such notice shall not relieve the Supplier of its obligations under Clause 14.
+
+4. SITE PREPARATION AND ACCESS
+
+4.1 The Customer shall make the Site available to the Supplier from the Delivery Date, with the electrical supply, data connections, exhaust ductwork and floor loading capacity specified in Schedule 2 ready for connection.
+
+4.2 The Supplier shall inspect the Site at least four weeks before the Delivery Date and shall notify the Customer in writing of any deficiency in the Site preparation. If the Supplier does not give such notice, it shall be deemed to have accepted the Site as suitable, except for defects that could not reasonably have been discovered by a careful inspection.
+
+4.3 The Supplier's personnel shall comply with the Customer's site rules, biosafety and security procedures, and any reasonable instructions given by the Customer's facilities manager. Access to laboratory areas outside the Site is permitted only when accompanied by a member of the Customer's staff.
+
+4.4 The Supplier shall keep the Site tidy during the works, store its tools and materials only in the area allocated by the Customer, and leave the Site clean and free of debris on completion of the Installation Services.
+
+4.5 The Customer shall provide, free of charge, electricity and water reasonably required for the Installation Services and a lockable storage area of at least twenty square metres close to the Site. The Supplier shall be responsible for the security of its tools and materials stored there.
+
+4.6 If the Site is not ready on the Delivery Date for reasons attributable to the Customer, the Supplier shall store the Equipment for up to thirty days at its own premises without charge, and the periods for the Installation Services shall be extended by the length of the delay.
+
+5. INSTALLATION AND COMMISSIONING
+
+5.1 The Supplier shall complete the Installation Services within twenty Business Days after the Delivery Date and shall then notify the Customer that the Equipment is ready for the Acceptance Tests.
+
+5.2 Commissioning shall include the verification of temperature uniformity in each freezer, the certification of each biological safety cabinet by a qualified engineer, the configuration of alarm thresholds and escalation lists agreed with the Customer, and an end-to-end test of every alarm route.
+
+5.3 The Supplier shall connect the monitoring gateway to the Customer's network only through the segment designated by the Customer's IT department and shall follow the Customer's information security requirements, including the use of individual accounts and the change of all default passwords.
+
+6. CONTRACT PRICE
+
+6.1 The total Contract Price for the Equipment and the Services is EUR 248,750.00 exclusive of VAT.
+
+6.2 VAT shall be added at the rate applicable on the date of the relevant taxable supply. The Contract Price is fixed for the duration of this Agreement and includes all costs of the Supplier, in particular the Equipment, packing, transport, insurance in transit, unloading, installation materials, commissioning, documentation, training, travel and subsistence of the Supplier's personnel, and the Support Services.
+
+6.3 The Contract Price shall not be increased on account of changes in exchange rates, the cost of materials, labour or energy, or any other circumstance, except as expressly provided in Clause 6.4.
+
+6.4 Additional work requested in writing by the Customer that is outside the scope of the Services shall be charged at EUR 95 per engineer hour, plus the cost of any parts at the Supplier's list price less the discount stated in Schedule 5. The Supplier shall provide a written quotation before starting any such work and shall not start it until the Customer has accepted the quotation in writing.
+
+6.5 Neither Party shall be entitled to any payment, reimbursement or compensation in connection with this Agreement other than as expressly set out in it.
+
+7. INVOICING AND PAYMENT
+
+7.1 The Supplier shall be entitled to invoice the Contract Price in the following instalments:
+(a) thirty per cent after delivery of all Equipment to the Site and its confirmation on the delivery notes;
+(b) sixty per cent after Acceptance;
+(c) ten per cent in equal quarterly instalments over the term of the Support Services, each invoiced at the end of the relevant quarter.
+
+7.2 Each invoice shall state this Agreement number, the Customer's purchase order reference, the instalment to which it relates and the documents that entitle the Supplier to issue it. Invoices shall be sent by e-mail to invoices@example.org.
+
+7.3 The Customer shall pay each correct and undisputed invoice within thirty days of receipt. If the Customer disputes any part of an invoice, it shall notify the Supplier within ten days of receipt, giving reasons, and shall pay the undisputed part on the due date.
+
+7.4 Payment of an invoice shall not constitute acceptance of the Equipment or the Services or a waiver of any right of the Customer. The Customer may set off against any amount payable to the Supplier any amount owed by the Supplier to the Customer under this Agreement.
+
+7.5 If the Customer fails to pay an undisputed amount on the due date, the Supplier may charge interest on that amount at the statutory rate for late payment of commercial debts from the due date until the date of actual payment.
+
+8. ACCEPTANCE TESTING
+
+8.1 The Acceptance Tests shall be carried out by the Supplier in the presence of the Customer's representatives within five Business Days after the Supplier's notice under Clause 5.1, according to the test protocol in Schedule 3.
+
+8.2 If the Equipment passes the Acceptance Tests, the Customer shall issue a written acceptance certificate within three Business Days. Minor defects that do not affect the safe and proper operation of the Equipment shall not prevent Acceptance but shall be listed in the certificate and remedied by the Supplier within the period stated in it.
+
+8.3 If the Equipment or any part of it fails the Acceptance Tests, the Supplier shall remedy the cause of the failure at its own cost and repeat the relevant tests within ten Business Days. If the Equipment fails the repeated tests, the Customer may require a further repetition, accept the Equipment subject to an equitable reduction of the Contract Price, or reject the Equipment in whole or in part.
+
+8.4 The Customer shall not use the Equipment for storing samples before Acceptance, except with the written agreement of the Supplier, which shall not be unreasonably withheld where the Customer needs temporary storage capacity.
+
+8.5 On Acceptance the Supplier shall hand over the completed test protocols, the as-installed layout drawings, the final alarm configuration, the list of user accounts created in the monitoring system and the certificates issued during commissioning. The Customer may withhold the acceptance certificate until it receives these documents.
+
+9. TITLE AND RISK
+
+9.1 Title to each item of Equipment shall pass to the Customer on payment of the instalment under Clause 7.1(a). Risk of loss of or damage to the Equipment shall pass to the Customer on Acceptance.
+
+9.2 Until risk passes, the Supplier shall insure the Equipment against all risks of loss or damage for its full replacement value. The Supplier shall bear the cost of repairing or replacing any Equipment lost or damaged before risk passes, unless the loss or damage was caused by the Customer.
+
+9.3 The Supplier grants the Customer a perpetual, non-exclusive, royalty-free licence to use the software embedded in or supplied with the Equipment for the purpose of operating, maintaining and monitoring the Equipment, including on replacement hardware provided by the Customer.
+
+10. WARRANTY
+
+10.1 The Supplier warrants that the Equipment will conform to the Specification and be free from defects in design, materials and workmanship for a period of thirty-six months from Acceptance (the "Warranty Period").
+
+10.2 The Supplier shall remedy any defect notified during the Warranty Period free of charge by repair or, if repair is not possible within a reasonable time, by replacement of the defective part or item. The Supplier shall respond to a defect notice within four hours during Business Days and shall attend the Site within one Business Day if the defect cannot be resolved remotely.
+
+10.3 If a defect causes the temperature in a freezer to rise above the alarm threshold, the Supplier shall at the Customer's request provide a temporary replacement freezer within twenty-four hours, so that samples can be relocated, at no additional cost to the Customer.
+
+10.4 The Warranty Period for any part repaired or replaced shall be extended by the period during which the Equipment could not be used because of the defect. The warranty does not cover defects caused by improper use contrary to the operating manuals, by modifications not approved by the Supplier, or by failures of the Customer's utilities.
+
+10.5 Defects shall be notified through the helpdesk described in Clause 11.2 or by e-mail to the Supplier's representative. A notice shall describe the defect and the item affected as far as the Customer is reasonably able to do so; failure to give a complete description shall not affect the Customer's warranty rights.
+
+11. SUPPORT SERVICES
+
+11.1 From Acceptance until the end of the term of this Agreement, the Supplier shall provide the Support Services described in Schedule 4, including two preventive maintenance visits per year for each item of Equipment, annual recertification of the biological safety cabinets, and calibration of the monitoring probes.
+
+11.2 The Supplier shall operate a helpdesk available by telephone and e-mail at support@example.net during Business Days from 8:00 to 18:00, and an emergency line available at all times for alarms that threaten stored samples. Every request shall receive a reference number and the Customer shall be able to follow its status online.
+
+11.3 The Supplier shall monitor the alarm history of the cold-room monitoring system remotely and shall inform the Customer of any recurring pattern that may indicate an imminent failure. Remote access shall be used only through the secure channel approved by the Customer and shall be logged.
+
+11.4 The Supplier shall keep spare parts for the Equipment available for at least seven years after Acceptance and shall inform the Customer at least twelve months in advance if any item of Equipment is to be withdrawn from support by its manufacturer.
+
+11.5 The Supplier shall make available, without additional charge, all updates and security patches to the software of the Equipment and the monitoring system released by the manufacturers during the term of this Agreement. Updates shall be installed only at times agreed with the Customer and after the Supplier has confirmed that they do not change the validated configuration.
+
+11.6 After each maintenance visit the Supplier shall deliver a service report listing the work performed, measured values, parts replaced and recommendations. Once a year the Supplier shall deliver a summary report on the condition of the Equipment and its expected remaining service life.
+
+12. INSURANCE AND LIABILITY
+
+12.1 The Supplier shall maintain, for the term of this Agreement and for one year thereafter, public and products liability insurance with a limit of not less than EUR 2,000,000 for each occurrence, and professional indemnity insurance appropriate to the commissioning and certification work it performs. The Supplier shall provide evidence of such insurance on request.
+
+12.2 Neither Party excludes or limits its liability for death or personal injury caused by its negligence, for fraud, or for any other liability that cannot be excluded or limited by law.
+
+12.3 Subject to Clause 12.2, the total liability of the Supplier under or in connection with this Agreement shall not exceed one hundred and fifty per cent of the Contract Price, and the total liability of the Customer shall not exceed the Contract Price.
+
+12.4 Subject to Clause 12.2, neither Party shall be liable for any loss of profit, loss of business or indirect or consequential loss. The Parties agree, however, that the cost of replacing biological samples lost as a result of a breach of the Supplier's obligations, including the cost of re-collecting or re-cultivating them, shall be treated as direct loss.
+
+13. TERM AND TERMINATION
+
+13.1 This Agreement shall remain in force until 30 September 2028 unless terminated earlier in accordance with this Clause 13.
+
+13.2 This Agreement comes into force on the date on which it has been signed by both Parties. The obligations in Clauses 12, 15 and 18 and any other provisions which by their nature are intended to survive shall continue after expiry or termination.
+
+13.3 The Customer may terminate this Agreement by written notice with immediate effect if:
+(a) the Supplier fails to deliver the Equipment within thirty days after the Delivery Date;
+(b) the Equipment fails the Acceptance Tests on a second repetition under Clause 8.3;
+(c) the Supplier commits a material breach of this Agreement which is irremediable or, if remediable, is not remedied within twenty Business Days of a written notice requiring it to be remedied;
+(d) the Supplier becomes insolvent, enters into any arrangement with its creditors or has a receiver or administrator appointed over any of its assets.
+
+13.4 The Supplier may terminate this Agreement by written notice if the Customer fails to pay any undisputed amount within sixty days after its due date and does not pay it within a further fifteen Business Days after receiving a written reminder.
+
+13.5 The Customer may terminate the Support Services alone, without terminating the rest of this Agreement, by giving three months' written notice expiring at the end of a calendar quarter. In that case the instalments under Clause 7.1(c) for the remaining quarters shall cease to be payable.
+
+13.6 On termination for any reason the Supplier shall promptly return all Customer property and information, deliver all documentation for the Equipment not yet delivered, and cooperate with the Customer and any replacement supplier for up to sixty days to ensure an orderly transfer of the support of the Equipment.
+
+13.7 Termination shall not affect any rights or remedies of either Party that have accrued before termination, including the right to claim damages for any breach that existed at or before the date of termination.
+
+14. DELAY AND SERVICE CREDITS
+
+14.1 If the Supplier fails to deliver the Equipment by the Delivery Date or to complete the Installation Services within the period stated in Clause 5.1, the Supplier shall pay the Customer liquidated damages of 0.2 per cent of the Contract Price for each day of delay, up to a maximum of ten per cent of the Contract Price.
+
+14.2 If the Supplier fails to meet the response or attendance times stated in Clause 10.2 or in Schedule 4, the Customer shall be entitled to the service credits stated in Schedule 4, which shall be deducted from the next instalment under Clause 7.1(c).
+
+14.3 The Parties confirm that the liquidated damages and service credits represent a genuine pre-estimate of the loss likely to be suffered by the Customer. Payment of liquidated damages shall not relieve the Supplier of its obligation to complete the delivery or the Services.
+
+14.4 The Customer shall notify the Supplier of any claim for liquidated damages or service credits within ninety days after the end of the delay or the month in which the failure occurred, stating the calculation. Claims notified later shall not be enforceable unless the Supplier concealed the failure.
+
+14.5 Service credits are the Customer's sole financial remedy for failures to meet the response and attendance times, except where the failure results in the loss of stored samples, or where the Supplier misses the same response time three times or more in any period of three consecutive months.
+
+15. CONFIDENTIALITY AND DATA PROTECTION
+
+15.1 Each Party shall keep confidential all information of the other Party that it receives in connection with this Agreement and that is marked as confidential or would reasonably be regarded as confidential, including the Customer's research information, the layout and security arrangements of the Site, and the terms of this Agreement.
+
+15.2 Confidential information may be disclosed only to employees, subcontractors and professional advisers who need to know it for the purposes of this Agreement and who are bound by obligations of confidentiality no less strict than those in this Clause, or where disclosure is required by law or by a competent authority.
+
+15.3 The monitoring system will store the names, telephone numbers and e-mail addresses of the Customer's staff on the alarm escalation lists. The Supplier shall process such personal data only on the documented instructions of the Customer, for the purpose of providing the Services, and in accordance with the data processing terms in Schedule 6.
+
+15.4 The Supplier shall notify the Customer without undue delay, and in any event within twenty-four hours, after becoming aware of any personal data breach or unauthorised access to the monitoring system, and shall provide all information reasonably required for the Customer to meet its own obligations.
+
+15.5 On expiry or termination of this Agreement the Supplier shall, at the Customer's choice, return or securely delete all personal data and all copies of the Customer's monitoring data held by it, and shall confirm the deletion in writing, unless retention is required by law.
+
+16. FORCE MAJEURE
+
+16.1 Neither Party shall be liable for any delay or failure to perform its obligations to the extent caused by events beyond its reasonable control, including natural disasters, epidemics, war, acts of terrorism, and actions of public authorities, provided that it notifies the other Party promptly and takes all reasonable steps to mitigate the effects.
+
+16.2 Shortages of components, failures of subcontractors and strikes of the affected Party's own personnel shall not be regarded as force majeure unless they are themselves caused by an event described in Clause 16.1. If a force majeure event continues for more than ninety days, either Party may terminate this Agreement by written notice.
+
+16.3 During a force majeure event affecting the Supplier, the Supplier shall continue to give priority to alarms that threaten stored samples and shall use all reasonable endeavours to provide remote support, temporary freezers or other workarounds to protect the Customer's samples.
+
+16.4 Each Party shall keep the other informed of the expected duration of the force majeure event and shall resume full performance as soon as reasonably possible after it ends.
+
+17. NOTICES AND REPRESENTATIVES
+
+17.1 Notices under this Agreement shall be in writing and delivered by hand, sent by recorded delivery to the address of the other Party stated at the beginning of this Agreement, or sent by e-mail with an electronic signature to the address stated there.
+
+17.2 The Customer's representative for technical matters is Morgan Testwell, Facilities Manager, e-mail facilities@example.org. The Supplier's representative for technical matters is Casey Placeholder, Project Engineer, e-mail projects@example.net. The representatives are not authorised to amend or terminate this Agreement.
+
+17.3 A notice delivered by hand is received on delivery, a notice sent by recorded delivery is received on the second Business Day after posting, and a notice sent by e-mail is received at the time of transmission if sent on a Business Day before 17:00, and otherwise on the next Business Day.
+
+18. GENERAL
+
+18.1 This Agreement constitutes the entire agreement between the Parties relating to its subject matter and supersedes all previous negotiations and arrangements, except the Supplier's tender to the extent referred to in the definition of the Specification.
+
+18.2 No amendment of this Agreement shall be effective unless it is in writing, refers to this Agreement and is signed by authorised representatives of both Parties. A failure or delay in exercising any right shall not operate as a waiver of it.
+
+18.3 The Supplier may not assign or subcontract any of its rights or obligations without the prior written consent of the Customer, except that subcontracting the transport of the Equipment does not require consent. The Supplier remains responsible for its subcontractors as for its own acts.
+
+18.4 If any provision of this Agreement is held invalid or unenforceable, the remaining provisions shall continue in full force, and the Parties shall negotiate in good faith a valid provision that comes as close as possible to the original intention.
+
+18.5 This Agreement is governed by the law of the country in which the Customer has its principal office, and the courts of that country shall have exclusive jurisdiction over any dispute arising out of or in connection with it. Before starting proceedings, the Parties shall attempt to resolve any dispute through negotiation between senior managers for at least thirty days.
+
+18.6 This Agreement is executed electronically; each Party receives an electronic original. The following Schedules form part of it: Schedule 1 Specification; Schedule 2 Site Requirements; Schedule 3 Acceptance Test Protocol; Schedule 4 Support Services and Service Credits; Schedule 5 Spare Parts Price List; Schedule 6 Data Processing Terms.
+
+Signed for and on behalf of Sampleford Laboratory Systems Ltd
+Name: Jordan Sample
+Title: Managing Director
+Date: 26 January 2026
+
+Signed for and on behalf of Examplewood Research Institute
+Name: Alex Example
+Title: Chief Operating Officer
+Date: 28 January 2026

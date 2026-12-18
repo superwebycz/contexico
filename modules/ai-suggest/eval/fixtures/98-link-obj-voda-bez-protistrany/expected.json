@@ -1,0 +1,14 @@
+{
+    "language": "cs",
+    "note": "propojení (milník 19): Objednávka balené vody",
+    "document_type_code": "objednavka",
+    "department": "Obchodní",
+    "fields": {},
+    "references": [],
+    "relations": [
+        {
+            "type_code": "smlouva",
+            "quote": "dle smlouvy o dodávkách vody ze dne 12. 5. 2026"
+        }
+    ]
+}

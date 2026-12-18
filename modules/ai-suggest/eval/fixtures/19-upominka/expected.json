@@ -1,0 +1,14 @@
+{
+  "language": "cs",
+  "note": "upomínka – zmiňuje fakturu, ale je to dopis",
+  "document_type_code": "korespondence",
+  "department": "Finanční",
+  "fields": {
+    "subject": "Neuhrazená faktura FV-2026-0901",
+    "letter_date": "2026-10-03"
+  },
+  "summary_keywords": [
+    "upomín",
+    "neuhrazen"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "manifest_version": 1,
+  "id": "hello-webhook",
+  "name": "Hello webhook",
+  "version": "1.0.0",
+  "description": "Receives signed webhooks, verifies the signature and logs the event.",
+  "author": "Contexico",
+  "license": "MIT",
+  "requires": { "contexico": ">=0.9.0" },
+  "scopes": ["documents:read"],
+  "events": ["document.created", "document.approved"],
+  "webhook_url": "http://127.0.0.1:9201/hook"
+}

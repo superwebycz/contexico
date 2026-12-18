@@ -1,0 +1,14 @@
+{
+    "language": "cs",
+    "note": "propojení (milník 18): Faktura FV-2026-1050",
+    "document_type_code": "faktura",
+    "department": "Finanční",
+    "fields": {},
+    "references": [
+        {
+            "type_code": "objednavka",
+            "number": "20261101"
+        }
+    ],
+    "relations": []
+}

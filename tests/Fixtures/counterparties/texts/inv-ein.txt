@@ -1,0 +1,8 @@
+INVOICE
+Invoice No.: INV-2026-2210
+Cedar Ridge Supply LLC
+410 Harbor Road, Portland
+EIN: 12-3456789
+Bill to: Měřicí odběratel a.s.
+Warehouse shelving, 12 units
+Total due: 3 960.00 USD

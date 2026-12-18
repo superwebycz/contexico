@@ -1,0 +1,5 @@
+Faktura – daňový doklad
+Číslo faktury: FV-2026-1045
+Dodavatel: Kancelář Alfa s.r.o., IČO: 12345678
+Vaše objednávka č.: OBJ-2026-1199
+Celkem k úhradě: 3 025,00 Kč

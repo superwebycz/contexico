@@ -1,0 +1,5 @@
+INVOICE
+Supplier: Willowmere Furniture Ltd, Company ID: 46280593
+Customer: Measurement Customer Inc., Company ID: 87654321
+Two reception sofas as per the supply contract signed on 14 July 2026.
+Total due: 3 100.00 EUR

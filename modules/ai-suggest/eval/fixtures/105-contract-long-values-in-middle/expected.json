@@ -1,0 +1,18 @@
+{
+  "language": "en",
+  "note": "dlouhá anglická smlouva (~30 000 znaků) – cena kolem 35 % a platnost kolem 68 % textu, mimo okno 12 000 znaků",
+  "document_type_code": "smlouva",
+  "department": "Obchodní",
+  "fields": {
+    "contract_number": "ESA-2026-0732",
+    "price": {
+      "value": 248750,
+      "currency": "EUR"
+    },
+    "valid_to": "2028-09-30"
+  },
+  "summary_keywords": [
+    "equipment",
+    "freezer"
+  ]
+}

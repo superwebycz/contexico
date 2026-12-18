@@ -1,0 +1,18 @@
+{
+  "language": "cs",
+  "note": "objednávka",
+  "document_type_code": "objednavka",
+  "department": "Obchodní",
+  "fields": {
+    "order_number": "OBJ-2026-0091",
+    "order_total": {
+      "value": 36300,
+      "currency": "CZK"
+    },
+    "payment": "Převodem"
+  },
+  "summary_keywords": [
+    "objednáv",
+    "židl"
+  ]
+}

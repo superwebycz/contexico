@@ -1,0 +1,7 @@
+OBJEDNÁVKA č. OBJ-2026-1101
+Dodavatel: Kancelář Alfa s.r.o., IČO: 12345678
+Odběratel: Měřicí odběratel a.s., IČO: 87654321
+Na základě rámcové smlouvy č. SML-2026-107 u Vás objednáváme:
+40 ks kancelářská židle Ergo
+Datum objednávky: 5. 10. 2026
+Celkem bez DPH: 120 000,00 Kč

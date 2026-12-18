@@ -1,0 +1,20 @@
+# systemd unit for the worker of the Contexico AI module (sample; adjust User and paths).
+# Install: copy to /etc/systemd/system/, then: systemctl daemon-reload && systemctl enable --now ai-suggest-worker
+# SIGTERM lets the worker finish the current job; an interrupted job returns to the queue on the next start.
+[Unit]
+Description=Contexico AI module - worker
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/opt/contexico/modules/ai-suggest
+ExecStart=/usr/bin/php bin/ai-suggest worker
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=330
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

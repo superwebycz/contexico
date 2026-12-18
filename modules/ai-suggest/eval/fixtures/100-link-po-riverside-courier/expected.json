@@ -1,0 +1,14 @@
+{
+    "language": "en",
+    "note": "propojení (milník 19): Purchase order Riverside courier",
+    "document_type_code": "objednavka",
+    "department": "Obchodní",
+    "fields": {},
+    "references": [],
+    "relations": [
+        {
+            "type_code": "smlouva",
+            "quote": "under the service agreement dated 4 May 2026"
+        }
+    ]
+}

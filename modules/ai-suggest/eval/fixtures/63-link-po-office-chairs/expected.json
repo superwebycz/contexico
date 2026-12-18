@@ -1,0 +1,14 @@
+{
+    "language": "en",
+    "note": "propojení (milník 19): Purchase order PO-2026-1909 Oakridge Seating",
+    "document_type_code": "objednavka",
+    "department": "Obchodní",
+    "fields": {},
+    "references": [
+        {
+            "type_code": "smlouva",
+            "number": "CTR-2026-1912"
+        }
+    ],
+    "relations": []
+}

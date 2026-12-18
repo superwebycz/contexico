@@ -1,0 +1,14 @@
+{
+    "language": "en",
+    "note": "propojení (milník 19): Purchase order pallet storage",
+    "document_type_code": "objednavka",
+    "department": "Obchodní",
+    "fields": {},
+    "references": [],
+    "relations": [
+        {
+            "type_code": "smlouva",
+            "quote": "under the transport services agreement dated 10 March 2026"
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 8
+    treatPhpDocTypesAsCertain: false
+    paths:
+        - app
+        - bin
+        - database
+        - routes
+        - tests
+        - tools/semantic-prototype
+    scanFiles:
+        - modules/ai-suggest/src/Text/Folding.php
+        - modules/ai-suggest/src/Suggestion/ReferenceRules.php

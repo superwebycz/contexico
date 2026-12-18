@@ -1,0 +1,183 @@
+{
+  "document_types": {
+    "data": [
+      {
+        "id": 1,
+        "code": "faktura",
+        "name": "Faktura",
+        "fields": [
+          {
+            "key": "invoice_number",
+            "name": "Číslo faktury",
+            "data_type": "text",
+            "required": true,
+            "options": null
+          },
+          {
+            "key": "due_date",
+            "name": "Datum splatnosti",
+            "data_type": "date",
+            "required": true,
+            "options": null
+          },
+          {
+            "key": "amount_total",
+            "name": "Celkem k úhradě",
+            "data_type": "amount",
+            "required": true,
+            "options": null
+          },
+          {
+            "key": "supplier",
+            "name": "Dodavatel",
+            "data_type": "text",
+            "required": false,
+            "options": null
+          }
+        ],
+        "linking": [
+          "objednavka",
+          "smlouva",
+          "faktura"
+        ]
+      },
+      {
+        "id": 2,
+        "code": "smlouva",
+        "name": "Smlouva",
+        "fields": [
+          {
+            "key": "contract_number",
+            "name": "Číslo smlouvy",
+            "data_type": "text",
+            "required": true,
+            "options": null
+          },
+          {
+            "key": "valid_to",
+            "name": "Platnost do",
+            "data_type": "date",
+            "required": false,
+            "options": null
+          },
+          {
+            "key": "price",
+            "name": "Cena",
+            "data_type": "amount",
+            "required": false,
+            "options": null
+          }
+        ],
+        "linking": [
+          "smlouva"
+        ]
+      },
+      {
+        "id": 3,
+        "code": "dodaci_list",
+        "name": "Dodací list",
+        "fields": [
+          {
+            "key": "delivery_number",
+            "name": "Číslo dodacího listu",
+            "data_type": "text",
+            "required": true,
+            "options": null
+          },
+          {
+            "key": "delivery_date",
+            "name": "Datum dodání",
+            "data_type": "date",
+            "required": false,
+            "options": null
+          },
+          {
+            "key": "items_count",
+            "name": "Počet položek",
+            "data_type": "number",
+            "required": false,
+            "options": null
+          }
+        ],
+        "linking": []
+      },
+      {
+        "id": 4,
+        "code": "objednavka",
+        "name": "Objednávka",
+        "fields": [
+          {
+            "key": "order_number",
+            "name": "Číslo objednávky",
+            "data_type": "text",
+            "required": true,
+            "options": null
+          },
+          {
+            "key": "order_total",
+            "name": "Celková cena",
+            "data_type": "amount",
+            "required": false,
+            "options": null
+          },
+          {
+            "key": "payment",
+            "name": "Způsob platby",
+            "data_type": "select",
+            "required": false,
+            "options": [
+              "Převodem",
+              "Kartou",
+              "Hotově"
+            ]
+          }
+        ],
+        "linking": [
+          "smlouva"
+        ]
+      },
+      {
+        "id": 5,
+        "code": "korespondence",
+        "name": "Korespondence",
+        "fields": [
+          {
+            "key": "subject",
+            "name": "Věc",
+            "data_type": "text",
+            "required": true,
+            "options": null
+          },
+          {
+            "key": "letter_date",
+            "name": "Datum dopisu",
+            "data_type": "date",
+            "required": false,
+            "options": null
+          }
+        ],
+        "linking": []
+      }
+    ]
+  },
+  "departments": {
+    "data": [
+      {
+        "id": 10,
+        "name": "Finanční"
+      },
+      {
+        "id": 11,
+        "name": "Obchodní"
+      },
+      {
+        "id": 12,
+        "name": "Provozní"
+      },
+      {
+        "id": 13,
+        "name": "Sekretariát"
+      }
+    ]
+  }
+}

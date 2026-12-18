@@ -1,0 +1,16 @@
+{
+  "language": "cs",
+  "note": "dodatek ke smlouvě",
+  "document_type_code": "smlouva",
+  "department": "Obchodní",
+  "fields": {
+    "contract_number": "KS-2025-0310",
+    "price": {
+      "value": 175000,
+      "currency": "CZK"
+    }
+  },
+  "summary_keywords": [
+    "dodat"
+  ]
+}

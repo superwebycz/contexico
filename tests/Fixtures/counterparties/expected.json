@@ -1,0 +1,759 @@
+{
+    "our_company": [
+        {
+            "name": "Měřicí odběratel a.s.",
+            "ico": "87654321",
+            "dic": "CZ87654321"
+        }
+    ],
+    "types": {
+        "invoice": {
+            "name": "Faktura",
+            "counterparties": true,
+            "fields": [
+                {
+                    "key": "invoice_number",
+                    "name": "Číslo faktury",
+                    "data_type": "text"
+                },
+                {
+                    "key": "supplier_ico",
+                    "name": "IČO dodavatele",
+                    "data_type": "text"
+                },
+                {
+                    "key": "supplier_ein",
+                    "name": "EIN dodavatele",
+                    "data_type": "text"
+                }
+            ]
+        },
+        "order": {
+            "name": "Objednávka",
+            "counterparties": true,
+            "fields": [
+                {
+                    "key": "order_number",
+                    "name": "Číslo objednávky",
+                    "data_type": "text"
+                }
+            ]
+        },
+        "contract": {
+            "name": "Smlouva",
+            "counterparties": true,
+            "fields": [
+                {
+                    "key": "contract_number",
+                    "name": "Číslo smlouvy",
+                    "data_type": "text"
+                }
+            ]
+        }
+    },
+    "documents": {
+        "fv-ico-dic": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-2201 Truhlářství Javor",
+            "file": "texts/fv-ico-dic.txt",
+            "fields": {},
+            "case": "IČO and DIČ of the same firm under each other: one counterparty"
+        },
+        "fv-slepene-sloupce": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-2202 Elektro Rybník",
+            "file": "texts/fv-slepene-sloupce.txt",
+            "fields": {},
+            "case": "glued columns from pdftotext, the supplier and our company on the same lines"
+        },
+        "fv-odberatel-nase-ico": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-2203 Úklidová firma Lesk",
+            "file": "texts/fv-odberatel-nase-ico.txt",
+            "fields": {},
+            "case": "our IČO and DIČ in the Odběratel block above the supplier, an IBAN"
+        },
+        "obj-vrana": {
+            "type": "order",
+            "language": "cs",
+            "name": "Objednávka OBJ-2026-2204 Kominictví Vrána",
+            "file": "texts/obj-vrana.txt",
+            "fields": {},
+            "case": "the firm of the remembered name with its IČ"
+        },
+        "fv-vrana-bez-ico": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-2205 Kominictví Vrána",
+            "file": "texts/fv-vrana-bez-ico.txt",
+            "fields": {},
+            "case": "no IČO of the supplier, only our company and the name: a counterparty only from the remembered name"
+        },
+        "sml-dve-firmy": {
+            "type": "contract",
+            "language": "cs",
+            "name": "Dohoda o postoupení smlouvy SML-2026-2206",
+            "file": "texts/sml-dve-firmy.txt",
+            "fields": {},
+            "case": "two different firms on one document (and our company): two counterparties; the second one by its DIČ only"
+        },
+        "inv-company-no": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-2207 Harrowgate Joinery",
+            "file": "texts/inv-company-no.txt",
+            "fields": {},
+            "case": "UK Company No and VAT Reg No GB of one firm: two counterparties until an administrator merges them"
+        },
+        "ctr-company-registration-no": {
+            "type": "contract",
+            "language": "en",
+            "name": "Maintenance agreement CTR-2026-2208 Harrowgate Joinery",
+            "file": "texts/ctr-company-registration-no.txt",
+            "fields": {},
+            "case": "Company Registration No of the same UK firm"
+        },
+        "inv-company-number-sc": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-2209 Glenmorrow Print",
+            "file": "texts/inv-company-number-sc.txt",
+            "fields": {},
+            "case": "Company Number of a Scottish firm (two letters and six digits), a CRN beside it"
+        },
+        "inv-ein": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-2210 Cedar Ridge Supply",
+            "file": "texts/inv-ein.txt",
+            "fields": {
+                "supplier_ein": "12-3456789"
+            },
+            "case": "US EIN with the hyphen in the text and in the field supplier_ein"
+        },
+        "ctr-tax-id-ein": {
+            "type": "contract",
+            "language": "en",
+            "name": "Supply agreement CTR-2026-2211 Cedar Ridge Supply",
+            "file": "texts/ctr-tax-id-ein.txt",
+            "fields": {},
+            "case": "Tax ID in the EIN form 12-3456789: not a VAT number, a company"
+        },
+        "po-fein": {
+            "type": "order",
+            "language": "en",
+            "name": "Purchase order PO-2026-2212 Cedar Ridge Supply",
+            "file": "texts/po-fein.txt",
+            "fields": {},
+            "case": "FEIN with nine bare digits"
+        },
+        "inv-abn": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Tax invoice INV-2026-2213 Wattle Creek",
+            "file": "texts/inv-abn.txt",
+            "fields": {},
+            "case": "Australian ABN of 11 digits in groups without a colon, a CRN beside it"
+        },
+        "rechnung-ust-idnr": {
+            "type": "invoice",
+            "language": "de",
+            "name": "Rechnung RE-2026-2214 Lindenhof Maschinenbau",
+            "file": "texts/rechnung-ust-idnr.txt",
+            "fields": {},
+            "case": "German USt-IdNr. with spaces, Handelsregister HRB, the word ein before a number, an IBAN"
+        },
+        "inv-eu-vat-fr": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-2215 Atelier Beaumarais",
+            "file": "texts/inv-eu-vat-fr.txt",
+            "fields": {},
+            "case": "EU VAT No of a French firm, FR with a two-digit key"
+        },
+        "inv-eu-vat-at": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-2216 Alpenglanz Handels",
+            "file": "texts/inv-eu-vat-at.txt",
+            "fields": {},
+            "case": "Austrian UID-Nr. ATU"
+        },
+        "inv-ssn-sole-trader": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-2217 Ellery Design Studio",
+            "file": "texts/inv-ssn-sole-trader.txt",
+            "fields": {
+                "supplier_ein": "123-45-6789"
+            },
+            "case": "a sole trader with an SSN under Tax ID and in the field supplier_ein: nothing read"
+        },
+        "inv-bare-tax-id": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-2218 Maple Hollow Studio",
+            "file": "texts/inv-bare-tax-id.txt",
+            "fields": {},
+            "case": "nine bare digits under Tax ID and a phone number in the EIN form: nothing read"
+        },
+        "inv-federal-tax-id": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-2219 Bluegate Freight",
+            "file": "texts/inv-federal-tax-id.txt",
+            "fields": {},
+            "case": "nine bare digits under Federal Tax ID: nothing read"
+        },
+        "inv-charity": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-2220 Brookfield Community Trust",
+            "file": "texts/inv-charity.txt",
+            "fields": {},
+            "case": "UK charity: its Company No is read, its Charity Registration No is not"
+        }
+    },
+    "identifiers": {
+        "fv-ico-dic": [
+            {
+                "kind": "company",
+                "value": "41862739",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ41862739",
+                "source": "text"
+            }
+        ],
+        "fv-slepene-sloupce": [
+            {
+                "kind": "company",
+                "value": "63195728",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ63195728",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ87654321",
+                "source": "text"
+            }
+        ],
+        "fv-odberatel-nase-ico": [
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ87654321",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "52714069",
+                "source": "text"
+            }
+        ],
+        "obj-vrana": [
+            {
+                "kind": "company",
+                "value": "47290615",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "fv-vrana-bez-ico": [
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ87654321",
+                "source": "text"
+            }
+        ],
+        "sml-dve-firmy": [
+            {
+                "kind": "company",
+                "value": "59318274",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ59318274",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ63195728",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "inv-company-no": [
+            {
+                "kind": "company",
+                "value": "07294613",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "GB318407265",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ87654321",
+                "source": "text"
+            }
+        ],
+        "ctr-company-registration-no": [
+            {
+                "kind": "company",
+                "value": "07294613",
+                "source": "text"
+            }
+        ],
+        "inv-company-number-sc": [
+            {
+                "kind": "company",
+                "value": "SC123456",
+                "source": "text"
+            }
+        ],
+        "inv-ein": [
+            {
+                "kind": "company",
+                "value": "123456789",
+                "source": "field"
+            },
+            {
+                "kind": "company",
+                "value": "123456789",
+                "source": "text"
+            }
+        ],
+        "ctr-tax-id-ein": [
+            {
+                "kind": "company",
+                "value": "123456789",
+                "source": "text"
+            }
+        ],
+        "po-fein": [
+            {
+                "kind": "company",
+                "value": "123456789",
+                "source": "text"
+            }
+        ],
+        "inv-abn": [
+            {
+                "kind": "company",
+                "value": "63418270935",
+                "source": "text"
+            }
+        ],
+        "rechnung-ust-idnr": [
+            {
+                "kind": "vat",
+                "value": "DE274961538",
+                "source": "text"
+            }
+        ],
+        "inv-eu-vat-fr": [
+            {
+                "kind": "vat",
+                "value": "FR41503918274",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ87654321",
+                "source": "text"
+            }
+        ],
+        "inv-eu-vat-at": [
+            {
+                "kind": "vat",
+                "value": "ATU61938275",
+                "source": "text"
+            }
+        ],
+        "inv-ssn-sole-trader": [],
+        "inv-bare-tax-id": [],
+        "inv-federal-tax-id": [],
+        "inv-charity": [
+            {
+                "kind": "company",
+                "value": "05827316",
+                "source": "text"
+            }
+        ]
+    },
+    "not_read": {
+        "fv-odberatel-nase-ico": [
+            {
+                "quote": "IBAN CZ42 0300 0000 0002 7319 4105",
+                "why": "a bank account, never an identifier"
+            }
+        ],
+        "inv-company-no": [
+            {
+                "quote": "Customer Registration No: 2345678",
+                "why": "a registration label without the word Company (a customer number); read, it would be the company 02345678"
+            },
+            {
+                "quote": "VAT 20 %: 840.00 GBP",
+                "why": "the VAT amount, not a VAT number"
+            },
+            {
+                "quote": "IBAN: GB15 MIDL 4005 1572 9461 83",
+                "why": "a bank account, never an identifier"
+            }
+        ],
+        "inv-company-number-sc": [
+            {
+                "quote": "CRN: 12345678",
+                "why": "CRN is also a Customer Reference Number, never a label"
+            }
+        ],
+        "inv-abn": [
+            {
+                "quote": "CRN: 123 456 789A",
+                "why": "an Australian Customer Reference Number; read as a company it would be 123456789, the EIN of Cedar Ridge Supply"
+            }
+        ],
+        "rechnung-ust-idnr": [
+            {
+                "quote": "Handelsregister: HRB 12345",
+                "why": "a register number is unique only with its register court (§ 8 HGB)"
+            },
+            {
+                "quote": "Kundennummer ein: 401927365",
+                "why": "the German word ein, not the label EIN (EIN, FEIN and ABN are compared with case)"
+            },
+            {
+                "quote": "IBAN: DE21 3704 0044 0817 2934 56",
+                "why": "a bank account, never an identifier"
+            }
+        ],
+        "inv-ssn-sole-trader": [
+            {
+                "quote": "Tax ID: 123-45-6789",
+                "why": "the SSN form 123-45-6789 is personal data, never read"
+            },
+            {
+                "field": "supplier_ein",
+                "value": "123-45-6789",
+                "why": "the SSN form in an EIN field, never read"
+            }
+        ],
+        "inv-bare-tax-id": [
+            {
+                "quote": "Tax ID: 123456789",
+                "why": "nine bare digits after a general tax label are often an SSN, an ITIN or a personal tax number; only the form 12-3456789 is read there"
+            },
+            {
+                "quote": "Tel: 12-3456789",
+                "why": "a phone number in the EIN form; Tel is no label"
+            }
+        ],
+        "inv-federal-tax-id": [
+            {
+                "quote": "Federal Tax ID: 123456789",
+                "why": "nine bare digits after a general tax label; only the form 12-3456789 is read there"
+            }
+        ],
+        "inv-charity": [
+            {
+                "quote": "Charity Registration No: 1123456",
+                "why": "a registration label without the word Company; read, it would be the company 01123456"
+            }
+        ]
+    },
+    "remembered_names": [
+        {
+            "name": "Kominictví Vrána",
+            "identifier": {
+                "kind": "company",
+                "value": "47290615"
+            },
+            "documents": [
+                "obj-vrana",
+                "fv-vrana-bez-ico"
+            ],
+            "counterparty": "vrana",
+            "why": "fv-vrana-bez-ico names its supplier without an IČO; the approved name gives it the counterparty of the IČO 47290615, which obj-vrana already has, and no new one"
+        }
+    ],
+    "counterparties": {
+        "javor": {
+            "firm": "Truhlářství Javor s.r.o.",
+            "identifiers": [
+                {
+                    "kind": "company",
+                    "value": "41862739"
+                },
+                {
+                    "kind": "vat",
+                    "value": "CZ41862739"
+                }
+            ],
+            "documents": [
+                "fv-ico-dic"
+            ],
+            "why": "an IČO and a Czech DIČ of the same digits are one firm"
+        },
+        "rybnik": {
+            "firm": "Elektro Rybník s.r.o.",
+            "identifiers": [
+                {
+                    "kind": "company",
+                    "value": "63195728"
+                },
+                {
+                    "kind": "vat",
+                    "value": "CZ63195728"
+                }
+            ],
+            "documents": [
+                "fv-slepene-sloupce",
+                "sml-dve-firmy"
+            ],
+            "why": "found in sml-dve-firmy by the DIČ alone, whichever document comes first"
+        },
+        "lesk": {
+            "firm": "Úklidová firma Lesk s.r.o.",
+            "identifiers": [
+                {
+                    "kind": "company",
+                    "value": "52714069"
+                }
+            ],
+            "documents": [
+                "fv-odberatel-nase-ico"
+            ],
+            "why": "our IČO and DIČ above it in the Odběratel block are left out"
+        },
+        "vrana": {
+            "firm": "Kominictví Vrána s.r.o.",
+            "identifiers": [
+                {
+                    "kind": "company",
+                    "value": "47290615"
+                }
+            ],
+            "documents": [
+                "obj-vrana"
+            ],
+            "documents_with_remembered_names": [
+                "obj-vrana",
+                "fv-vrana-bez-ico"
+            ],
+            "why": "fv-vrana-bez-ico gets it only once the remembered name is approved"
+        },
+        "modrin": {
+            "firm": "Stavitelství Modřín s.r.o.",
+            "identifiers": [
+                {
+                    "kind": "company",
+                    "value": "59318274"
+                },
+                {
+                    "kind": "vat",
+                    "value": "CZ59318274"
+                }
+            ],
+            "documents": [
+                "sml-dve-firmy"
+            ],
+            "why": "the other firm of the document with two firms"
+        },
+        "harrowgate": {
+            "firm": "Harrowgate Joinery Ltd",
+            "identifiers": [
+                {
+                    "kind": "company",
+                    "value": "07294613"
+                }
+            ],
+            "documents": [
+                "inv-company-no",
+                "ctr-company-registration-no"
+            ],
+            "why": "Company No and Company Registration No give the same company identifier"
+        },
+        "harrowgate-vat": {
+            "firm": "Harrowgate Joinery Ltd",
+            "identifiers": [
+                {
+                    "kind": "vat",
+                    "value": "GB318407265"
+                }
+            ],
+            "documents": [
+                "inv-company-no"
+            ],
+            "why": "a company identifier and a VAT number are compared only for CZ and 8 digits, so the GB VAT number is a counterparty of its own; the automatic synchronization never merges"
+        },
+        "glenmorrow": {
+            "firm": "Glenmorrow Print Ltd",
+            "identifiers": [
+                {
+                    "kind": "company",
+                    "value": "SC123456"
+                }
+            ],
+            "documents": [
+                "inv-company-number-sc"
+            ],
+            "why": "Company Number keeps its two letters"
+        },
+        "cedar-ridge": {
+            "firm": "Cedar Ridge Supply LLC",
+            "identifiers": [
+                {
+                    "kind": "company",
+                    "value": "123456789"
+                }
+            ],
+            "documents": [
+                "inv-ein",
+                "ctr-tax-id-ein",
+                "po-fein"
+            ],
+            "why": "EIN, Tax ID in the EIN form and FEIN give the same nine digits; any number of the set read by mistake as 123456789 (SSN, bare Tax ID, Federal Tax ID, Tel, CRN) would add its document here"
+        },
+        "wattle-creek": {
+            "firm": "Wattle Creek Pty Ltd",
+            "identifiers": [
+                {
+                    "kind": "company",
+                    "value": "63418270935"
+                }
+            ],
+            "documents": [
+                "inv-abn"
+            ],
+            "why": "an ABN keeps all 11 digits"
+        },
+        "lindenhof": {
+            "firm": "Lindenhof Maschinenbau GmbH",
+            "identifiers": [
+                {
+                    "kind": "vat",
+                    "value": "DE274961538"
+                }
+            ],
+            "documents": [
+                "rechnung-ust-idnr"
+            ],
+            "why": "only the USt-IdNr.; no counterparty from HRB 12345 or the number after ein"
+        },
+        "beaumarais": {
+            "firm": "Atelier Beaumarais SARL",
+            "identifiers": [
+                {
+                    "kind": "vat",
+                    "value": "FR41503918274"
+                }
+            ],
+            "documents": [
+                "inv-eu-vat-fr"
+            ],
+            "why": "our Czech DIČ on the same invoice is left out"
+        },
+        "alpenglanz": {
+            "firm": "Alpenglanz Handels GmbH",
+            "identifiers": [
+                {
+                    "kind": "vat",
+                    "value": "ATU61938275"
+                }
+            ],
+            "documents": [
+                "inv-eu-vat-at"
+            ],
+            "why": "an Austrian VAT number starts with ATU"
+        },
+        "brookfield": {
+            "firm": "Brookfield Community Trust",
+            "identifiers": [
+                {
+                    "kind": "company",
+                    "value": "05827316"
+                }
+            ],
+            "documents": [
+                "inv-charity"
+            ],
+            "why": "no second counterparty from the charity number"
+        }
+    },
+    "without_counterparty": [
+        "fv-vrana-bez-ico",
+        "inv-ssn-sole-trader",
+        "inv-bare-tax-id",
+        "inv-federal-tax-id"
+    ],
+    "without_counterparty_with_remembered_names": [
+        "inv-ssn-sole-trader",
+        "inv-bare-tax-id",
+        "inv-federal-tax-id"
+    ],
+    "merges": [
+        {
+            "source": "harrowgate-vat",
+            "target": "harrowgate",
+            "why": "Company No × GB VAT: two counterparties of one firm, one after the administrator merges them; a new synchronization keeps them one",
+            "result": {
+                "identifiers": [
+                    {
+                        "kind": "company",
+                        "value": "07294613"
+                    },
+                    {
+                        "kind": "vat",
+                        "value": "GB318407265"
+                    }
+                ],
+                "documents": [
+                    "inv-company-no",
+                    "ctr-company-registration-no"
+                ]
+            },
+            "counterparties_after": 13
+        }
+    ]
+}

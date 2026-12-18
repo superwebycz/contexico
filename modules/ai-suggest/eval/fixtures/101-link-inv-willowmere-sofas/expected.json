@@ -1,0 +1,14 @@
+{
+    "language": "en",
+    "note": "propojení (milník 19): Invoice Willowmere sofas",
+    "document_type_code": "faktura",
+    "department": "Finanční",
+    "fields": {},
+    "references": [],
+    "relations": [
+        {
+            "type_code": "smlouva",
+            "quote": "as per the supply contract signed on 14 July 2026"
+        }
+    ]
+}

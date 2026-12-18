@@ -1,0 +1,14 @@
+{
+    "language": "en",
+    "note": "propojení (milník 19): Invoice INV-2026-1909 Hollow Oak",
+    "document_type_code": "faktura",
+    "department": "Finanční",
+    "fields": {},
+    "references": [
+        {
+            "type_code": "objednavka",
+            "number": "PO-2026-1907"
+        }
+    ],
+    "relations": []
+}

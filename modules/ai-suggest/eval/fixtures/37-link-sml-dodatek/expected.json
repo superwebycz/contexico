@@ -1,0 +1,14 @@
+{
+    "language": "cs",
+    "note": "propojení (milník 18): Dodatek č. 1 ke smlouvě SML-2026-107",
+    "document_type_code": "smlouva",
+    "department": "Obchodní",
+    "fields": {},
+    "references": [
+        {
+            "type_code": "smlouva",
+            "number": "SML-2026-107"
+        }
+    ],
+    "relations": []
+}

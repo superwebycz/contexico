@@ -1,0 +1,17 @@
+{
+  "language": "cs",
+  "note": "datum s měsícem slovem",
+  "document_type_code": "faktura",
+  "department": "Finanční",
+  "fields": {
+    "invoice_number": "FV-2026-4004",
+    "due_date": "2026-11-15",
+    "amount_total": {
+      "value": 999.9,
+      "currency": "CZK"
+    }
+  },
+  "summary_keywords": [
+    "faktur"
+  ]
+}

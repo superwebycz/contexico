@@ -1,0 +1,14 @@
+{
+    "language": "en",
+    "note": "propojení (milník 18): Credit note CN-2026-1202",
+    "document_type_code": "faktura",
+    "department": "Finanční",
+    "fields": {},
+    "references": [
+        {
+            "type_code": "faktura",
+            "number": "INV-2026-1042"
+        }
+    ],
+    "relations": []
+}

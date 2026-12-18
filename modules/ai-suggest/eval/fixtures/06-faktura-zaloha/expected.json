@@ -1,0 +1,18 @@
+{
+  "language": "cs",
+  "note": "zálohová faktura",
+  "document_type_code": "faktura",
+  "department": "Finanční",
+  "fields": {
+    "invoice_number": "ZF-2026-015",
+    "due_date": "2026-10-05",
+    "amount_total": {
+      "value": 10000,
+      "currency": "CZK"
+    },
+    "supplier": "Ukázková dodávka s.r.o."
+  },
+  "summary_keywords": [
+    "záloh"
+  ]
+}

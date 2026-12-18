@@ -1,0 +1,5 @@
+INVOICE
+Invoice No.: INV-2026-1930
+Supplier: Riverside Logistics Ltd, Company ID: 70412583
+Storage fees for June 2026 under the framework agreement dated 10 March 2026.
+Total due: 2 400.00 EUR

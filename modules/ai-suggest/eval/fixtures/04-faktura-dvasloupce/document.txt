@@ -1,0 +1,7 @@
+Faktura – daňový doklad č. FV-2026-1002
+Dodavatel:                              Odběratel:
+Ukázková dodávka s.r.o.                 Demo odběratel a.s.
+IČO: 12345678                           IČO: 87654321
+Číslo faktury: FV-2026-1002             Datum splatnosti: 30. 10. 2026
+Celkem                                  1 000,00 Kč
+Celkem k úhradě                         12 100,00 Kč

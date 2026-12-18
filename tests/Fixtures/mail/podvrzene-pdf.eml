@@ -1,0 +1,21 @@
+From: Dodavatel <dodavatel@example.test>
+To: faktury@example.test
+Subject: Podvrh RUNID
+Date: Wed, 25 Nov 2026 10:00:00 +0100
+Message-ID: <RUNID.spoof@example.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mixed-boundary"
+
+--mixed-boundary
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Faktura v priloze.
+--mixed-boundary
+Content-Type: application/pdf; name="RUNID-podvrh.pdf"
+Content-Disposition: attachment; filename="RUNID-podvrh.pdf"
+Content-Transfer-Encoding: base64
+
+TVqQAAMAAAAEAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAFBFAAA=
+--mixed-boundary--

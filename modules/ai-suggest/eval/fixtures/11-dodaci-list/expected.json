@@ -1,0 +1,16 @@
+{
+  "language": "cs",
+  "note": "dodací list",
+  "document_type_code": "dodaci_list",
+  "department": "Provozní",
+  "fields": {
+    "delivery_number": "DL-2026-5512",
+    "delivery_date": "2026-10-02",
+    "items_count": 14
+  },
+  "summary_keywords": [
+    "dodací",
+    "dodání",
+    "dodávk"
+  ]
+}

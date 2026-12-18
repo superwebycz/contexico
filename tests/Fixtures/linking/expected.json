@@ -1,0 +1,2531 @@
+{
+    "documents": {
+        "obj-alfa": {
+            "type": "order",
+            "language": "cs",
+            "name": "Objednávka OBJ-2026-1101 Kancelář Alfa",
+            "file": "documents/obj-alfa.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 120000,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 18
+        },
+        "po-northwind": {
+            "type": "order",
+            "language": "en",
+            "name": "Purchase order PO-2026-1102 Northwind",
+            "file": "documents/po-northwind.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 8400,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 18
+        },
+        "po-space": {
+            "type": "order",
+            "language": "en",
+            "name": "Purchase order Harbor Tools",
+            "file": "documents/po-space.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 1260,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 18
+        },
+        "po-name-only": {
+            "type": "order",
+            "language": "en",
+            "name": "102-order-po-2026-1103-brightline",
+            "file": "documents/po-name-only.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 1840,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 18
+        },
+        "obj-dup-beta": {
+            "type": "order",
+            "language": "cs",
+            "name": "Objednávka OBJ-2026-1150 Beta",
+            "file": "documents/obj-dup-beta.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 18150,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 18
+        },
+        "obj-dup-gama": {
+            "type": "order",
+            "language": "cs",
+            "name": "Objednávka OBJ-2026-1150 Gama",
+            "file": "documents/obj-dup-gama.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 9680,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 18
+        },
+        "sod-delta": {
+            "type": "contract",
+            "language": "cs",
+            "name": "Smlouva o dílo SOD/2026/932",
+            "file": "documents/sod-delta.txt",
+            "fields": {
+                "contract_value": {
+                    "value": 450000,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 18
+        },
+        "sml-ramcova": {
+            "type": "contract",
+            "language": "cs",
+            "name": "Rámcová smlouva Kancelář Alfa",
+            "file": "documents/sml-ramcova.txt",
+            "fields": {},
+            "milestone": 18
+        },
+        "ctr-service": {
+            "type": "contract",
+            "language": "en",
+            "name": "Service agreement Northwind",
+            "file": "documents/ctr-service.txt",
+            "fields": {},
+            "milestone": 18
+        },
+        "sml-dodatek": {
+            "type": "contract",
+            "language": "cs",
+            "name": "Dodatek č. 1 ke smlouvě SML-2026-107",
+            "file": "documents/sml-dodatek.txt",
+            "fields": {},
+            "milestone": 18
+        },
+        "ctr-amendment": {
+            "type": "contract",
+            "language": "en",
+            "name": "Amendment No. 1 to the service agreement",
+            "file": "documents/ctr-amendment.txt",
+            "fields": {},
+            "milestone": 18
+        },
+        "fv-objednavka-smlouva": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1042 Kancelář Alfa",
+            "file": "documents/fv-objednavka-smlouva.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 145200,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 18
+        },
+        "inv-po-contract": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-1042 Northwind",
+            "file": "documents/inv-po-contract.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 8400,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 18
+        },
+        "inv-po-space": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-1043 Harbor Tools",
+            "file": "documents/inv-po-space.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 1260,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 18
+        },
+        "fv-nejednoznacna": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1044",
+            "file": "documents/fv-nejednoznacna.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 18150,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 18
+        },
+        "fv-nenalezena": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1045",
+            "file": "documents/fv-nenalezena.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 3025,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 18
+        },
+        "fv-smlouva-lomitka": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1046 Kancelář Alfa",
+            "file": "documents/fv-smlouva-lomitka.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 54450,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 18
+        },
+        "inv-po-name": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-1047 Brightline",
+            "file": "documents/inv-po-name.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 1840,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 18
+        },
+        "inv-self": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-1048",
+            "file": "documents/inv-self.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 0,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 18
+        },
+        "fv-pole-smlouva": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1049 Northwind",
+            "file": "documents/fv-pole-smlouva.txt",
+            "fields": {
+                "invoice_number": "FV-2026-1049",
+                "contract_number": "CTR-2026-0311",
+                "amount_total": {
+                    "value": 24200,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 18
+        },
+        "fv-rusiva-cisla": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1050",
+            "file": "documents/fv-rusiva-cisla.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 1210,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 18
+        },
+        "db-k-fakture": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Dobropis DB-2026-1201 k faktuře FV-2026-1042",
+            "file": "documents/db-k-fakture.txt",
+            "fields": {
+                "amount_total": {
+                    "value": -6050,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 18
+        },
+        "cn-original": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Credit note CN-2026-1203",
+            "file": "documents/cn-original.txt",
+            "fields": {
+                "amount_total": {
+                    "value": -420,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 18
+        },
+        "db-puvodni": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Opravný doklad Kancelář Alfa",
+            "file": "documents/db-puvodni.txt",
+            "fields": {
+                "amount_total": {
+                    "value": -2420,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 18
+        },
+        "fv-ico-pod-stitkem": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1051 Gama",
+            "file": "documents/fv-ico-pod-stitkem.txt",
+            "fields": {
+                "invoice_number": "FV-2026-1051",
+                "supplier_ico": "24681357",
+                "amount_total": {
+                    "value": 4840,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 18
+        },
+        "inv-sloupce": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1052 Kancelář Alfa",
+            "file": "documents/inv-sloupce.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 12100,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 18
+        },
+        "cn-to-invoice": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Credit note CN-2026-1202",
+            "file": "documents/cn-to-invoice.txt",
+            "fields": {
+                "amount_total": {
+                    "value": -700,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 18
+        },
+        "obj-omikron": {
+            "type": "order",
+            "language": "cs",
+            "name": "Objednávka OBJ-2026-1901 Nábytek Omikron",
+            "file": "documents/obj-omikron.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 64000,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "obj-omikron-stoly": {
+            "type": "order",
+            "language": "cs",
+            "name": "Objednávka OBJ-2026-1902 Nábytek Omikron",
+            "file": "documents/obj-omikron-stoly.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 52000,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "po-riverside": {
+            "type": "order",
+            "language": "en",
+            "name": "Purchase order PO-2026-1903 Riverside",
+            "file": "documents/po-riverside.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 5600,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "obj-zeta": {
+            "type": "order",
+            "language": "cs",
+            "name": "Objednávka OBJ-2026-1904 Úklid Zeta",
+            "file": "documents/obj-zeta.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 18000,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "obj-zeta-okna": {
+            "type": "order",
+            "language": "cs",
+            "name": "Objednávka OBJ-2026-1905 Úklid Zeta",
+            "file": "documents/obj-zeta-okna.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 9500,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "obj-eta": {
+            "type": "order",
+            "language": "cs",
+            "name": "Objednávka OBJ-2026-1906 Tiskárna Éta",
+            "file": "documents/obj-eta.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 3000,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "po-hollow-oak": {
+            "type": "order",
+            "language": "en",
+            "name": "Purchase order PO-2026-1907 Hollow Oak",
+            "file": "documents/po-hollow-oak.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 3200,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "obj-lambda": {
+            "type": "order",
+            "language": "cs",
+            "name": "Objednávka OBJ-2026-1908 Lambda Facility",
+            "file": "documents/obj-lambda.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 7200,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "po-office-chairs": {
+            "type": "order",
+            "language": "en",
+            "name": "Purchase order PO-2026-1909 Oakridge Seating",
+            "file": "documents/po-office-chairs.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 6250,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "obj-kappa": {
+            "type": "order",
+            "language": "cs",
+            "name": "Objednávka OBJ-2026-1941 Sedadla Kappa",
+            "file": "documents/obj-kappa.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 87000,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "ctr-office-chairs": {
+            "type": "contract",
+            "language": "en",
+            "name": "Supply agreement CTR-2026-1912 Oakridge Seating",
+            "file": "documents/ctr-office-chairs.txt",
+            "fields": {
+                "contract_value": {
+                    "value": 25000,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "sml-ramcova-omikron": {
+            "type": "contract",
+            "language": "cs",
+            "name": "Rámcová smlouva SML-2026-1920 Nábytek Omikron",
+            "file": "documents/sml-ramcova-omikron.txt",
+            "fields": {},
+            "milestone": 19
+        },
+        "sml-kupni-omikron": {
+            "type": "contract",
+            "language": "cs",
+            "name": "Kupní smlouva SML-2026-1921 Nábytek Omikron",
+            "file": "documents/sml-kupni-omikron.txt",
+            "fields": {
+                "contract_value": {
+                    "value": 80000,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "sml-dodatek-omikron": {
+            "type": "contract",
+            "language": "cs",
+            "name": "Dodatek č. 1 k rámcové smlouvě Nábytek Omikron",
+            "file": "documents/sml-dodatek-omikron.txt",
+            "fields": {},
+            "milestone": 19
+        },
+        "sml-eta-tisk": {
+            "type": "contract",
+            "language": "cs",
+            "name": "Smlouva SML-2026-1922 Tiskárna Éta",
+            "file": "documents/sml-eta-tisk.txt",
+            "fields": {},
+            "milestone": 19
+        },
+        "sml-zeta-uklid": {
+            "type": "contract",
+            "language": "cs",
+            "name": "Smlouva o úklidu SML-2026-1923 Úklid Zeta",
+            "file": "documents/sml-zeta-uklid.txt",
+            "fields": {},
+            "milestone": 19
+        },
+        "sml-zeta-okna": {
+            "type": "contract",
+            "language": "cs",
+            "name": "Smlouva o mytí oken SML-2026-1924 Úklid Zeta",
+            "file": "documents/sml-zeta-okna.txt",
+            "fields": {},
+            "milestone": 19
+        },
+        "sml-servis-tiskaren": {
+            "type": "contract",
+            "language": "cs",
+            "name": "Smlouva o servisu tiskáren SML-2026-1925 Gama",
+            "file": "documents/sml-servis-tiskaren.txt",
+            "fields": {},
+            "milestone": 19
+        },
+        "sml-servis-tiskaren-starsi": {
+            "type": "contract",
+            "language": "cs",
+            "name": "Smlouva o servisu tiskáren SML-2026-1926 Tiskárna Éta",
+            "file": "documents/sml-servis-tiskaren-starsi.txt",
+            "fields": {},
+            "milestone": 19
+        },
+        "sml-voda": {
+            "type": "contract",
+            "language": "cs",
+            "name": "Smlouva o dodávkách vody SML-2026-1927 Pramen Iota",
+            "file": "documents/sml-voda.txt",
+            "fields": {},
+            "milestone": 19
+        },
+        "ctr-framework-riverside": {
+            "type": "contract",
+            "language": "en",
+            "name": "Framework agreement CTR-2026-1930 Riverside",
+            "file": "documents/ctr-framework-riverside.txt",
+            "fields": {},
+            "milestone": 19
+        },
+        "ctr-riverside-courier": {
+            "type": "contract",
+            "language": "en",
+            "name": "Courier service agreement CTR-2026-1931 Riverside",
+            "file": "documents/ctr-riverside-courier.txt",
+            "fields": {},
+            "milestone": 19
+        },
+        "ctr-cleaning-services": {
+            "type": "contract",
+            "language": "en",
+            "name": "Cleaning services agreement CTR-2026-1932 Clearbrook",
+            "file": "documents/ctr-cleaning-services.txt",
+            "fields": {},
+            "milestone": 19
+        },
+        "ctr-window-cleaning": {
+            "type": "contract",
+            "language": "en",
+            "name": "Window cleaning agreement CTR-2026-1933 Clearbrook",
+            "file": "documents/ctr-window-cleaning.txt",
+            "fields": {},
+            "milestone": 19
+        },
+        "sml-kappa": {
+            "type": "contract",
+            "language": "cs",
+            "name": "Kupní smlouva SML-2026-1940 Sedadla Kappa",
+            "file": "documents/sml-kappa.txt",
+            "fields": {
+                "contract_value": {
+                    "value": 174000,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "ctr-willowmere": {
+            "type": "contract",
+            "language": "en",
+            "name": "Supply contract CTR-2026-1942 Willowmere",
+            "file": "documents/ctr-willowmere.txt",
+            "fields": {
+                "contract_value": {
+                    "value": 18000,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "fv-slepene-sloupce": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1901 Nábytek Omikron",
+            "file": "documents/fv-slepene-sloupce.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 38720,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "fv-jen-dic": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1902 Nábytek Omikron",
+            "file": "documents/fv-jen-dic.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 38720,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "fv-mena-eur": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1903 Nábytek Omikron",
+            "file": "documents/fv-mena-eur.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 2080,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "inv-riverside": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-1904 Riverside",
+            "file": "documents/inv-riverside.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 5600,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "fv-pole-ico": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1905 Úklid Zeta",
+            "file": "documents/fv-pole-ico.txt",
+            "fields": {
+                "invoice_number": "FV-2026-1905",
+                "supplier_ico": "72946153",
+                "amount_total": {
+                    "value": 21780,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "fv-bez-ico": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1906 Úklid Zeta",
+            "file": "documents/fv-bez-ico.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 1815,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "fv-rozpor": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1907 Tiskárna Éta",
+            "file": "documents/fv-rozpor.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 14520,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "fv-dic-jina-firma": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1908 Kancelář Alfa",
+            "file": "documents/fv-dic-jina-firma.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 3630,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "inv-hollow-oak": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-1909 Hollow Oak",
+            "file": "documents/inv-hollow-oak.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 3200,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "fv-lambda": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1910 Lambda Facility",
+            "file": "documents/fv-lambda.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 8712,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "inv-office-chairs": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-1911 Oakridge Seating",
+            "file": "documents/inv-office-chairs.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 6250,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "fv-omikron-dle-smlouvy": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1921 Nábytek Omikron",
+            "file": "documents/fv-omikron-dle-smlouvy.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 96800,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "fv-zeta-dle-smlouvy": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1923 Úklid Zeta",
+            "file": "documents/fv-zeta-dle-smlouvy.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 15730,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "fv-servis-bez-protistrany": {
+            "type": "invoice",
+            "language": "cs",
+            "name": "Faktura FV-2026-1925 servis tiskáren",
+            "file": "documents/fv-servis-bez-protistrany.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 4235,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "inv-riverside-framework": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-1930 Riverside",
+            "file": "documents/inv-riverside-framework.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 2400,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "inv-cleaning-no-counterparty": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-1932 cleaning",
+            "file": "documents/inv-cleaning-no-counterparty.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 1150,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "inv-willowmere": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice INV-2026-1943 Willowmere",
+            "file": "documents/inv-willowmere.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 2940,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "obj-voda-bez-protistrany": {
+            "type": "order",
+            "language": "cs",
+            "name": "Objednávka balené vody",
+            "file": "documents/obj-voda-bez-protistrany.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 3200,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "obj-tisk-bez-protistrany": {
+            "type": "order",
+            "language": "cs",
+            "name": "Objednávka letáků",
+            "file": "documents/obj-tisk-bez-protistrany.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 18500,
+                    "currency": "CZK"
+                }
+            },
+            "milestone": 19
+        },
+        "po-riverside-courier": {
+            "type": "order",
+            "language": "en",
+            "name": "Purchase order Riverside courier",
+            "file": "documents/po-riverside-courier.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 980,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "inv-willowmere-sofas": {
+            "type": "invoice",
+            "language": "en",
+            "name": "Invoice Willowmere sofas",
+            "file": "documents/inv-willowmere-sofas.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 3100,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "po-window-cleaning-no-counterparty": {
+            "type": "order",
+            "language": "en",
+            "name": "Purchase order window cleaning",
+            "file": "documents/po-window-cleaning-no-counterparty.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 420,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        },
+        "po-storage-no-counterparty": {
+            "type": "order",
+            "language": "en",
+            "name": "Purchase order pallet storage",
+            "file": "documents/po-storage-no-counterparty.txt",
+            "fields": {
+                "amount_total": {
+                    "value": 760,
+                    "currency": "EUR"
+                }
+            },
+            "milestone": 19
+        }
+    },
+    "types": {
+        "order": "Objednávka",
+        "invoice": "Faktura",
+        "contract": "Smlouva"
+    },
+    "own_numbers": {
+        "obj-alfa": [
+            "OBJ-2026-1101"
+        ],
+        "po-northwind": [
+            "PO-2026-1102"
+        ],
+        "po-space": [
+            "PO 4183"
+        ],
+        "po-name-only": [
+            "PO-2026-1103"
+        ],
+        "obj-dup-beta": [
+            "OBJ-2026-1150"
+        ],
+        "obj-dup-gama": [
+            "OBJ-2026-1150"
+        ],
+        "sod-delta": [
+            "SOD/2026/932"
+        ],
+        "sml-ramcova": [
+            "SML-2026-107"
+        ],
+        "ctr-service": [
+            "CTR-2026-0311"
+        ],
+        "sml-dodatek": [],
+        "ctr-amendment": [],
+        "fv-objednavka-smlouva": [
+            "FV-2026-1042"
+        ],
+        "inv-po-contract": [
+            "INV-2026-1042"
+        ],
+        "inv-po-space": [
+            "INV-2026-1043"
+        ],
+        "fv-nejednoznacna": [
+            "FV-2026-1044"
+        ],
+        "fv-nenalezena": [
+            "FV-2026-1045"
+        ],
+        "fv-smlouva-lomitka": [
+            "FV-2026-1046"
+        ],
+        "inv-po-name": [
+            "INV-2026-1047"
+        ],
+        "inv-self": [
+            "INV-2026-1048"
+        ],
+        "fv-pole-smlouva": [
+            "FV-2026-1049"
+        ],
+        "fv-rusiva-cisla": [
+            "FV-2026-1050"
+        ],
+        "db-k-fakture": [
+            "DB-2026-1201"
+        ],
+        "cn-to-invoice": [
+            "CN-2026-1202"
+        ],
+        "cn-original": [
+            "CN-2026-1203"
+        ],
+        "db-puvodni": [
+            "DB-2026-1204"
+        ],
+        "fv-ico-pod-stitkem": [
+            "FV-2026-1051"
+        ],
+        "inv-sloupce": [
+            "FV-2026-1052"
+        ],
+        "obj-omikron": [
+            "OBJ-2026-1901"
+        ],
+        "obj-omikron-stoly": [
+            "OBJ-2026-1902"
+        ],
+        "po-riverside": [
+            "PO-2026-1903"
+        ],
+        "obj-zeta": [
+            "OBJ-2026-1904"
+        ],
+        "obj-zeta-okna": [
+            "OBJ-2026-1905"
+        ],
+        "obj-eta": [
+            "OBJ-2026-1906"
+        ],
+        "po-hollow-oak": [
+            "PO-2026-1907"
+        ],
+        "obj-lambda": [
+            "OBJ-2026-1908"
+        ],
+        "po-office-chairs": [
+            "PO-2026-1909"
+        ],
+        "obj-kappa": [
+            "OBJ-2026-1941"
+        ],
+        "ctr-office-chairs": [
+            "CTR-2026-1912"
+        ],
+        "sml-ramcova-omikron": [
+            "SML-2026-1920"
+        ],
+        "sml-kupni-omikron": [
+            "SML-2026-1921"
+        ],
+        "sml-dodatek-omikron": [],
+        "sml-eta-tisk": [
+            "SML-2026-1922"
+        ],
+        "sml-zeta-uklid": [
+            "SML-2026-1923"
+        ],
+        "sml-zeta-okna": [
+            "SML-2026-1924"
+        ],
+        "sml-servis-tiskaren": [
+            "SML-2026-1925"
+        ],
+        "sml-servis-tiskaren-starsi": [
+            "SML-2026-1926"
+        ],
+        "sml-voda": [
+            "SML-2026-1927"
+        ],
+        "ctr-framework-riverside": [
+            "CTR-2026-1930"
+        ],
+        "ctr-riverside-courier": [
+            "CTR-2026-1931"
+        ],
+        "ctr-cleaning-services": [
+            "CTR-2026-1932"
+        ],
+        "ctr-window-cleaning": [
+            "CTR-2026-1933"
+        ],
+        "sml-kappa": [
+            "SML-2026-1940"
+        ],
+        "ctr-willowmere": [
+            "CTR-2026-1942"
+        ],
+        "fv-slepene-sloupce": [
+            "FV-2026-1901"
+        ],
+        "fv-jen-dic": [
+            "FV-2026-1902"
+        ],
+        "fv-mena-eur": [
+            "FV-2026-1903"
+        ],
+        "inv-riverside": [
+            "INV-2026-1904"
+        ],
+        "fv-pole-ico": [
+            "FV-2026-1905"
+        ],
+        "fv-bez-ico": [
+            "FV-2026-1906"
+        ],
+        "fv-rozpor": [
+            "FV-2026-1907"
+        ],
+        "fv-dic-jina-firma": [
+            "FV-2026-1908"
+        ],
+        "inv-hollow-oak": [
+            "INV-2026-1909"
+        ],
+        "fv-lambda": [
+            "FV-2026-1910"
+        ],
+        "inv-office-chairs": [
+            "INV-2026-1911"
+        ],
+        "fv-omikron-dle-smlouvy": [
+            "FV-2026-1921"
+        ],
+        "fv-zeta-dle-smlouvy": [
+            "FV-2026-1923"
+        ],
+        "fv-servis-bez-protistrany": [
+            "FV-2026-1925"
+        ],
+        "inv-riverside-framework": [
+            "INV-2026-1930"
+        ],
+        "inv-cleaning-no-counterparty": [
+            "INV-2026-1932"
+        ],
+        "inv-willowmere": [
+            "INV-2026-1943"
+        ],
+        "obj-voda-bez-protistrany": [],
+        "obj-tisk-bez-protistrany": [],
+        "po-riverside-courier": [],
+        "inv-willowmere-sofas": [],
+        "po-window-cleaning-no-counterparty": [],
+        "po-storage-no-counterparty": []
+    },
+    "links": [
+        {
+            "from": "obj-alfa",
+            "to": "sml-ramcova",
+            "number": "SML-2026-107",
+            "why": "order cites its framework contract",
+            "counterparty": "same",
+            "currency": "unknown"
+        },
+        {
+            "from": "sml-dodatek",
+            "to": "sml-ramcova",
+            "number": "SML-2026-107",
+            "why": "amendment to contract (same type)",
+            "counterparty": "unknown",
+            "currency": "unknown"
+        },
+        {
+            "from": "fv-objednavka-smlouva",
+            "to": "obj-alfa",
+            "number": "OBJ-2026-01101",
+            "why": "leading zero in the digit group",
+            "counterparty": "same",
+            "currency": "same"
+        },
+        {
+            "from": "fv-objednavka-smlouva",
+            "to": "sod-delta",
+            "number": "SOD/2026/932",
+            "why": "slashes",
+            "counterparty": "different",
+            "currency": "same",
+            "note": "intentional conflict: an invoice of Kancelář Alfa cites the contract of Stavby Delta"
+        },
+        {
+            "from": "inv-po-contract",
+            "to": "po-northwind",
+            "number": "PO-2026-1102",
+            "why": "label and value on separate lines",
+            "counterparty": "unknown",
+            "currency": "same"
+        },
+        {
+            "from": "inv-po-contract",
+            "to": "ctr-service",
+            "number": "CTR-2026-0311",
+            "why": "English contract label",
+            "counterparty": "unknown",
+            "currency": "unknown"
+        },
+        {
+            "from": "inv-po-space",
+            "to": "po-space",
+            "number": "PO 4183",
+            "why": "space between prefix and digits",
+            "counterparty": "unknown",
+            "currency": "same"
+        },
+        {
+            "from": "fv-smlouva-lomitka",
+            "to": "sml-ramcova",
+            "number": "SML/2026/107",
+            "why": "slashes against hyphens",
+            "counterparty": "same",
+            "currency": "unknown"
+        },
+        {
+            "from": "inv-po-name",
+            "to": "po-name-only",
+            "number": "PO-2026-1103",
+            "why": "target own number only in the document name",
+            "counterparty": "unknown",
+            "currency": "same"
+        },
+        {
+            "from": "fv-pole-smlouva",
+            "to": "ctr-service",
+            "number": "CTR-2026-0311",
+            "why": "reference only in a metadata field",
+            "counterparty": "unknown",
+            "currency": "unknown"
+        },
+        {
+            "from": "db-k-fakture",
+            "to": "fv-objednavka-smlouva",
+            "number": "FV-2026-1042",
+            "why": "credit note to invoice; INV-2026-1042 must not match",
+            "counterparty": "same",
+            "currency": "same"
+        },
+        {
+            "from": "cn-to-invoice",
+            "to": "inv-po-contract",
+            "number": "INV-2026-1042",
+            "why": "credit note to invoice; FV-2026-1042 must not match",
+            "counterparty": "unknown",
+            "currency": "same"
+        },
+        {
+            "from": "ctr-amendment",
+            "to": "ctr-service",
+            "number": "CTR-2026-0311",
+            "why": "the own label Contract No. inside the longer cited label",
+            "counterparty": "unknown",
+            "currency": "unknown"
+        },
+        {
+            "from": "cn-original",
+            "to": "inv-po-space",
+            "number": "INV-2026-1043",
+            "why": "the own label Invoice No. inside Original invoice No.",
+            "counterparty": "unknown",
+            "currency": "same"
+        },
+        {
+            "from": "db-puvodni",
+            "to": "fv-smlouva-lomitka",
+            "number": "FV-2026-1046",
+            "why": "the own label Daňový doklad č. inside Původní daňový doklad č.",
+            "counterparty": "unknown",
+            "currency": "same"
+        },
+        {
+            "from": "inv-sloupce",
+            "to": "sml-ramcova",
+            "number": "SML-2026-107",
+            "why": "two columns: the cell under the label",
+            "counterparty": "unknown",
+            "currency": "unknown"
+        },
+        {
+            "from": "inv-sloupce",
+            "to": "obj-alfa",
+            "number": "OBJ-2026-1101",
+            "why": "two columns: the cell under the label",
+            "counterparty": "unknown",
+            "currency": "same"
+        },
+        {
+            "from": "fv-slepene-sloupce",
+            "to": "obj-omikron",
+            "number": "OBJ-2026-1901",
+            "why": "IČO and DIČ of both parties in glued columns (pdftotext)",
+            "counterparty": "same",
+            "currency": "same"
+        },
+        {
+            "from": "fv-jen-dic",
+            "to": "obj-omikron",
+            "number": "OBJ-2026-1901",
+            "why": "only the DIČ against only the IČO of the same company (CZ + IČO)",
+            "counterparty": "same",
+            "currency": "same"
+        },
+        {
+            "from": "fv-mena-eur",
+            "to": "obj-omikron-stoly",
+            "number": "OBJ-2026-1902",
+            "why": "the same counterparty; the invoice in EUR, the order in CZK (information only)",
+            "counterparty": "same",
+            "currency": "different"
+        },
+        {
+            "from": "inv-riverside",
+            "to": "po-riverside",
+            "number": "PO-2026-1903",
+            "why": "English Company ID and VAT ID in the middle of the line",
+            "counterparty": "same",
+            "currency": "same"
+        },
+        {
+            "from": "fv-pole-ico",
+            "to": "obj-zeta",
+            "number": "OBJ-2026-1904",
+            "why": "the IČO only in the field of the invoice and only in the text of the order",
+            "counterparty": "same",
+            "currency": "same"
+        },
+        {
+            "from": "fv-bez-ico",
+            "to": "obj-zeta",
+            "number": "OBJ-2026-1904",
+            "why": "the invoice has no IČO or DIČ",
+            "counterparty": "unknown",
+            "currency": "same"
+        },
+        {
+            "from": "fv-rozpor",
+            "to": "obj-zeta-okna",
+            "number": "OBJ-2026-1905",
+            "why": "intentional conflict: the number matches, the IČO of the supplier differs",
+            "counterparty": "different",
+            "currency": "same"
+        },
+        {
+            "from": "fv-dic-jina-firma",
+            "to": "obj-eta",
+            "number": "OBJ-2026-1906",
+            "why": "intentional conflict: the Czech DIČ of one company against the IČO of another",
+            "counterparty": "different",
+            "currency": "same"
+        },
+        {
+            "from": "inv-hollow-oak",
+            "to": "po-hollow-oak",
+            "number": "PO-2026-1907",
+            "why": "a foreign VAT No. and a Company No. are not comparable",
+            "counterparty": "unknown",
+            "currency": "same"
+        },
+        {
+            "from": "fv-lambda",
+            "to": "obj-lambda",
+            "number": "OBJ-2026-1908",
+            "why": "only our IČO and DIČ (Odběratel) and the supplier name without IČO",
+            "counterparty": "unknown",
+            "counterparty_with_remembered_names": "same",
+            "currency": "same"
+        },
+        {
+            "from": "inv-office-chairs",
+            "to": "po-office-chairs",
+            "number": "PO-2026-1909",
+            "why": "Company ID after the name at the start of the line",
+            "counterparty": "same",
+            "currency": "same"
+        },
+        {
+            "from": "po-office-chairs",
+            "to": "ctr-office-chairs",
+            "number": "CTR-2026-1912",
+            "why": "English order cites its supply agreement",
+            "counterparty": "same",
+            "currency": "same"
+        },
+        {
+            "from": "obj-kappa",
+            "to": "sml-kappa",
+            "number": "SML-2026-1940",
+            "why": "order cites its purchase contract, which has none of the words of the order (part A2)",
+            "counterparty": "same",
+            "currency": "same"
+        },
+        {
+            "from": "inv-willowmere",
+            "to": "ctr-willowmere",
+            "number": "CTR-2026-1942",
+            "why": "English invoice cites its contract, which has none of the words of the invoice (part A2)",
+            "counterparty": "same",
+            "currency": "same"
+        }
+    ],
+    "unresolved": [
+        {
+            "document": "fv-nenalezena",
+            "type": "order",
+            "number": "OBJ-2026-1199",
+            "why": "no such order"
+        },
+        {
+            "document": "fv-rusiva-cisla",
+            "type": "order",
+            "number": "20261101",
+            "why": "digits only; must not match OBJ-2026-1101"
+        }
+    ],
+    "ambiguous": [
+        {
+            "document": "fv-nejednoznacna",
+            "type": "order",
+            "number": "OBJ-2026-1150",
+            "candidates": [
+                "obj-dup-beta",
+                "obj-dup-gama"
+            ],
+            "counterparty": {
+                "obj-dup-beta": "same",
+                "obj-dup-gama": "different"
+            }
+        }
+    ],
+    "dropped": [
+        {
+            "document": "inv-self",
+            "type": "invoice",
+            "number": "INV-2026-1048",
+            "why": "the document cites its own number"
+        },
+        {
+            "document": "fv-rusiva-cisla",
+            "type": "order",
+            "number": "2026",
+            "why": "a year"
+        },
+        {
+            "document": "fv-rusiva-cisla",
+            "type": "contract",
+            "number": "555",
+            "why": "too short"
+        },
+        {
+            "document": "fv-ico-pod-stitkem",
+            "type": "order",
+            "number": "24681357",
+            "why": "the IČO field of the document",
+            "hidden_from_text": true
+        }
+    ],
+    "noise": [
+        "12345678",
+        "87654321",
+        "11223344",
+        "CZ12345678",
+        "CZ00 1234 5678 9012 3456 7890",
+        "20261042",
+        "20261047",
+        "20261201",
+        "2026-10-13",
+        "2026-10-14",
+        "24681357",
+        "36925814",
+        "57913468",
+        "CZ57913468",
+        "61835297",
+        "CZ61835297",
+        "CZ87654321",
+        "70412583",
+        "CZ70412583",
+        "72946153",
+        "83057264",
+        "09417256",
+        "GB294173658",
+        "49261735",
+        "31597264",
+        "85274196",
+        "92847135",
+        "53718264",
+        "46280593"
+    ],
+    "our_company": [
+        {
+            "name": "Měřicí odběratel a.s.",
+            "ico": "87654321",
+            "dic": "CZ87654321"
+        }
+    ],
+    "identifiers": {
+        "obj-alfa": [
+            {
+                "kind": "company",
+                "value": "12345678",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "po-northwind": [],
+        "po-space": [],
+        "po-name-only": [],
+        "obj-dup-beta": [
+            {
+                "kind": "company",
+                "value": "11223344",
+                "source": "text"
+            }
+        ],
+        "obj-dup-gama": [
+            {
+                "kind": "company",
+                "value": "24681357",
+                "source": "text"
+            }
+        ],
+        "sod-delta": [
+            {
+                "kind": "company",
+                "value": "36925814",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "sml-ramcova": [
+            {
+                "kind": "company",
+                "value": "12345678",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "ctr-service": [],
+        "sml-dodatek": [],
+        "ctr-amendment": [],
+        "fv-objednavka-smlouva": [
+            {
+                "kind": "company",
+                "value": "12345678",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ12345678",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "inv-po-contract": [],
+        "inv-po-space": [],
+        "fv-nejednoznacna": [
+            {
+                "kind": "company",
+                "value": "11223344",
+                "source": "text"
+            }
+        ],
+        "fv-nenalezena": [
+            {
+                "kind": "company",
+                "value": "12345678",
+                "source": "text"
+            }
+        ],
+        "fv-smlouva-lomitka": [
+            {
+                "kind": "company",
+                "value": "12345678",
+                "source": "text"
+            }
+        ],
+        "inv-po-name": [
+            {
+                "kind": "company",
+                "value": "57913468",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ57913468",
+                "source": "text"
+            }
+        ],
+        "inv-self": [],
+        "fv-pole-smlouva": [],
+        "fv-rusiva-cisla": [
+            {
+                "kind": "company",
+                "value": "24681357",
+                "source": "text"
+            }
+        ],
+        "db-k-fakture": [
+            {
+                "kind": "company",
+                "value": "12345678",
+                "source": "text"
+            }
+        ],
+        "cn-to-invoice": [],
+        "cn-original": [],
+        "db-puvodni": [],
+        "fv-ico-pod-stitkem": [
+            {
+                "kind": "company",
+                "value": "24681357",
+                "source": "field"
+            }
+        ],
+        "inv-sloupce": [],
+        "obj-omikron": [
+            {
+                "kind": "company",
+                "value": "61835297",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "obj-omikron-stoly": [
+            {
+                "kind": "company",
+                "value": "61835297",
+                "source": "text"
+            }
+        ],
+        "po-riverside": [
+            {
+                "kind": "company",
+                "value": "70412583",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "obj-zeta": [
+            {
+                "kind": "company",
+                "value": "72946153",
+                "source": "text"
+            }
+        ],
+        "obj-zeta-okna": [
+            {
+                "kind": "company",
+                "value": "72946153",
+                "source": "text"
+            }
+        ],
+        "obj-eta": [
+            {
+                "kind": "company",
+                "value": "83057264",
+                "source": "text"
+            }
+        ],
+        "po-hollow-oak": [
+            {
+                "kind": "company",
+                "value": "09417256",
+                "source": "text"
+            }
+        ],
+        "obj-lambda": [
+            {
+                "kind": "company",
+                "value": "49261735",
+                "source": "text"
+            }
+        ],
+        "po-office-chairs": [
+            {
+                "kind": "company",
+                "value": "31597264",
+                "source": "text"
+            }
+        ],
+        "obj-kappa": [
+            {
+                "kind": "company",
+                "value": "53718264",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "ctr-office-chairs": [
+            {
+                "kind": "company",
+                "value": "31597264",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "sml-ramcova-omikron": [
+            {
+                "kind": "company",
+                "value": "61835297",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "sml-kupni-omikron": [
+            {
+                "kind": "company",
+                "value": "61835297",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "sml-dodatek-omikron": [
+            {
+                "kind": "company",
+                "value": "61835297",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "sml-eta-tisk": [
+            {
+                "kind": "company",
+                "value": "83057264",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "sml-zeta-uklid": [
+            {
+                "kind": "company",
+                "value": "72946153",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "sml-zeta-okna": [
+            {
+                "kind": "company",
+                "value": "72946153",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "sml-servis-tiskaren": [
+            {
+                "kind": "company",
+                "value": "24681357",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "sml-servis-tiskaren-starsi": [
+            {
+                "kind": "company",
+                "value": "83057264",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "sml-voda": [
+            {
+                "kind": "company",
+                "value": "92847135",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "ctr-framework-riverside": [
+            {
+                "kind": "company",
+                "value": "70412583",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "ctr-riverside-courier": [
+            {
+                "kind": "company",
+                "value": "70412583",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "ctr-cleaning-services": [
+            {
+                "kind": "company",
+                "value": "85274196",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "ctr-window-cleaning": [
+            {
+                "kind": "company",
+                "value": "85274196",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "sml-kappa": [
+            {
+                "kind": "company",
+                "value": "53718264",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "ctr-willowmere": [
+            {
+                "kind": "company",
+                "value": "46280593",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "fv-slepene-sloupce": [
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "61835297",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ87654321",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ61835297",
+                "source": "text"
+            }
+        ],
+        "fv-jen-dic": [
+            {
+                "kind": "vat",
+                "value": "CZ61835297",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "fv-mena-eur": [
+            {
+                "kind": "company",
+                "value": "61835297",
+                "source": "text"
+            }
+        ],
+        "inv-riverside": [
+            {
+                "kind": "company",
+                "value": "70412583",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ70412583",
+                "source": "text"
+            }
+        ],
+        "fv-pole-ico": [
+            {
+                "kind": "company",
+                "value": "72946153",
+                "source": "field"
+            }
+        ],
+        "fv-bez-ico": [],
+        "fv-rozpor": [
+            {
+                "kind": "company",
+                "value": "83057264",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "fv-dic-jina-firma": [
+            {
+                "kind": "vat",
+                "value": "CZ12345678",
+                "source": "text"
+            }
+        ],
+        "inv-hollow-oak": [
+            {
+                "kind": "vat",
+                "value": "GB294173658",
+                "source": "text"
+            }
+        ],
+        "fv-lambda": [
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            },
+            {
+                "kind": "vat",
+                "value": "CZ87654321",
+                "source": "text"
+            }
+        ],
+        "inv-office-chairs": [
+            {
+                "kind": "company",
+                "value": "31597264",
+                "source": "text"
+            }
+        ],
+        "fv-omikron-dle-smlouvy": [
+            {
+                "kind": "company",
+                "value": "61835297",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "fv-zeta-dle-smlouvy": [
+            {
+                "kind": "company",
+                "value": "72946153",
+                "source": "text"
+            }
+        ],
+        "fv-servis-bez-protistrany": [],
+        "inv-riverside-framework": [
+            {
+                "kind": "company",
+                "value": "70412583",
+                "source": "text"
+            }
+        ],
+        "inv-cleaning-no-counterparty": [],
+        "inv-willowmere": [
+            {
+                "kind": "company",
+                "value": "46280593",
+                "source": "text"
+            }
+        ],
+        "obj-voda-bez-protistrany": [],
+        "obj-tisk-bez-protistrany": [],
+        "po-riverside-courier": [
+            {
+                "kind": "company",
+                "value": "70412583",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "inv-willowmere-sofas": [
+            {
+                "kind": "company",
+                "value": "46280593",
+                "source": "text"
+            },
+            {
+                "kind": "company",
+                "value": "87654321",
+                "source": "text"
+            }
+        ],
+        "po-window-cleaning-no-counterparty": [],
+        "po-storage-no-counterparty": []
+    },
+    "remembered_names": [
+        {
+            "name": "Lambda Facility",
+            "identifier": {
+                "kind": "company",
+                "value": "49261735"
+            },
+            "documents": [
+                "obj-lambda",
+                "fv-lambda"
+            ],
+            "why": "fv-lambda names its supplier without an IČO; the name gives it only when the document has no IČO or DIČ of a counterparty from a label or a field"
+        }
+    ],
+    "relations_without_number": [
+        {
+            "document": "sml-dodatek-omikron",
+            "language": "cs",
+            "type": "contract",
+            "quote": "k rámcové smlouvě ze dne 3. 2. 2026",
+            "dates": [
+                "2026-02-03"
+            ],
+            "subject_words": [
+                "rámcové"
+            ],
+            "counterparty_known": true,
+            "target": "sml-ramcova-omikron",
+            "candidates": [
+                "sml-ramcova-omikron"
+            ],
+            "distractors": {
+                "sml-kupni-omikron": "same counterparty, another date",
+                "sml-eta-tisk": "same date, another counterparty"
+            },
+            "why": "an amendment cites its framework contract by date and parties"
+        },
+        {
+            "document": "fv-omikron-dle-smlouvy",
+            "language": "cs",
+            "type": "contract",
+            "quote": "dle smlouvy ze dne 15. 6. 2026",
+            "dates": [
+                "2026-06-15"
+            ],
+            "subject_words": [],
+            "counterparty_known": true,
+            "target": "sml-kupni-omikron",
+            "candidates": [
+                "sml-kupni-omikron"
+            ],
+            "distractors": {
+                "sml-ramcova-omikron": "same counterparty, another date",
+                "sml-dodatek-omikron": "same counterparty, another date"
+            },
+            "why": "an invoice \"dle smlouvy ze dne …\""
+        },
+        {
+            "document": "fv-zeta-dle-smlouvy",
+            "language": "cs",
+            "type": "contract",
+            "quote": "dle smlouvy ze dne 1. 4. 2026",
+            "dates": [
+                "2026-04-01"
+            ],
+            "subject_words": [],
+            "counterparty_known": true,
+            "target": "sml-zeta-uklid",
+            "candidates": [
+                "sml-zeta-uklid",
+                "sml-zeta-okna"
+            ],
+            "distractors": {},
+            "why": "two contracts of the same counterparty from the same day: both are candidates, the user chooses"
+        },
+        {
+            "document": "inv-riverside-framework",
+            "language": "en",
+            "type": "contract",
+            "quote": "under the framework agreement dated 10 March 2026",
+            "dates": [
+                "2026-03-10"
+            ],
+            "subject_words": [
+                "framework"
+            ],
+            "counterparty_known": true,
+            "target": "ctr-framework-riverside",
+            "candidates": [
+                "ctr-framework-riverside"
+            ],
+            "distractors": {
+                "ctr-riverside-courier": "same counterparty, another date",
+                "ctr-window-cleaning": "same date, another counterparty"
+            },
+            "why": "English \"under the framework agreement dated …\""
+        },
+        {
+            "document": "fv-servis-bez-protistrany",
+            "language": "cs",
+            "type": "contract",
+            "quote": "smlouvy o servisu tiskáren ze dne 12. 5. 2026",
+            "dates": [
+                "2026-05-12"
+            ],
+            "subject_words": [
+                "servisu",
+                "tiskáren"
+            ],
+            "counterparty_known": false,
+            "target": "sml-servis-tiskaren",
+            "candidates": [
+                "sml-servis-tiskaren"
+            ],
+            "distractors": {
+                "sml-voda": "same date, other subject",
+                "ctr-cleaning-services": "same date, other subject",
+                "sml-servis-tiskaren-starsi": "same subject, another date"
+            },
+            "why": "no counterparty: the date and every subject word"
+        },
+        {
+            "document": "inv-cleaning-no-counterparty",
+            "language": "en",
+            "type": "contract",
+            "quote": "under the cleaning services agreement dated 12 May 2026",
+            "dates": [
+                "2026-05-12"
+            ],
+            "subject_words": [
+                "cleaning",
+                "services"
+            ],
+            "counterparty_known": false,
+            "target": "ctr-cleaning-services",
+            "candidates": [
+                "ctr-cleaning-services"
+            ],
+            "distractors": {
+                "ctr-window-cleaning": "same subject, another date",
+                "sml-servis-tiskaren": "same date, other subject",
+                "sml-voda": "same date, other subject"
+            },
+            "why": "no counterparty: the date and every subject word"
+        },
+        {
+            "document": "obj-voda-bez-protistrany",
+            "language": "cs",
+            "type": "contract",
+            "quote": "dle smlouvy o dodávkách vody ze dne 12. 5. 2026",
+            "dates": [
+                "2026-05-12"
+            ],
+            "subject_words": [
+                "dodávkách",
+                "vody"
+            ],
+            "counterparty_known": false,
+            "target": "sml-voda",
+            "candidates": [
+                "sml-voda"
+            ],
+            "distractors": {
+                "sml-servis-tiskaren": "same date, other subject",
+                "ctr-cleaning-services": "same date, other subject"
+            },
+            "why": "an order without a counterparty: the date and every subject word"
+        },
+        {
+            "document": "obj-tisk-bez-protistrany",
+            "language": "cs",
+            "type": "contract",
+            "quote": "na základě smlouvy o tisku firemních materiálů ze dne 3. 2. 2026",
+            "dates": [
+                "2026-02-03"
+            ],
+            "subject_words": [
+                "tisku",
+                "firemních",
+                "materiálů"
+            ],
+            "counterparty_known": false,
+            "target": "sml-eta-tisk",
+            "candidates": [
+                "sml-eta-tisk"
+            ],
+            "distractors": {
+                "sml-ramcova-omikron": "same date, other subject",
+                "sml-dodatek-omikron": "the same date in its text, other subject"
+            },
+            "why": "an order without a counterparty \"na základě smlouvy o … ze dne …\""
+        },
+        {
+            "document": "po-riverside-courier",
+            "language": "en",
+            "type": "contract",
+            "quote": "under the service agreement dated 4 May 2026",
+            "dates": [
+                "2026-05-04"
+            ],
+            "subject_words": [
+                "service"
+            ],
+            "counterparty_known": true,
+            "target": "ctr-riverside-courier",
+            "candidates": [
+                "ctr-riverside-courier"
+            ],
+            "distractors": {
+                "ctr-framework-riverside": "same counterparty, another date"
+            },
+            "why": "an English order of a counterparty with two agreements"
+        },
+        {
+            "document": "inv-willowmere-sofas",
+            "language": "en",
+            "type": "contract",
+            "quote": "as per the supply contract signed on 14 July 2026",
+            "dates": [
+                "2026-07-14"
+            ],
+            "subject_words": [
+                "supply"
+            ],
+            "counterparty_known": true,
+            "target": "ctr-willowmere",
+            "candidates": [
+                "ctr-willowmere"
+            ],
+            "distractors": {
+                "ctr-office-chairs": "a supply agreement of another counterparty and date"
+            },
+            "why": "English \"as per the … contract signed on …\""
+        },
+        {
+            "document": "po-window-cleaning-no-counterparty",
+            "language": "en",
+            "type": "contract",
+            "quote": "under the window cleaning agreement dated 10 March 2026",
+            "dates": [
+                "2026-03-10"
+            ],
+            "subject_words": [
+                "window",
+                "cleaning"
+            ],
+            "counterparty_known": false,
+            "target": "ctr-window-cleaning",
+            "candidates": [
+                "ctr-window-cleaning"
+            ],
+            "distractors": {
+                "ctr-framework-riverside": "same date, other subject",
+                "ctr-cleaning-services": "one subject word, another date"
+            },
+            "why": "no counterparty: the date and every subject word"
+        },
+        {
+            "document": "po-storage-no-counterparty",
+            "language": "en",
+            "type": "contract",
+            "quote": "under the transport services agreement dated 10 March 2026",
+            "dates": [
+                "2026-03-10"
+            ],
+            "subject_words": [
+                "transport",
+                "services"
+            ],
+            "counterparty_known": false,
+            "target": "ctr-framework-riverside",
+            "candidates": [
+                "ctr-framework-riverside"
+            ],
+            "distractors": {
+                "ctr-window-cleaning": "same date, one subject word only",
+                "ctr-riverside-courier": "courier services, another date"
+            },
+            "why": "no counterparty: the date and every subject word, one of them shared by a distractor"
+        }
+    ],
+    "searches_without_number": [
+        {
+            "query": "smlouvy na kancelářské židle",
+            "language": "cs",
+            "types": [
+                "contract"
+            ],
+            "rest": "na kancelářské židle",
+            "documents": [
+                "sml-ramcova",
+                "sml-ramcova-omikron"
+            ],
+            "via_link": [
+                {
+                    "document": "sml-kappa",
+                    "via": [
+                        "obj-kappa"
+                    ]
+                }
+            ]
+        },
+        {
+            "query": "hledám smlouvy na kancelářské židle",
+            "language": "cs",
+            "types": [
+                "contract"
+            ],
+            "rest": "na kancelářské židle",
+            "documents": [
+                "sml-ramcova",
+                "sml-ramcova-omikron"
+            ],
+            "via_link": [
+                {
+                    "document": "sml-kappa",
+                    "via": [
+                        "obj-kappa"
+                    ]
+                }
+            ]
+        },
+        {
+            "query": "objednávky kancelářských židlí",
+            "language": "cs",
+            "types": [
+                "order"
+            ],
+            "rest": "kancelářských židlí",
+            "documents": [
+                "obj-alfa",
+                "obj-omikron",
+                "obj-kappa"
+            ],
+            "via_link": []
+        },
+        {
+            "query": "faktury na kancelářské židle",
+            "language": "cs",
+            "types": [
+                "invoice"
+            ],
+            "rest": "na kancelářské židle",
+            "documents": [
+                "fv-slepene-sloupce",
+                "fv-jen-dic"
+            ],
+            "via_link": [
+                {
+                    "document": "fv-objednavka-smlouva",
+                    "via": [
+                        "obj-alfa"
+                    ]
+                },
+                {
+                    "document": "fv-smlouva-lomitka",
+                    "via": [
+                        "sml-ramcova"
+                    ]
+                },
+                {
+                    "document": "inv-sloupce",
+                    "via": [
+                        "obj-alfa",
+                        "sml-ramcova"
+                    ]
+                }
+            ]
+        },
+        {
+            "query": "faktury za úklid",
+            "language": "cs",
+            "types": [
+                "invoice"
+            ],
+            "rest": "za úklid",
+            "documents": [
+                "fv-pole-ico",
+                "fv-bez-ico",
+                "fv-zeta-dle-smlouvy"
+            ],
+            "via_link": [
+                {
+                    "document": "fv-rozpor",
+                    "via": [
+                        "obj-zeta-okna"
+                    ]
+                }
+            ]
+        },
+        {
+            "query": "smlouvy o servisu tiskáren",
+            "language": "cs",
+            "types": [
+                "contract"
+            ],
+            "rest": "o servisu tiskáren",
+            "documents": [
+                "sml-servis-tiskaren",
+                "sml-servis-tiskaren-starsi"
+            ],
+            "via_link": [
+                {
+                    "document": "ctr-service",
+                    "via": [
+                        "fv-pole-smlouva"
+                    ]
+                }
+            ]
+        },
+        {
+            "query": "contracts for office chairs",
+            "language": "en",
+            "types": [
+                "contract"
+            ],
+            "rest": "for office chairs",
+            "documents": [
+                "ctr-office-chairs"
+            ],
+            "via_link": [
+                {
+                    "document": "ctr-willowmere",
+                    "via": [
+                        "inv-willowmere"
+                    ]
+                }
+            ]
+        },
+        {
+            "query": "orders for office chairs",
+            "language": "en",
+            "types": [
+                "order"
+            ],
+            "rest": "for office chairs",
+            "documents": [
+                "po-office-chairs"
+            ],
+            "via_link": []
+        },
+        {
+            "query": "invoices for office chairs",
+            "language": "en",
+            "types": [
+                "invoice"
+            ],
+            "rest": "for office chairs",
+            "documents": [
+                "inv-office-chairs",
+                "inv-willowmere"
+            ],
+            "via_link": []
+        },
+        {
+            "query": "invoices for cleaning",
+            "language": "en",
+            "types": [
+                "invoice"
+            ],
+            "rest": "for cleaning",
+            "documents": [
+                "inv-cleaning-no-counterparty"
+            ],
+            "via_link": []
+        }
+    ]
+}

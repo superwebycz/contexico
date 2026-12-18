@@ -1,0 +1,12 @@
+{
+  "language": "cs",
+  "note": "nájemní smlouva – částka je měsíční nájem, ne cena",
+  "document_type_code": "smlouva",
+  "department": "Provozní",
+  "fields": {
+    "contract_number": "NS-2026-3"
+  },
+  "summary_keywords": [
+    "nájem"
+  ]
+}

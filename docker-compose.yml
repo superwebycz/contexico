@@ -1,0 +1,102 @@
+# Contexico in Docker: web (nginx), app (PHP-FPM), queue workers, scheduler and MariaDB.
+#   docker compose up -d
+#   docker compose exec app php artisan contexico:install
+# Address and port: CONTEXICO_URL and CONTEXICO_PORT (environment or .env next to this file).
+# Other settings of .env.example: contexico.env next to this file. Details: docs/administrace.md, Instalace v Dockeru.
+name: contexico
+
+x-app: &app
+  image: contexico-app:local
+  init: true
+  restart: unless-stopped
+  env_file:
+    - path: contexico.env
+      required: false
+  environment:
+    APP_URL: ${CONTEXICO_URL:-http://localhost:8080}
+  volumes:
+    - config:/config
+    - storage:/var/www/contexico/storage
+    - inbox:/inbox
+
+x-ready: &ready
+  migrate:
+    condition: service_completed_successfully
+
+services:
+  setup:
+    <<: *app
+    command: setup
+    restart: "no"
+
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--innodb-ft-min-token-size=3"]
+    environment:
+      MARIADB_DATABASE: contexico
+      MARIADB_USER: contexico
+      MARIADB_PASSWORD_FILE: /config/db_password
+      MARIADB_ROOT_PASSWORD_FILE: /config/db_root_password
+    volumes:
+      - database:/var/lib/mysql
+      - config:/config:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  migrate:
+    <<: *app
+    command: migrate
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    <<: *app
+    build:
+      context: .
+      target: app
+    command: php-fpm
+    depends_on: *ready
+
+  queue:
+    <<: *app
+    command: ["php", "artisan", "queue:work", "--queue=default", "--sleep=3", "--timeout=330", "--tries=3", "--max-time=3600"]
+    stop_grace_period: 340s
+    depends_on: *ready
+
+  extraction:
+    <<: *app
+    command: ["php", "artisan", "queue:work", "--queue=extraction", "--sleep=3", "--timeout=330", "--tries=3", "--max-time=3600"]
+    stop_grace_period: 340s
+    depends_on: *ready
+
+  scheduler:
+    <<: *app
+    command: ["php", "artisan", "schedule:work"]
+    depends_on: *ready
+
+  web:
+    build:
+      context: .
+      target: web
+    image: contexico-web:local
+    restart: unless-stopped
+    ports:
+      - "${CONTEXICO_PORT:-8080}:80"
+    depends_on:
+      - app
+
+volumes:
+  config:
+  storage:
+  inbox:
+  database:

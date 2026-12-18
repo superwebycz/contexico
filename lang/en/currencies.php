@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'CZK' => ['name' => 'Czech koruna', 'symbol' => 'CZK'],
+    'EUR' => ['name' => 'Euro', 'symbol' => 'EUR'],
+    'USD' => ['name' => 'US dollar', 'symbol' => 'USD'],
+    'GBP' => ['name' => 'British pound', 'symbol' => 'GBP'],
+    'JPY' => ['name' => 'Japanese yen', 'symbol' => 'JPY'],
+    'CNY' => ['name' => 'Chinese yuan', 'symbol' => 'CNY'],
+    'AUD' => ['name' => 'Australian dollar', 'symbol' => 'AUD'],
+    'CAD' => ['name' => 'Canadian dollar', 'symbol' => 'CAD'],
+    'CHF' => ['name' => 'Swiss franc', 'symbol' => 'CHF'],
+    'HKD' => ['name' => 'Hong Kong dollar', 'symbol' => 'HKD'],
+    'SGD' => ['name' => 'Singapore dollar', 'symbol' => 'SGD'],
+    'SEK' => ['name' => 'Swedish krona', 'symbol' => 'SEK'],
+    'KRW' => ['name' => 'South Korean won', 'symbol' => 'KRW'],
+    'NOK' => ['name' => 'Norwegian krone', 'symbol' => 'NOK'],
+    'NZD' => ['name' => 'New Zealand dollar', 'symbol' => 'NZD'],
+    'INR' => ['name' => 'Indian rupee', 'symbol' => 'INR'],
+    'MXN' => ['name' => 'Mexican peso', 'symbol' => 'MXN'],
+    'TWD' => ['name' => 'New Taiwan dollar', 'symbol' => 'TWD'],
+    'ZAR' => ['name' => 'South African rand', 'symbol' => 'ZAR'],
+    'BRL' => ['name' => 'Brazilian real', 'symbol' => 'BRL'],
+    'DKK' => ['name' => 'Danish krone', 'symbol' => 'DKK'],
+];

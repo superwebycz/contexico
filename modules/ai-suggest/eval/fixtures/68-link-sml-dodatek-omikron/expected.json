@@ -1,0 +1,14 @@
+{
+    "language": "cs",
+    "note": "propojení (milník 19): Dodatek č. 1 k rámcové smlouvě Nábytek Omikron",
+    "document_type_code": "smlouva",
+    "department": "Obchodní",
+    "fields": {},
+    "references": [],
+    "relations": [
+        {
+            "type_code": "smlouva",
+            "quote": "k rámcové smlouvě ze dne 3. 2. 2026"
+        }
+    ]
+}

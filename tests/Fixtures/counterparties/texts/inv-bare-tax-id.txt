@@ -1,0 +1,8 @@
+INVOICE
+Invoice No.: INV-2026-2218
+Maple Hollow Studio
+Tax ID: 123456789
+Tel: 12-3456789
+Bill to: Měřicí odběratel a.s.
+Product photography, 2 days
+Total due: 2 400.00 USD

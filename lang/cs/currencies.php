@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'CZK' => ['name' => 'Česká koruna', 'symbol' => 'Kč'],
+    'EUR' => ['name' => 'Euro', 'symbol' => 'EUR'],
+    'USD' => ['name' => 'Americký dolar', 'symbol' => 'USD'],
+    'GBP' => ['name' => 'Britská libra', 'symbol' => 'GBP'],
+    'JPY' => ['name' => 'Japonský jen', 'symbol' => 'JPY'],
+    'CNY' => ['name' => 'Čínský juan', 'symbol' => 'CNY'],
+    'AUD' => ['name' => 'Australský dolar', 'symbol' => 'AUD'],
+    'CAD' => ['name' => 'Kanadský dolar', 'symbol' => 'CAD'],
+    'CHF' => ['name' => 'Švýcarský frank', 'symbol' => 'CHF'],
+    'HKD' => ['name' => 'Hongkongský dolar', 'symbol' => 'HKD'],
+    'SGD' => ['name' => 'Singapurský dolar', 'symbol' => 'SGD'],
+    'SEK' => ['name' => 'Švédská koruna', 'symbol' => 'SEK'],
+    'KRW' => ['name' => 'Jihokorejský won', 'symbol' => 'KRW'],
+    'NOK' => ['name' => 'Norská koruna', 'symbol' => 'NOK'],
+    'NZD' => ['name' => 'Novozélandský dolar', 'symbol' => 'NZD'],
+    'INR' => ['name' => 'Indická rupie', 'symbol' => 'INR'],
+    'MXN' => ['name' => 'Mexické peso', 'symbol' => 'MXN'],
+    'TWD' => ['name' => 'Tchajwanský dolar', 'symbol' => 'TWD'],
+    'ZAR' => ['name' => 'Jihoafrický rand', 'symbol' => 'ZAR'],
+    'BRL' => ['name' => 'Brazilský real', 'symbol' => 'BRL'],
+    'DKK' => ['name' => 'Dánská koruna', 'symbol' => 'DKK'],
+];

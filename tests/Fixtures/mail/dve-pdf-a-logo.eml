@@ -1,0 +1,53 @@
+From: Acme <invoices@acme.example>
+To: faktury@example.test
+Subject: Faktura RUNID listopad
+Date: Wed, 25 Nov 2026 09:30:00 +0100
+Message-ID: <RUNID.invoice@acme.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mixed-boundary"
+
+--mixed-boundary
+Content-Type: multipart/related; boundary="related-boundary"
+
+--related-boundary
+Content-Type: multipart/alternative; boundary="alternative-boundary"
+
+--alternative-boundary
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Dobry den, v priloze posilame dve faktury.
+--alternative-boundary
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<p>Dobry den, v priloze posilame dve faktury.</p><p><img src="cid:logo@acme.example" alt="Acme"></p>
+--alternative-boundary--
+--related-boundary
+Content-Type: image/png; name="logo.png"
+Content-Disposition: inline; filename="logo.png"
+Content-ID: <logo@acme.example>
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLv
+AAAAAElFTkSuQmCC
+--related-boundary--
+--mixed-boundary
+Content-Type: application/pdf; name="RUNID-faktura-1.pdf"
+Content-Disposition: attachment; filename="RUNID-faktura-1.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PmVuZG9iagozIDAgb2JqPDwvVHlw
+ZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgMTAgMTBdPj5lbmRvYmoKdHJhaWxlcjw8
+L1Jvb3QgMSAwIFI+PgolJUVPRgo=
+--mixed-boundary
+Content-Type: application/pdf; name="RUNID-faktura-2.pdf"
+Content-Disposition: attachment; filename="RUNID-faktura-2.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PmVuZG9iagozIDAgb2JqPDwvVHlw
+ZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgMTAgMTBdPj5lbmRvYmoKdHJhaWxlcjw8
+L1Jvb3QgMSAwIFI+PgolJUVPRgolc2Vjb25kIGludm9pY2UK
+--mixed-boundary--

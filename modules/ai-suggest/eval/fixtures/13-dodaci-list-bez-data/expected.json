@@ -1,0 +1,13 @@
+{
+  "language": "cs",
+  "note": "dodací list bez data",
+  "document_type_code": "dodaci_list",
+  "department": "Provozní",
+  "fields": {
+    "delivery_number": "DL-77"
+  },
+  "summary_keywords": [
+    "dodací",
+    "papír"
+  ]
+}

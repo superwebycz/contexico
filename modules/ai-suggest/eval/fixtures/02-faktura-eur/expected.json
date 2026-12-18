@@ -1,0 +1,19 @@
+{
+  "language": "cs",
+  "note": "faktura v eurech",
+  "document_type_code": "faktura",
+  "department": "Finanční",
+  "fields": {
+    "invoice_number": "2026/0456",
+    "due_date": "2026-11-30",
+    "amount_total": {
+      "value": 1250.5,
+      "currency": "EUR"
+    },
+    "supplier": "Demo Trade GmbH"
+  },
+  "summary_keywords": [
+    "faktur",
+    "Demo Trade"
+  ]
+}

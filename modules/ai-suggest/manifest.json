@@ -1,0 +1,236 @@
+{
+  "manifest_version": 1,
+  "id": "ai-suggest",
+  "name": "AI návrhy zatřídění",
+  "name_en": "AI classification suggestions",
+  "version": "1.0.0-dev",
+  "description": "Navrhuje typ, oddělení a hodnoty polí příchozích položek pomocí jazykového modelu; člověk návrh vždy potvrdí. Volitelně (ve výchozím stavu vypnuto) i AI u dokladu: souhrn a otázky nad jedním otevřeným dokladem. POZOR: modul čte text dokumentů a posílá ho zvolenému modelu — lokální model data ponechá ve vaší síti, cloudový (Anthropic) je odesílá poskytovateli. WARNING: document text is sent to the configured model; a cloud model sends it to the provider. Dokumentace: docs/administrace.md.",
+  "description_en": "Suggests the type, department and field values of Inbox items using a language model; a person always confirms the suggestion. Optionally (off by default) also AI in the document detail: a summary of one opened document and questions about it. WARNING: the module reads document text and sends it to the selected model — a local model keeps the data in your network, a cloud model (Anthropic) sends it to the provider. Docs: docs/administrace.md.",
+  "author": "Contexico",
+  "license": "AGPL-3.0-or-later",
+  "requires": {
+    "contexico": ">=0.13.0"
+  },
+  "scopes": [
+    "catalog:read",
+    "inbox:read",
+    "inbox:text",
+    "inbox:suggest",
+    "usage:write"
+  ],
+  "events": [
+    "inbox.item_text_ready"
+  ],
+  "webhook_url": "http://127.0.0.1:9301/webhook",
+  "capabilities": [
+    {
+      "key": "linking_words",
+      "setting": "linking_words"
+    },
+    {
+      "key": "filter_assistant",
+      "setting": "filter_assistant"
+    },
+    {
+      "key": "document_assistant",
+      "setting": "document_assistant"
+    }
+  ],
+  "setting_groups": [
+    {
+      "key": "anthropic",
+      "label": "Anthropic (Claude)",
+      "label_en": "Anthropic (Claude)",
+      "icon": "cloud",
+      "connection": true,
+      "description": "Cloud: text dokumentů se posílá společnosti Anthropic. Klíč získáte v Claude Console.",
+      "description_en": "Cloud: document text is sent to Anthropic. Get the key in the Claude Console."
+    },
+    {
+      "key": "openai",
+      "label": "OpenAI a kompatibilní servery",
+      "label_en": "OpenAI and compatible servers",
+      "icon": "cloud",
+      "connection": true,
+      "description": "OpenAI nebo vlastní server s rozhraním OpenAI (vLLM, LM Studio, llama.cpp).",
+      "description_en": "OpenAI or your own server with the OpenAI interface (vLLM, LM Studio, llama.cpp)."
+    },
+    {
+      "key": "ollama",
+      "label": "Ollama (lokálně)",
+      "label_en": "Ollama (local)",
+      "icon": "server",
+      "connection": true,
+      "description": "Model běží ve vaší síti; text dokumenty neopouští.",
+      "description_en": "The model runs in your network; document text does not leave it."
+    }
+  ],
+  "settings": [
+    {
+      "key": "anthropic_api_key",
+      "label": "API klíč",
+      "label_en": "API key",
+      "type": "secret",
+      "group": "anthropic"
+    },
+    {
+      "key": "openai_api_key",
+      "label": "API klíč",
+      "label_en": "API key",
+      "type": "secret",
+      "group": "openai",
+      "help": "U vlastního serveru bez klíče nechte prázdné.",
+      "help_en": "Leave empty for your own server without a key."
+    },
+    {
+      "key": "openai_base_url",
+      "label": "Adresa serveru",
+      "label_en": "Server address",
+      "type": "url",
+      "group": "openai",
+      "default": "https://api.openai.com"
+    },
+    {
+      "key": "ollama_base_url",
+      "label": "Adresa serveru",
+      "label_en": "Server address",
+      "type": "url",
+      "group": "ollama",
+      "default": "http://127.0.0.1:11434"
+    },
+    {
+      "key": "provider",
+      "label": "Používat konektor",
+      "label_en": "Use connector",
+      "type": "select",
+      "required": true,
+      "default": "ollama",
+      "options": [
+        {
+          "value": "anthropic",
+          "label": "Anthropic (Claude)"
+        },
+        {
+          "value": "openai",
+          "label": "OpenAI a kompatibilní servery"
+        },
+        {
+          "value": "ollama",
+          "label": "Ollama (lokálně)"
+        }
+      ]
+    },
+    {
+      "key": "model",
+      "label": "Model",
+      "label_en": "Model",
+      "type": "select",
+      "required": true,
+      "options_from_module": true,
+      "help": "Klikněte na Načíst — seznam modelů dodá poskytovatel podle uloženého klíče nebo adresy.",
+      "help_en": "Click Load — the provider supplies the list of models according to the saved key or address."
+    },
+    {
+      "key": "cloud_ack",
+      "label": "Rozumím, že text příchozích položek i dokladů jde poskytovateli mimo moji síť",
+      "label_en": "I understand that Inbox and document text goes to a provider outside my network",
+      "type": "boolean",
+      "help": "Nutné pro Anthropic (cloud). Poskytovatel dostane text příchozích položek, a když je zapnutá AI u dokladu, také text a údaje založeného dokladu, u kterého si uživatel vyžádá souhrn nebo položí otázku.",
+      "help_en": "Required for Anthropic (cloud). The provider gets the text of Inbox items and, when AI in the document detail is on, also the text and data of a saved document for which a user requests a summary or asks a question."
+    },
+    {
+      "key": "allow_remote_host",
+      "label": "Povolit poskytovatele mimo tento server",
+      "label_en": "Allow a provider outside this server",
+      "type": "boolean",
+      "help": "Pro OpenAI v cloudu nebo server Ollama / kompatibilní mimo tento počítač a místní síť; text dokumentů se pošle na jeho adresu.",
+      "help_en": "For OpenAI in the cloud or an Ollama / compatible server outside this computer and the local network; document text is sent to its address."
+    },
+    {
+      "key": "max_requests_per_hour",
+      "label": "Nejvýše požadavků za hodinu",
+      "label_en": "Maximum requests per hour",
+      "type": "number",
+      "help": "0 = bez limitu. Pro cloud je výchozí 30.",
+      "help_en": "0 = no limit. The default for the cloud is 30."
+    },
+    {
+      "key": "max_requests_per_day",
+      "label": "Nejvýše požadavků za den",
+      "label_en": "Maximum requests per day",
+      "type": "number",
+      "help": "0 = bez limitu (výchozí, i pro cloud).",
+      "help_en": "0 = no limit (the default, also for the cloud)."
+    },
+    {
+      "key": "max_tokens_per_day",
+      "label": "Nejvýše tokenů za den",
+      "label_en": "Maximum tokens per day",
+      "type": "number",
+      "help": "0 = bez limitu (výchozí, i pro cloud).",
+      "help_en": "0 = no limit (the default, also for the cloud)."
+    },
+    {
+      "key": "exclude_departments",
+      "label": "Nenavrhovat pro oddělení",
+      "label_en": "Do not suggest for departments",
+      "type": "text",
+      "help": "Názvy oddělení oddělené čárkou. Contexico modulu nevydá text položky Příchozích, kterou pravidla zatřídí do vyloučeného oddělení nebo které oddělení nepřidělí; zůstane bez návrhu AI. AI u dokladu: doklady těchto oddělení nemají tlačítka AI a nic se nepošle.",
+      "help_en": "Department names, comma separated. Contexico does not give the module the text of an Inbox item that the rules file under an excluded department or leave without a department; it gets no AI suggestion. AI in the document detail: documents of these departments have no AI buttons, nothing is sent."
+    },
+    {
+      "key": "exclude_types",
+      "label": "Nenavrhovat pro typy dokumentů",
+      "label_en": "Do not suggest for document types",
+      "type": "text",
+      "help": "Kódy typů oddělené čárkou. Contexico modulu nevydá text položky Příchozích, kterou pravidla zařadí k vyloučenému typu nebo kterou nezatřídí; zůstane bez návrhu AI. AI u dokladu: doklady těchto typů nemají tlačítka AI a nic se nepošle.",
+      "help_en": "Type codes, comma separated. Contexico does not give the module the text of an Inbox item that the rules file under an excluded type or leave unclassified; it gets no AI suggestion. AI in the document detail: documents of these types have no AI buttons, nothing is sent."
+    },
+    {
+      "key": "max_input_chars",
+      "label": "Nejvýše znaků textu pro model",
+      "label_en": "Maximum characters of text for the model",
+      "type": "number",
+      "min": 2000,
+      "max": 100000,
+      "help": "Prázdné = podle konektoru: Anthropic 100 000, Ollama a OpenAI 12 000 (AI u dokladu 12 000). Zadaná hodnota platí pro Příchozí i AI u dokladu, rozsah 2 000–100 000. Delší text: začátek a konec.",
+      "help_en": "Empty = by connector: Anthropic 100,000, Ollama and OpenAI 12,000 (AI in the document detail 12,000). A value you enter applies to the Inbox and to AI in the document detail, 2,000–100,000. A longer text: its start and end."
+    },
+    {
+      "key": "relation_hints",
+      "label": "Návrhy souvislostí",
+      "label_en": "Hints of related documents",
+      "type": "boolean",
+      "default": false,
+      "help": "Model smí u nové položky Příchozích navrhnout doklad cílového typu, který text zmiňuje bez čísla (např. „k rámcové smlouvě ze dne …“), s doslovným citátem. Kandidáty hledá jen Contexico a vazbu vždy potvrdí člověk; model se kvůli tomu nevolá navíc.",
+      "help_en": "For a new Inbox item, the model may suggest a document of a target type that the text mentions without a number (e.g. “under the framework contract of …”), with a literal quote. Only Contexico looks for candidates and a person always confirms the link; no extra model call is made for it."
+    },
+    {
+      "key": "linking_words",
+      "label": "Návrh slov pro typ",
+      "label_en": "Word proposals for a document type",
+      "type": "boolean",
+      "default": true,
+      "help": "V Propojení typu dokumentu tlačítko Navrhnout pomocí AI: model dostane jen název, kód a pole typu, dnešní slova a štítky a cílové typy (žádné doklady). Platí až po uložení správcem; model se volá jen na kliknutí.",
+      "help_en": "For the Propose with AI button in the Linking section of a document type: the model gets only the type's name, code and fields, its current words and labels and the target types (no documents). A proposal applies only after the administrator saves it; the model is called only on a click."
+    },
+    {
+      "key": "filter_assistant",
+      "label": "Asistent filtrů",
+      "label_en": "Filter assistant",
+      "type": "boolean",
+      "default": false,
+      "help": "Uživatelé seznamu Dokumenty popíšou, co hledají, a model navrhne filtry. Model dostane jen otázku a katalog (názvy typů, polí, voleb, oddělení a stavy). Obsah dokladů ani registr obchodních partnerů se neposílá; jméno, které uživatel napíše do otázky, ano. V limitech modulu, jen na kliknutí.",
+      "help_en": "Users of the Documents list describe what they want and get filters. The model gets only the question and the catalogue (names of types, fields, options, departments and statuses), not document content or the partner register; a name typed into the question is sent. Within module limits, on click."
+    },
+    {
+      "key": "document_assistant",
+      "label": "AI u dokladu",
+      "label_en": "AI in the document detail",
+      "type": "boolean",
+      "default": false,
+      "help": "V detailu dokladu AI souhrn a otázky k dokladu. Model dostane text a údaje otevřeného dokladu (přílohy, pole, partnery); s modelem v cloudu opustí vaši síť. Shrnout smí jen autor nebo správce, ptát se každý, kdo doklad vidí. Ve výchozím stavu vypnuto; v limitech modulu, jen na kliknutí.",
+      "help_en": "AI summary and questions in the document detail. The model gets the document's text and data (attachments, fields, partners); with a cloud model they leave your network. Only the author or an administrator may summarize; anyone who sees it may ask. Off by default; within module limits, on click."
+    }
+  ]
+}

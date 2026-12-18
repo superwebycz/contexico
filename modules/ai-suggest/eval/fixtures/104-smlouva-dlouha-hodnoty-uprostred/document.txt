@@ -1,0 +1,308 @@
+SMLOUVA O POSKYTOVÁNÍ SLUŽEB SPRÁVY A ÚDRŽBY AREÁLU
+č. SPB-2026-0418
+
+uzavřená podle § 1746 odst. 2 zákona č. 89/2012 Sb., občanský zákoník, ve znění pozdějších předpisů (dále jen „občanský zákoník“)
+
+Smluvní strany:
+
+Ukázkový kancelářský park a.s.
+se sídlem Ukázková 1250/14, 602 00 Brno
+IČO: 12345678, DIČ: CZ12345678
+zapsaná v obchodním rejstříku, oddíl B, vložka 0000
+zastoupená Ing. Petrou Ukázkovou, předsedkyní představenstva
+kontaktní e-mail: sprava@example.com
+(dále jen „objednatel“)
+
+a
+
+Vzorová správa budov s.r.o.
+se sídlem Vzorová 88/3, 612 00 Brno
+IČO: 87654321, DIČ: CZ87654321
+zapsaná v obchodním rejstříku, oddíl C, vložka 0000
+zastoupená Mgr. Tomášem Vzorovým, jednatelem
+kontaktní e-mail: dispecink@example.org
+(dále jen „poskytovatel“)
+
+(objednatel a poskytovatel dále společně jen „smluvní strany“ a každý z nich jednotlivě „smluvní strana“)
+
+Článek I
+Úvodní ustanovení a výklad pojmů
+
+1.1 Objednatel je vlastníkem souboru staveb označovaného jako Ukázkový kancelářský park, který tvoří administrativní budova A se sedmi nadzemními podlažími, administrativní budova B se čtyřmi nadzemními podlažími, podzemní hromadné garáže, technické zázemí a přilehlé zpevněné i nezpevněné plochy (dále jen „areál“). Areál užívají převážně nájemci kancelářských prostor, kteří s objednatelem uzavřeli samostatné nájemní smlouvy.
+
+1.2 Poskytovatel je podnikatelem, který se dlouhodobě zabývá správou a údržbou nemovitostí, provozem technických zařízení budov a souvisejícími službami. Poskytovatel prohlašuje, že je držitelem všech oprávnění potřebných k plnění této smlouvy a že disponuje odborně způsobilými pracovníky, technickým vybavením a zkušenostmi nezbytnými pro řádné poskytování služeb.
+
+1.3 Smluvní strany uzavírají tuto smlouvu na základě výsledku výběrového řízení, které objednatel vyhlásil mezi třemi oslovenými dodavateli a v němž byla nabídka poskytovatele vyhodnocena jako ekonomicky nejvýhodnější. Nabídka poskytovatele se pro výklad této smlouvy použije jen tehdy, pokud tato smlouva určitou otázku neupravuje.
+
+1.4 Pro účely této smlouvy mají níže uvedené pojmy tento význam:
+a) „služby“ znamenají souhrn činností technické správy, preventivní a operativní údržby, úklidu a péče o venkovní plochy, jak jsou vymezeny v článcích II až IV této smlouvy;
+b) „technická zařízení“ znamenají zejména zdroje tepla, vzduchotechniku, chlazení, rozvody vody a kanalizace, elektroinstalaci, osvětlení, výtahy, systémy měření a regulace, požárně bezpečnostní zařízení a stínicí techniku;
+c) „závada“ znamená jakýkoli stav technického zařízení nebo části areálu, který brání jeho řádnému užívání nebo který může ohrozit zdraví osob či majetek;
+d) „havárie“ znamená závadu, která vyžaduje okamžitý zásah, zejména únik vody, výpadek dodávky elektrické energie, poruchu výtahu s uvězněnou osobou nebo spuštění požárního poplachu;
+e) „pracovní doba“ znamená dobu od pondělí do pátku od 7:00 do 18:00 hodin s výjimkou státních svátků;
+f) „helpdesk“ znamená elektronický systém poskytovatele pro příjem, evidenci a sledování požadavků objednatele a nájemců.
+
+1.5 Nadpisy článků slouží pouze pro přehlednost a na výklad smlouvy nemají vliv. Odkazy na právní předpisy se rozumějí jako odkazy na jejich znění účinné ke dni poskytnutí příslušného plnění.
+
+Článek II
+Předmět smlouvy
+
+2.1 Předmětem této smlouvy je závazek poskytovatele poskytovat objednateli v areálu služby v rozsahu, kvalitě a lhůtách stanovených touto smlouvou a závazek objednatele za řádně poskytnuté služby zaplatit sjednanou cenu.
+
+2.2 Poskytovatel se zavazuje poskytovat služby svým jménem, na vlastní odpovědnost a s odbornou péčí. Při plnění se řídí touto smlouvou, pokyny objednatele, provozními řády areálu, návody výrobců technických zařízení a obecně závaznými právními předpisy, zejména předpisy o bezpečnosti a ochraně zdraví při práci, o požární ochraně a o nakládání s odpady.
+
+2.3 Služby zahrnují:
+a) technickou správu areálu včetně vedení provozní dokumentace;
+b) preventivní údržbu technických zařízení podle plánu údržby;
+c) operativní údržbu a odstraňování závad;
+d) nepřetržitou havarijní službu;
+e) pravidelný a mimořádný úklid společných prostor;
+f) péči o zeleň, zpevněné plochy a zimní údržbu;
+g) provoz helpdesku a pravidelné vykazování.
+
+2.4 Součástí služeb nejsou investiční akce, rekonstrukce a stavební úpravy, výměna technických zařízení na konci jejich životnosti, úklid prostor pronajatých nájemcům ani ostraha areálu. Takové práce může poskytovatel provést pouze na základě samostatné písemné objednávky objednatele.
+
+2.5 Poskytovatel bere na vědomí, že areál je po celou dobu trvání smlouvy v provozu. Služby proto bude organizovat tak, aby co nejméně omezovaly nájemce a jejich návštěvníky; hlučné a prašné práce provádí po předchozí dohodě s objednatelem zpravidla mimo pracovní dobu.
+
+2.6 Objednatel je oprávněn rozsah služeb přiměřeně upravit, zejména při změně využití některé části areálu. Úpravu rozsahu oznámí poskytovateli písemně nejméně třicet dnů předem a smluvní strany se dohodnou na jejím promítnutí do ceny postupem podle článku V.
+
+Článek III
+Technická správa a údržba technických zařízení
+
+3.1 V rámci technické správy poskytovatel zejména:
+a) vede a průběžně aktualizuje pasport technických zařízení, revizní knihy a provozní deníky;
+b) sleduje termíny povinných revizí, odborných prohlídek a zkoušek a zajišťuje jejich včasné provedení odborně způsobilými osobami;
+c) eviduje spotřeby energií a vody na hlavních i podružných měřidlech a upozorňuje objednatele na neobvyklé odchylky;
+d) navrhuje objednateli opatření ke snížení provozních nákladů a k prodloužení životnosti zařízení;
+e) koordinuje činnost dodavatelů objednatele, kteří v areálu provádějí servis zařízení na základě samostatných smluv.
+
+3.2 Preventivní údržbu provádí poskytovatel podle ročního plánu údržby, který předloží objednateli ke schválení vždy do konce listopadu na následující kalendářní rok. Plán údržby vychází z požadavků výrobců, právních předpisů a technického stavu zařízení a obsahuje pro každé zařízení druh činnosti, její četnost a předpokládaný měsíc provedení.
+
+3.3 Operativní údržbou se rozumí odstraňování drobných závad, seřizování, výměna spotřebního materiálu a drobných náhradních dílů. Poskytovatel je povinen zahájit odstraňování běžné závady nejpozději následující pracovní den po jejím nahlášení a odstranit ji bez zbytečného odkladu; nelze-li závadu odstranit do pěti pracovních dnů, sdělí objednateli důvod a náhradní termín.
+
+3.4 Havarijní služba je poskytována nepřetržitě po celý rok. Pracovník poskytovatele je povinen dostavit se na místo havárie do šedesáti minut od nahlášení a neprodleně učinit opatření k zamezení vzniku dalších škod. O každém havarijním zásahu sepíše záznam, v němž uvede příčinu, rozsah škody, provedená opatření a návrh trvalého řešení.
+
+3.5 Spotřební materiál a drobné náhradní díly, jejichž jednotková pořizovací cena nepřesahuje limit stanovený v článku V, zajišťuje poskytovatel na vlastní náklady. Dražší náhradní díly zajistí poskytovatel po předchozím souhlasu objednatele, který je uhradí podle skutečných nákladů doložených dokladem o pořízení.
+
+3.6 Zjistí-li poskytovatel při své činnosti, že se některé technické zařízení blíží konci své životnosti nebo že jeho další provoz je neekonomický, upozorní na to objednatele písemně a připojí odhad nákladů na opravu i na výměnu. Toto upozornění je součástí čtvrtletní zprávy podle článku IX.
+
+3.7 Poskytovatel obsluhuje systém měření a regulace areálu v rozsahu přístupových práv, která mu objednatel přidělí. Změny teplotních režimů, časových programů vzduchotechniky a nastavení osvětlení provádí jen na pokyn objednatele nebo po jeho odsouhlasení a každou změnu zaznamená do provozního deníku s uvedením důvodu.
+
+Článek IV
+Úklid a péče o venkovní plochy
+
+4.1 Poskytovatel zajišťuje pravidelný úklid společných prostor areálu, kterými jsou zejména vstupní haly, recepce, chodby, schodiště, výtahové kabiny, kuchyňky v patrech, sociální zařízení ve společných prostorách a zasedací místnosti určené ke sdílenému užívání. Denní úklid probíhá v pracovní dny v době od 5:30 do 8:00 hodin; v odpoledních hodinách se provádí kontrolní úklid sociálních zařízení.
+
+4.2 Denní úklid zahrnuje vysávání nebo vytírání podlah, vynášení odpadkových košů a třídění odpadu, otírání klik, madel a ovládacích prvků výtahů, čištění umyvadel, toalet a zrcadel a doplňování hygienických potřeb. Týdenní úklid zahrnuje navíc mytí skleněných výplní dveří, otírání parapetů a radiátorů a důkladné čištění kuchyněk včetně spotřebičů ve společném užívání.
+
+4.3 Mytí oken a prosklených fasád provádí poskytovatel dvakrát ročně, a to na jaře a na podzim, v termínech dohodnutých s objednatelem nejméně čtrnáct dnů předem. Práce ve výškách provádějí pouze pracovníci s platným osvědčením a s použitím schválených prostředků ochrany proti pádu.
+
+4.4 Péče o zeleň zahrnuje sečení trávníků v období od dubna do října podle potřeby, nejméně však jednou za čtrnáct dnů, ořez keřů, odstraňování plevele, hrabání listí a zálivku výsadeb v obdobích sucha. Kácení dřevin a výsadbu nových rostlin provádí poskytovatel jen na základě samostatné objednávky.
+
+4.5 Zimní údržba zahrnuje odklízení sněhu a posyp chodníků, vstupů, ramp a vjezdu do garáží tak, aby tyto plochy byly schůdné a sjízdné nejpozději v 6:30 hodin každého dne a dále průběžně podle povětrnostních podmínek. Poskytovatel používá posypový materiál šetrný k povrchům a k zeleni; použití chemických rozmrazovacích prostředků na vegetačních plochách je vyloučeno.
+
+4.6 Poskytovatel odpovídá za třídění odpadu ze společných prostor a za jeho přistavení k odvozu podle harmonogramu svozové společnosti. Nebezpečný odpad vzniklý při jeho činnosti, zejména zářivky, baterie a obaly od chemických přípravků, odveze a předá k odstranění na vlastní náklady a na požádání předloží objednateli doklady o jeho předání.
+
+4.7 Čisticí prostředky, hygienické potřeby pro společné prostory a pracovní pomůcky zajišťuje poskytovatel. Používá výhradně přípravky s bezpečnostními listy, které na vyžádání předloží objednateli, a upřednostňuje přípravky šetrné k životnímu prostředí.
+
+4.8 Na žádost objednatele zajistí poskytovatel mimořádný úklid, zejména po stavebních pracích prováděných v areálu, po havárii nebo před společenskými akcemi pořádanými objednatelem. Mimořádný úklid objednaný alespoň dva pracovní dny předem provede poskytovatel v termínu určeném objednatelem.
+
+Článek V
+Cena a její změny
+
+5.1 Celková smluvní cena za služby po celou dobu trvání této smlouvy činí 1 286 400,00 Kč bez DPH.
+
+5.2 K ceně bude připočtena daň z přidané hodnoty ve výši podle právních předpisů účinných ke dni uskutečnění zdanitelného plnění. Cena je sjednána jako nejvýše přípustná a zahrnuje veškeré náklady poskytovatele spojené s poskytováním služeb, zejména mzdové náklady, dopravu, pracovní pomůcky, čisticí prostředky, spotřební materiál, drobné náhradní díly do limitu podle odstavce 5.4, pojištění, provoz helpdesku a přiměřený zisk.
+
+5.3 Cena se hradí v pravidelných měsíčních splátkách stejné výše; splátka za kalendářní měsíc odpovídá podílu ceny připadajícímu na jeden měsíc trvání smlouvy. Za neúplný kalendářní měsíc náleží poskytovateli poměrná část splátky podle počtu dnů, v nichž služby poskytoval.
+
+5.4 Limit jednotkové pořizovací ceny náhradního dílu podle odstavce 3.5 činí 3 000 Kč bez DPH za jeden kus.
+
+5.5 Práce nad rámec služeb objednané podle odstavce 2.4 se oceňují hodinovou sazbou 650 Kč bez DPH za hodinu práce jednoho pracovníka; materiál se účtuje podle skutečných nákladů. Před zahájením takových prací předloží poskytovatel objednateli cenovou nabídku a práce zahájí až po jejím písemném odsouhlasení.
+
+5.6 Poskytovatel je oprávněn jednou ročně, vždy s účinností od prvního dne druhého čtvrtletí, zvýšit nevyčerpanou část ceny o míru inflace vyjádřenou přírůstkem průměrného ročního indexu spotřebitelských cen za předchozí kalendářní rok podle oficiálně zveřejněných statistických údajů. Zvýšení musí poskytovatel objednateli oznámit písemně s uvedením výpočtu; bez takového oznámení nárok na zvýšení za příslušný rok zaniká.
+
+5.7 Změní-li se rozsah služeb podle odstavce 2.6, upraví se cena poměrně podle podílu dotčených ploch nebo zařízení na celkovém rozsahu služeb. Úprava ceny vyžaduje písemný dodatek k této smlouvě.
+
+Článek VI
+Platební podmínky
+
+6.1 Poskytovatel vystaví fakturu za každý kalendářní měsíc vždy do pátého pracovního dne měsíce následujícího. Přílohou faktury je měsíční výkaz poskytnutých služeb potvrzený zástupcem objednatele pro věci technické.
+
+6.2 Faktura musí obsahovat náležitosti daňového dokladu podle právních předpisů a dále číslo této smlouvy, označení účtovaného období a rozpis fakturované částky na pravidelnou splátku, náhradní díly a práce nad rámec služeb.
+
+6.3 Splatnost faktury je třicet dnů ode dne jejího doručení objednateli. Faktury se doručují elektronicky na adresu faktury@example.com; za den doručení se považuje den odeslání, pokud byla faktura odeslána v pracovní den do 16:00 hodin, jinak následující pracovní den.
+
+6.4 Objednatel je oprávněn fakturu, která nemá předepsané náležitosti nebo obsahuje nesprávné údaje, do data splatnosti vrátit poskytovateli s uvedením důvodu. Doručením opravené faktury běží nová lhůta splatnosti.
+
+6.5 Cena se považuje za uhrazenou dnem odepsání příslušné částky z účtu objednatele ve prospěch účtu poskytovatele uvedeného na faktuře. Poskytovatel prohlašuje, že účet uvedený na faktuře je zveřejněn správcem daně způsobem umožňujícím dálkový přístup.
+
+6.6 Objednatel neposkytuje zálohy. Objednatel je oprávněn započíst proti pohledávce poskytovatele na zaplacení ceny své splatné pohledávky vůči poskytovateli, zejména pohledávky na zaplacení smluvních pokut a na náhradu škody.
+
+6.7 Pro případ prodlení objednatele se zaplacením faktury je poskytovatel oprávněn požadovat úrok z prodlení ve výši stanovené právními předpisy. Jiné sankce za prodlení s placením si smluvní strany nesjednávají.
+
+Článek VII
+Součinnost objednatele
+
+7.1 Objednatel předá poskytovateli nejpozději v den zahájení poskytování služeb klíče a přístupové karty ke všem prostorám, v nichž mají být služby poskytovány, a dále dostupnou dokumentaci technických zařízení, zejména dokumentaci skutečného provedení, revizní zprávy a návody k obsluze. O předání sepíší smluvní strany protokol.
+
+7.2 Objednatel poskytne poskytovateli bezplatně k užívání místnost v suterénu budovy A pro uložení nářadí, materiálu a čisticích prostředků a zázemí pro jeho pracovníky včetně šatny a sociálního zařízení. Spotřebu elektrické energie a vody v rozsahu nezbytném pro poskytování služeb hradí objednatel.
+
+7.3 Objednatel zajistí, aby nájemci umožnili poskytovateli přístup do pronajatých prostor v rozsahu nezbytném pro údržbu technických zařízení, která jimi procházejí nebo se v nich nacházejí. Termín vstupu do pronajatých prostor dohodne poskytovatel s nájemcem zpravidla nejméně dva pracovní dny předem; při havárii není předchozí dohoda nutná.
+
+7.4 Objednatel bude poskytovatele bez zbytečného odkladu informovat o skutečnostech, které mohou mít vliv na poskytování služeb, zejména o plánovaných stavebních úpravách, změnách nájemců, akcích s vyšším počtem návštěvníků a o změnách provozních řádů.
+
+7.5 Neposkytne-li objednatel součinnost podle tohoto článku a poskytovatel v důsledku toho nemůže některou službu řádně poskytnout, není poskytovatel v prodlení, pokud objednatele na chybějící součinnost písemně upozornil.
+
+Článek VIII
+Pracovníci poskytovatele a poddodavatelé
+
+8.1 Poskytovatel zajistí, aby služby poskytovali pracovníci s odpovídající kvalifikací, zdravotní způsobilostí a platnými osvědčeními, jsou-li pro danou činnost vyžadována. Pracovníci poskytovatele se v areálu pohybují v jednotném pracovním oděvu s označením poskytovatele a s identifikační kartou.
+
+8.2 Poskytovatel určí odpovědného vedoucího pro areál, který je přítomen v areálu v pracovní dny nejméně čtyři hodiny denně, organizuje práci ostatních pracovníků a je kontaktní osobou objednatele ve všech provozních záležitostech. Změnu odpovědného vedoucího oznámí poskytovatel objednateli předem.
+
+8.3 Objednatel je oprávněn požadovat výměnu pracovníka poskytovatele, který opakovaně porušuje své povinnosti, chová se nevhodně k nájemcům nebo jejich návštěvníkům nebo porušuje provozní řády areálu. Poskytovatel takového pracovníka nahradí do pěti pracovních dnů od doručení žádosti.
+
+8.4 Poskytovatel je oprávněn plnit část služeb prostřednictvím poddodavatelů. Seznam poddodavatelů a činností, které budou vykonávat, předá objednateli před zahájením plnění a každou jeho změnu oznámí předem. Za plnění poddodavatelů odpovídá poskytovatel, jako by služby poskytoval sám.
+
+8.5 Poskytovatel prohlašuje, že své pracovníky řádně zaměstnává, odvádí za ně pojistné a daně a nevyužívá nelegální práci. Na žádost objednatele předloží doklady prokazující splnění těchto povinností v rozsahu, který nezasahuje do ochrany osobních údajů pracovníků.
+
+8.6 Pracovníci poskytovatele jsou povinni dodržovat zákaz kouření a požívání alkoholických nápojů a jiných návykových látek v celém areálu. Poskytovatel odpovídá za to, že jeho pracovníci budou proškoleni z předpisů o požární ochraně a o bezpečnosti práce platných pro areál.
+
+Článek IX
+Kontrola kvality a vykazování
+
+9.1 Objednatel je oprávněn kdykoli kontrolovat kvalitu a rozsah poskytovaných služeb, a to i bez předchozího ohlášení. Zjistí-li nedostatky, oznámí je poskytovateli prostřednictvím helpdesku nebo e-mailem a poskytovatel je povinen je odstranit bez zbytečného odkladu, nejpozději do konce následujícího pracovního dne.
+
+9.2 Smluvní strany provádějí společnou kontrolní prohlídku areálu jednou měsíčně. Z prohlídky se pořizuje zápis, v němž se uvede hodnocení jednotlivých služeb na stupnici od jedné do pěti, zjištěné nedostatky, lhůty k jejich odstranění a odpovědné osoby.
+
+9.3 Poskytovatel předkládá objednateli do desátého dne každého měsíce měsíční výkaz obsahující přehled provedené preventivní údržby, přijatých a vyřízených požadavků, havarijních zásahů a odečtů měřidel. Do konce měsíce následujícího po skončení čtvrtletí předkládá čtvrtletní zprávu o technickém stavu areálu s doporučeními.
+
+9.4 Helpdesk musí umožňovat zadání požadavku nepřetržitě, jeho zatřídění podle naléhavosti a sledování stavu vyřízení. Objednatel a jím určení zástupci nájemců obdrží do helpdesku přístup; data v helpdesku náležejí objednateli a poskytovatel je na požádání předá v běžně čitelném elektronickém formátu.
+
+9.5 Bude-li hodnocení některé služby při dvou po sobě jdoucích kontrolních prohlídkách nižší než tři, předloží poskytovatel do deseti pracovních dnů písemný nápravný plán. Nesplnění nápravného plánu se považuje za podstatné porušení této smlouvy.
+
+9.6 Objednatel může jednou ročně provést mezi nájemci průzkum spokojenosti se službami. Výsledky průzkumu projedná s poskytovatelem a dohodnutá opatření se stanou součástí plánu údržby na následující rok.
+
+Článek X
+Odpovědnost za škodu a pojištění
+
+10.1 Poskytovatel odpovídá za škodu, kterou způsobí objednateli, nájemcům nebo třetím osobám při poskytování služeb, a to i za škodu způsobenou jeho poddodavateli. Odpovědnosti se zprostí, jen prokáže-li, že škodu nezpůsobil ani z nedbalosti.
+
+10.2 Poskytovatel je povinen mít po celou dobu trvání této smlouvy uzavřeno pojištění odpovědnosti za škodu způsobenou při výkonu své podnikatelské činnosti s limitem pojistného plnění nejméně 5 000 000 Kč pro jednu pojistnou událost a se spoluúčastí nejvýše deset procent. Pojistnou smlouvu nebo pojistný certifikát předloží objednateli nejpozději v den zahájení poskytování služeb a dále vždy do čtrnácti dnů od výzvy.
+
+10.3 Vznikne-li škoda, je smluvní strana, která ji zjistí, povinna ji bez zbytečného odkladu oznámit druhé smluvní straně a učinit přiměřená opatření k jejímu zmírnění. Smluvní strany spolupracují při zjišťování příčiny a rozsahu škody a při jednání s pojistitelem.
+
+10.4 Poskytovatel neodpovídá za škody vzniklé v důsledku skrytých vad technických zařízení, o nichž nevěděl a nemohl vědět, ani za škody vzniklé tím, že objednatel neschválil nebo nezajistil opatření, na jejichž nutnost poskytovatel předem písemně upozornil.
+
+10.5 Žádná ze smluvních stran neodpovídá za ušlý zisk druhé smluvní strany, s výjimkou případů, kdy byla škoda způsobena úmyslně nebo z hrubé nedbalosti.
+
+Článek XI
+Doba trvání a ukončení smlouvy
+
+11.1 Tato smlouva se uzavírá na dobu určitou do 31. 3. 2029.
+
+11.2 Smlouva nabývá platnosti a účinnosti dnem jejího podpisu oběma smluvními stranami. Poskytovatel zahájí poskytování služeb dne 1. 3. 2026; do té doby smluvní strany provedou předání areálu podle odstavce 7.1.
+
+11.3 Smluvní strany mohou smlouvu kdykoli ukončit písemnou dohodou, v níž upraví i vypořádání vzájemných nároků.
+
+11.4 Objednatel je oprávněn smlouvu vypovědět i bez uvedení důvodu; výpovědní doba činí šest měsíců a počíná běžet prvním dnem kalendářního měsíce následujícího po doručení výpovědi. Poskytovatel je oprávněn smlouvu vypovědět bez uvedení důvodu s výpovědní dobou devíti měsíců, která běží stejným způsobem.
+
+11.5 Objednatel je oprávněn od smlouvy odstoupit, poruší-li poskytovatel smlouvu podstatným způsobem. Za podstatné porušení se považuje zejména:
+a) prodlení poskytovatele se zahájením havarijního zásahu o více než tři hodiny, k němuž dojde alespoň dvakrát v průběhu dvanácti po sobě jdoucích měsíců;
+b) nesplnění nápravného plánu podle odstavce 9.5;
+c) skutečnost, že poskytovatel nemá sjednáno pojištění podle odstavce 10.2;
+d) zahájení insolvenčního řízení na majetek poskytovatele, nebylo-li návrhem zjevně bezdůvodným.
+
+11.6 Poskytovatel je oprávněn od smlouvy odstoupit, je-li objednatel v prodlení se zaplacením kterékoli faktury o více než šedesát dnů a nezjedná nápravu ani v dodatečné lhůtě patnácti dnů od doručení písemné výzvy.
+
+11.7 Při skončení smlouvy z jakéhokoli důvodu poskytovatel bez zbytečného odkladu vrátí objednateli klíče, přístupové karty a veškerou dokumentaci, předá mu data z helpdesku a poskytne novému poskytovateli služeb po dobu až třiceti dnů součinnost potřebnou pro plynulé převzetí služeb.
+
+11.8 Skončením smlouvy nezanikají ustanovení o smluvních pokutách, náhradě škody, mlčenlivosti a ochraně osobních údajů ani další ustanovení, která mají podle své povahy trvat i po skončení smlouvy.
+
+Článek XII
+Smluvní pokuty
+
+12.1 Nedostaví-li se pracovník poskytovatele na místo havárie ve lhůtě podle odstavce 3.4, zaplatí poskytovatel objednateli smluvní pokutu ve výši 2 000 Kč za každou započatou hodinu prodlení.
+
+12.2 Neodstraní-li poskytovatel nedostatek zjištěný při kontrole ve lhůtě podle odstavce 9.1, zaplatí objednateli smluvní pokutu ve výši 500 Kč za každý takový nedostatek a každý den prodlení.
+
+12.3 Poruší-li poskytovatel povinnost mlčenlivosti nebo povinnost při ochraně osobních údajů podle článku XIII, zaplatí objednateli smluvní pokutu ve výši 50 000 Kč za každý jednotlivý případ porušení.
+
+12.4 Smluvní pokuta je splatná do třiceti dnů od doručení písemné výzvy k jejímu zaplacení. Zaplacením smluvní pokuty není dotčen nárok objednatele na náhradu škody v rozsahu převyšujícím smluvní pokutu.
+
+12.5 Celková výše smluvních pokut uplatněných za jeden kalendářní rok nepřesáhne dvacet procent z části ceny připadající na tento kalendářní rok.
+
+12.6 Objednatel uplatní smluvní pokutu nejpozději do tří měsíců ode dne, kdy se o porušení povinnosti dozvěděl. Při posuzování, zda pokutu uplatní, přihlédne objednatel k tomu, zda poskytovatel porušení sám oznámil a zda přijal účinná opatření, aby se neopakovalo.
+
+Článek XIII
+Mlčenlivost a ochrana osobních údajů
+
+13.1 Smluvní strany se zavazují zachovávat mlčenlivost o všech informacích, které se dozvěděly v souvislosti s touto smlouvou a které nejsou veřejně dostupné, zejména o bezpečnostních opatřeních v areálu, o rozmístění a nastavení přístupových systémů, o obchodních podmínkách nájemců a o obsahu této smlouvy (dále jen „důvěrné informace“).
+
+13.2 Povinnost mlčenlivosti se nevztahuje na informace, které smluvní strana musí sdělit na základě zákona nebo rozhodnutí orgánu veřejné moci, ani na informace sdělené poradcům vázaným zákonnou nebo smluvní povinností mlčenlivosti.
+
+13.3 Při poskytování služeb může poskytovatel přijít do styku s osobními údaji nájemců, jejich zaměstnanců a návštěvníků, zejména se jmény a kontaktními údaji v požadavcích zadaných do helpdesku a se záznamy z přístupového systému. Poskytovatel bude s osobními údaji nakládat pouze v rozsahu nezbytném pro poskytování služeb a podle pokynů objednatele; podrobnosti zpracování upraví smluvní strany samostatnou smlouvou o zpracování osobních údajů.
+
+13.4 Poskytovatel přijme technická a organizační opatření, která zabrání neoprávněnému přístupu k osobním údajům, jejich změně, zničení či ztrátě nebo jinému zneužití. Zjistí-li poskytovatel porušení zabezpečení osobních údajů, oznámí je objednateli bez zbytečného odkladu, nejpozději do dvaceti čtyř hodin od jeho zjištění.
+
+13.5 Povinnosti podle tohoto článku trvají i po skončení této smlouvy, a to po dobu pěti let od jejího skončení; povinnost chránit osobní údaje trvá bez časového omezení.
+
+Článek XIV
+Bezpečnost práce a požární ochrana
+
+14.1 Poskytovatel odpovídá za dodržování předpisů o bezpečnosti a ochraně zdraví při práci svými pracovníky a poddodavateli. Před zahájením plnění si smluvní strany vzájemně písemně sdělí rizika, která mohou vzniknout při činnostech v areálu, a opatření k jejich odstranění nebo omezení.
+
+14.2 Práce se zvýšeným požárním nebezpečím, zejména svařování, řezání a broušení kovů, provádí poskytovatel pouze na základě písemného povolení vystaveného objednatelem pro konkrétní místo a dobu. Po skončení takových prací zajistí poskytovatel následný dohled po dobu stanovenou v povolení.
+
+14.3 Poskytovatel zajišťuje kontrolu volných únikových cest, funkčnosti nouzového osvětlení a dostupnosti hasicích přístrojů ve společných prostorách při každé měsíční kontrolní prohlídce. Zjištěné nedostatky odstraní, nebo na ně objednatele bez zbytečného odkladu upozorní, nespadá-li jejich odstranění do rozsahu služeb.
+
+14.4 Pracovní úraz pracovníka poskytovatele nebo poddodavatele, k němuž dojde v areálu, oznámí poskytovatel objednateli bez zbytečného odkladu a umožní mu účast na šetření jeho příčin. Objednatel stejně tak oznámí poskytovateli úrazy, při nichž mohla hrát roli činnost poskytovatele.
+
+Článek XV
+Úspory energií a životní prostředí
+
+15.1 Poskytovatel se zavazuje poskytovat služby způsobem, který šetří energie, vodu a materiály. Na základě sledování spotřeb podle odstavce 3.1 navrhne objednateli vždy v první čtvrtletní zprávě kalendářního roku nejméně tři opatření ke snížení spotřeby s odhadem jejich přínosu a návratnosti.
+
+15.2 Opatření, která objednatel schválí a která nevyžadují investiční výdaje, zavede poskytovatel v rámci sjednané ceny. Opatření spojená s investičními výdaji provede jen na základě samostatné objednávky.
+
+15.3 Poskytovatel povede evidenci odpadů vzniklých při své činnosti v areálu a jednou ročně ji předá objednateli jako podklad pro jeho povinné výkazy. Při nákupu spotřebního materiálu upřednostní výrobky s nižší zátěží pro životní prostředí, pokud tím nedojde k podstatnému zvýšení nákladů.
+
+Článek XVI
+Oprávněné osoby a doručování
+
+16.1 Ve věcech smluvních jednají za objednatele Ing. Petra Ukázková, e-mail reditelka@example.com, a za poskytovatele Mgr. Tomáš Vzorový, e-mail jednatel@example.org.
+
+16.2 Ve věcech technických jednají za objednatele Bc. Lukáš Příkladný, technik areálu, e-mail technik@example.com, a za poskytovatele Jana Modelová, vedoucí areálu, e-mail areal@example.org. Osoby uvedené v tomto odstavci nejsou oprávněny tuto smlouvu měnit ani ukončit.
+
+16.3 Písemnosti podle této smlouvy se doručují osobně, prostřednictvím provozovatele poštovních služeb na adresu sídla smluvní strany, datovou schránkou nebo e-mailem s elektronickým podpisem. Písemnost odeslaná poštou se považuje za doručenou třetím pracovním dnem po odeslání, i když ji adresát nepřevzal.
+
+16.4 Změnu kontaktních údajů oznámí smluvní strana druhé smluvní straně písemně bez zbytečného odkladu; změna je vůči druhé smluvní straně účinná doručením oznámení.
+
+Článek XVII
+Závěrečná ustanovení
+
+17.1 Tuto smlouvu lze měnit nebo doplňovat pouze písemnými, vzestupně číslovanými dodatky podepsanými oběma smluvními stranami. Za písemnou formu se pro tento účel nepovažuje výměna e-mailových zpráv bez elektronického podpisu.
+
+17.2 Je-li nebo stane-li se některé ustanovení této smlouvy neplatným či neúčinným, nemá to vliv na platnost ostatních ustanovení. Smluvní strany se zavazují nahradit takové ustanovení novým, které nejlépe odpovídá původnímu účelu.
+
+17.3 Práva a povinnosti smluvních stran neupravené touto smlouvou se řídí občanským zákoníkem. Spory z této smlouvy se smluvní strany pokusí vyřešit nejprve smírně jednáním svých statutárních orgánů; nedojde-li ke smíru do třiceti dnů, rozhodne spor věcně a místně příslušný soud.
+
+17.4 Poskytovatel přebírá nebezpečí změny okolností ve smyslu § 1765 odst. 2 občanského zákoníku, s výjimkou úpravy ceny podle odstavce 5.6.
+
+17.5 Smlouva je vyhotovena v elektronické podobě a podepsána zaručenými elektronickými podpisy; každá smluvní strana obdrží její elektronický originál.
+
+17.6 Nedílnou součástí této smlouvy jsou tyto přílohy:
+Příloha č. 1 – Seznam prostor a ploch, v nichž jsou služby poskytovány
+Příloha č. 2 – Plán preventivní údržby technických zařízení
+Příloha č. 3 – Seznam poddodavatelů poskytovatele
+
+17.7 Smluvní strany prohlašují, že si tuto smlouvu přečetly, jejímu obsahu porozuměly a že vyjadřuje jejich pravou a svobodnou vůli, na důkaz čehož připojují své podpisy.
+
+V Brně dne 19. 1. 2026
+Za objednatele: Ukázkový kancelářský park a.s.
+Ing. Petra Ukázková, předsedkyně představenstva
+
+V Brně dne 21. 1. 2026
+Za poskytovatele: Vzorová správa budov s.r.o.
+Mgr. Tomáš Vzorový, jednatel

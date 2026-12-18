@@ -1,0 +1,2 @@
+@props(['type'])
+<span {{ $attributes->merge(['class' => 'chip type-chip']) }} :data-accent="{{ $type }} ? {{ $type }}.color : null"><svg class="icon" aria-hidden="true" focusable="false"><use :href="{{ $type }} ? $dms.icon({{ $type }}.icon || 'description') : null"></use></svg><span x-text="{{ $type }} ? {{ $type }}.name : ''" :title="{{ $type }} ? {{ $type }}.name : null"></span></span>

@@ -1,0 +1,14 @@
+{
+    "language": "cs",
+    "note": "propojení (milník 19): Faktura FV-2026-1905 Úklid Zeta",
+    "document_type_code": "faktura",
+    "department": "Finanční",
+    "fields": {},
+    "references": [
+        {
+            "type_code": "objednavka",
+            "number": "OBJ-2026-1904"
+        }
+    ],
+    "relations": []
+}

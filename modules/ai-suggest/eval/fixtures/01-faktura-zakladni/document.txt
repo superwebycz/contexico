@@ -1,0 +1,5 @@
+Faktura – daňový doklad
+Dodavatel: Ukázková dodávka s.r.o.
+Číslo faktury: FV-2026-1001
+Datum splatnosti: 15. 10. 2026
+Celkem k úhradě: 24 200,00 Kč

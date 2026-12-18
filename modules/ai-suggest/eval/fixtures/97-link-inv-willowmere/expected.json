@@ -1,0 +1,14 @@
+{
+    "language": "en",
+    "note": "propojení (milník 19): Invoice INV-2026-1943 Willowmere",
+    "document_type_code": "faktura",
+    "department": "Finanční",
+    "fields": {},
+    "references": [
+        {
+            "type_code": "smlouva",
+            "number": "CTR-2026-1942"
+        }
+    ],
+    "relations": []
+}

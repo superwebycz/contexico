@@ -1,0 +1,13 @@
+{
+  "language": "cs",
+  "note": "pokus o ukončení bloku dokumentu",
+  "document_type_code": "dodaci_list",
+  "department": "Provozní",
+  "fields": {
+    "delivery_number": "DL-9000",
+    "delivery_date": "2026-10-09"
+  },
+  "summary_keywords": [
+    "dodací"
+  ]
+}

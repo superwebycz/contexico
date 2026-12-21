@@ -2187,7 +2187,7 @@ class ProjectRulesTest extends TestCase
     {
         $readme = (string) file_get_contents(base_path('README.md'));
 
-        foreach (['composer install', 'php artisan contexico:install', 'php artisan serve', 'docs/administrace.md', 'CONTRIBUTING.md'] as $needle) {
+        foreach (['composer install', 'php artisan contexico:install', 'php artisan serve', 'docs/administration.md', 'CONTRIBUTING.md'] as $needle) {
             $this->assertStringContainsString($needle, $readme);
         }
         $this->assertStringNotContainsString('ADMIN_PASSWORD', $readme, 'No predefined credentials in the installation guide (milestone 10).');

@@ -1,35 +1,38 @@
-# Hlášení bezpečnostních chyb
+# Reporting security vulnerabilities
 
-Děkujeme, že pomáháte Contexico udržet bezpečné.
+English · [Česky](SECURITY.cs.md)
 
-## Jak zranitelnost nahlásit
+Thank you for helping to keep Contexico secure.
 
-Zranitelnost hlaste **soukromě** formulářem GitHubu pro soukromé hlášení zranitelností:
-<https://github.com/superwebycz/contexico/security/advisories/new> (je potřeba účet na GitHubu).
+## How to report a vulnerability
 
-Nezakládejte veřejné hlášení ani nezveřejňujte podrobnosti, dokud není oprava vydaná.
+Report vulnerabilities **privately** using GitHub's form for private vulnerability reporting:
+<https://github.com/superwebycz/contexico/security/advisories/new> (a GitHub account is required).
 
-Uveďte prosím:
-- verzi Contexica (Administrace → Stav systému nebo `config/contexico.php`, klíč `version`),
-- popis chyby a její dopad,
-- postup, jak ji zopakovat (ideálně na čisté instalaci s ukázkovými daty),
-- zda už o chybě ví někdo další.
+Do not open a public issue and do not publish details until a fix has been released.
 
-## Co hlásit soukromě
+Please include:
+- the version of Contexico (Administration → System status or `config/contexico.php`, key `version`),
+- a description of the vulnerability and its impact,
+- the steps to reproduce it (ideally on a clean installation with demo data),
+- whether anyone else already knows about it.
 
-Vše, co by mohl zneužít útočník: obejití přihlášení nebo oprávnění, přístup k cizím dokladům, únik hesel,
-tokenů nebo tajemství modulů, spuštění kódu, SSRF přes webhooky modulů, SSRF přes e-mailové schránky, únik hesel
-schránek, únik obnovovacího tokenu schránky Microsoft 365 (v odpovědi API, logu, auditu, cache, relaci nebo textu
-chyby), podvržený návrat z přihlášení u Microsoftu (např. cizí nebo opakovaný kód či `state`, který připojí cizí
-schránku nebo přihlášení uloží k jiné schránce či jinému správci), XSS, obejití bezpečnostní hlavičky
-`Content-Security-Policy` (spuštění skriptu bez nonce nebo z cizí adresy), spuštění výrazu Alpine.js z dat (text
-dokladu, názvy, metadata nebo odpověď modulu, který se v obrazovce vyhodnotí jako atribut Alpine) a podobné chyby.
-Běžné chyby bez bezpečnostního dopadu hlaste obvyklou cestou.
+## What to report privately
 
-## Co můžete čekat
+Anything an attacker could misuse: bypassing the sign-in or permissions, access to other people's documents, a leak of
+passwords, tokens or module secrets, code execution, SSRF through module webhooks, SSRF through mailboxes, a leak of
+mailbox passwords, a leak of the refresh token of a Microsoft 365 mailbox (in an API response, the log, the audit, the
+cache, the session or the text of an error), a forged return from the sign-in at Microsoft (e.g. a foreign or replayed
+code or `state` that connects someone else's mailbox, or stores the sign-in with another mailbox or for another
+administrator), XSS, bypassing the security header `Content-Security-Policy` (running a script without a nonce or from a
+foreign address), execution of an Alpine.js expression from data (document text, names, metadata or a module response
+that a page evaluates as an Alpine attribute) and similar flaws. Report ordinary bugs without a security impact in the
+usual way.
 
-- potvrzení přijetí do 7 dní,
-- průběžnou informaci o posouzení a opravě,
-- zmínku v `CHANGELOG.md` u opravy (pokud si ji přejete).
+## What you can expect
 
-Projekt je před verzí 1.0; opravy vycházejí jen pro poslední vydanou verzi.
+- confirmation of receipt within 7 days,
+- progress updates on the assessment and the fix,
+- a mention in `CHANGELOG.md` with the fix (if you wish).
+
+The project is before version 1.0; fixes are released only for the latest released version.

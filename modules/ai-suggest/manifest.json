@@ -5,7 +5,7 @@
   "name_en": "AI classification suggestions",
   "version": "1.0.0-dev",
   "description": "Navrhuje typ, oddělení a hodnoty polí příchozích položek pomocí jazykového modelu; člověk návrh vždy potvrdí. Volitelně (ve výchozím stavu vypnuto) i AI u dokladu: souhrn a otázky nad jedním otevřeným dokladem. POZOR: modul čte text dokumentů a posílá ho zvolenému modelu — lokální model data ponechá ve vaší síti, cloudový (Anthropic) je odesílá poskytovateli. WARNING: document text is sent to the configured model; a cloud model sends it to the provider. Dokumentace: docs/administrace.md.",
-  "description_en": "Suggests the type, department and field values of Inbox items using a language model; a person always confirms the suggestion. Optionally (off by default) also AI in the document detail: a summary of one opened document and questions about it. WARNING: the module reads document text and sends it to the selected model — a local model keeps the data in your network, a cloud model (Anthropic) sends it to the provider. Docs: docs/administrace.md.",
+  "description_en": "Suggests the type, department and field values of Inbox items using a language model; a person always confirms the suggestion. Optionally (off by default) also AI in the document detail: a summary of one opened document and questions about it. WARNING: the module reads document text and sends it to the selected model — a local model keeps the data in your network, a cloud model (Anthropic) sends it to the provider. Docs: docs/administration.md.",
   "author": "Contexico",
   "license": "AGPL-3.0-or-later",
   "requires": {

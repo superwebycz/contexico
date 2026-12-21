@@ -65,7 +65,10 @@ class DocumentListPageTest extends TestCase
         $this->assertIsArray($switch);
         $this->assertStringContainsString('názvy typů, polí, voleb, oddělení a stavy', (string) $switch['help']);
         $this->assertStringContainsString('names of types, fields, options, departments and statuses', (string) $switch['help_en']);
-        $this->assertStringContainsString('seznam typů, polí (i voleb výběrových polí), oddělení a stavů', (string) preg_replace('/\s+/u', ' ', (string) file_get_contents(base_path('modules/ai-suggest/README.md'))));
+        $this->assertStringContainsString('seznam typů, polí (i voleb výběrových polí), oddělení a stavů', (string) preg_replace('/\s+/u', ' ', (string) file_get_contents(base_path('modules/ai-suggest/README.cs.md'))));
         $this->assertStringContainsString('typů, polí (i voleb výběrových polí), oddělení a stavů', (string) preg_replace('/\s+/u', ' ', (string) file_get_contents(base_path('docs/administrace.md'))));
+        foreach (['modules/ai-suggest/README.md', 'docs/administration.md'] as $document) {
+            $this->assertStringContainsString('types, fields (including the options of choice fields), departments and statuses', (string) preg_replace('/\s+/u', ' ', (string) file_get_contents(base_path($document))), $document);
+        }
     }
 }

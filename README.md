@@ -1,5 +1,7 @@
 # Contexico
 
+English · [Česky](README.cs.md)
+
 A lightweight open source **document management system (DMS)** for small and medium-sized organisations: documents with
 metadata and attachments, approvals, full-text search including OCR, import from a folder and from email with
 classification suggestions, and an audit trail.
@@ -31,7 +33,7 @@ It runs on your own server (PHP 8.3, Laravel, MariaDB) and **needs no cloud serv
   reading of company IDs and VAT numbers, Document linking and the AI module. Large batches of scans do not hold up
   other work (Inbox scan, suggestions, linking): attachments are processed separately, and the administrator chooses
   in Settings how many attachments are processed at the same time
-  ([`docs/administrace.md`](docs/administrace.md#fronta-a-plánovač)).
+  ([`docs/administration.md`](docs/administration.md#queue-and-scheduler)).
 - **Document summary** — an optional “what the document is about” field; the AI module suggests it, a person confirms
   or writes it.
 - **Document linking** — invoices, orders and contracts link themselves by the numbers they refer to (without AI;
@@ -53,7 +55,7 @@ It runs on your own server (PHP 8.3, Laravel, MariaDB) and **needs no cloud serv
   **Rename** and **Delete**; you change the order in the menu in the **Manage filters** dialog. When part of a filter
   stops being valid (a deleted group, a type your role no longer has, a field the new version of the type does not
   have), it appears as a struck-out chip with an explanation, and the list runs once you remove it. At most 30 filters
-  per user ([`docs/administrace.md`](docs/administrace.md#moje-filtry)).
+  per user ([`docs/administration.md`](docs/administration.md#my-filters)).
 - **Bulk changes** — in the Documents list you tick documents (even across several pages), or take all documents
   matching the filter, and change their department, the value of one field or the business partner in one step. The
   same rules apply as on the document page: only documents you may edit are changed. A preview before you confirm
@@ -61,7 +63,7 @@ It runs on your own server (PHP 8.3, Laravel, MariaDB) and **needs no cloud serv
   and can be stopped. The document history shows the change with the label “Bulk change”, and the whole change can be
   undone once — only documents that nobody has changed otherwise since then are reverted.
   At most 500 documents at once; the administrator sets the limit
-  ([`docs/administrace.md`](docs/administrace.md#hromadné-změny)).
+  ([`docs/administration.md`](docs/administration.md#bulk-changes)).
 - **Business partners** — Contexico keeps track of suppliers and customers by itself, based on the company ID (IČO),
   the VAT number (DIČ) and the EU VAT number on documents (also on foreign identifiers: EIN, ABN or Company Number),
   and for each one shows its documents that you may see; a name suggested from a document is confirmed by a person,
@@ -70,7 +72,7 @@ It runs on your own server (PHP 8.3, Laravel, MariaDB) and **needs no cloud serv
   (without AI) — a person always confirms the suggestion; a filed document can be **submitted for approval** right
   away with one button. Every suggested value shows where it comes from: the badge “suggested by a rule” (a field rule,
   takes precedence) or “suggested by a module” (e.g. the AI module), and its tooltip shows the snippet of text in which
-  the value was found ([`docs/administrace.md`](docs/administrace.md#příchozí-položky)).
+  the value was found ([`docs/administration.md`](docs/administration.md#inbox-items)).
 - **Email import** — the administrator adds a mailbox in Administration (password or app password, e.g. Gmail,
   Seznam or your own server), and attachments of new messages appear in the Inbox on their own, with the sender and
   the subject. Classification rules can use them to suggest a type (“Sender contains @acme.example”). The administrator
@@ -78,16 +80,16 @@ It runs on your own server (PHP 8.3, Laravel, MariaDB) and **needs no cloud serv
   Entra once, fill in the Application (client) ID and the Directory (tenant) ID in the form, click **Save and connect**
   and sign in at Microsoft; the browser returns to Contexico on its own and the mailbox is switched on after
   a successful connection test. When the sign-in stops being valid, the mailbox shows “Reconnect needed”
-  ([`docs/administrace.md`](docs/administrace.md#microsoft-365-a-exchange-online)).
+  ([`docs/administration.md`](docs/administration.md#microsoft-365-and-exchange-online)).
   Nothing is deleted in the mailbox: once picked up, a message is moved to a folder or marked as read. Contexico sends
   nothing and stores the password and the sign-in encrypted. When an enabled mailbox is not fetching mail, the
-  administrator sees it on the Dashboard ([`docs/administrace.md`](docs/administrace.md#import-z-e-mailu)).
+  administrator sees it on the Dashboard ([`docs/administration.md`](docs/administration.md#import-from-email)).
 - **Users and roles** — the role determines which document types a person sees and creates, and which **groups in the
   menu** (Invoices, Contracts…) they see under Documents; password change and password rules, an **audit** of all
   changes with document history.
 - **Modules** as separate services via the external API and signed webhooks ([`docs/modules.md`](docs/modules.md)).
 - **Reports for administrators** — unapproved overdue invoices, documents created and who approved how many, with tiles,
-  a table and CSV export for Excel; they are computed by an optional reports module ([`docs/administrace.md`](docs/administrace.md#reporty)).
+  a table and CSV export for Excel; they are computed by an optional reports module ([`docs/administration.md`](docs/administration.md#reports)).
 - **A clear Material Design interface:** three themes (Teal, Light, Dark) chosen by the administrator, icons,
   coloured labels for types and statuses, the document list as a table or cards with a **thumbnail of the first page**,
   and a Dashboard with real counts and recent activity.
@@ -95,13 +97,13 @@ It runs on your own server (PHP 8.3, Laravel, MariaDB) and **needs no cloud serv
   has not chosen one sees the default language that the administrator sets in Administration → Settings.
 - **Administration → System status** and the `contexico:doctor` command for diagnosing the installation.
 - **Archive check** — every night it verifies that the attachment files in the storage are present and intact, and the
-  administrator sees the result in System status ([`docs/administrace.md`](docs/administrace.md#kontrola-archivu)).
+  administrator sees the result in System status ([`docs/administration.md`](docs/administration.md#archive-check)).
   When an attachment file is missing, both download and preview show “The attachment file is missing from the storage.
   Please contact your administrator.”
 
 ### AI module — optional
 
-An optional module suggests the type, department, field values, summary and the numbers of related documents for incoming documents using a language model, either local (the data stays in your network) or cloud-based (only when explicitly allowed). When the administrator switches it on, it also offers a **filter assistant**: you describe what you are looking for (“invoices from Netkraj overdue this year”), and the model suggests list filters, which you check before applying them; the model receives only the question and the list of types, fields, departments and statuses, never the content of documents. Once switched on by the administrator (off by default), it also offers **AI in the document detail**: on the page of an open document, it suggests a summary, which the author or an administrator saves or discards, and it answers questions about the document (“What is the notice period?”) with citations of places in the attachments, which Contexico verifies and opens in the preview with a click; it always works with this one document only, and the conversation disappears when the page is reloaded. Without the module, Contexico works unchanged. Details: [`docs/administrace.md`](docs/administrace.md#ai-modul).
+An optional module suggests the type, department, field values, summary and the numbers of related documents for incoming documents using a language model, either local (the data stays in your network) or cloud-based (only when explicitly allowed). When the administrator switches it on, it also offers a **filter assistant**: you describe what you are looking for (“invoices from Netkraj overdue this year”), and the model suggests list filters, which you check before applying them; the model receives only the question and the list of types, fields, departments and statuses, never the content of documents. Once switched on by the administrator (off by default), it also offers **AI in the document detail**: on the page of an open document, it suggests a summary, which the author or an administrator saves or discards, and it answers questions about the document (“What is the notice period?”) with citations of places in the attachments, which Contexico verifies and opens in the preview with a click; it always works with this one document only, and the conversation disappears when the page is reloaded. Without the module, Contexico works unchanged. Details: [`docs/administration.md`](docs/administration.md#ai-module).
 
 ## What Contexico is not
 
@@ -111,7 +113,7 @@ created in Administration.
 
 ## Quick start
 
-**Docker** ([details](docs/administrace.md#instalace-v-dockeru)); Contexico then runs at `http://localhost:8080`:
+**Docker** ([details](docs/administration.md#installation-in-docker)); Contexico then runs at `http://localhost:8080`:
 
 ```bash
 git clone https://github.com/superwebycz/contexico contexico && cd contexico
@@ -119,21 +121,21 @@ docker compose up -d
 docker compose exec app php artisan contexico:install
 ```
 
-**Debian or Ubuntu** with the installation script ([details](docs/administrace.md#instalační-skript-pro-debian-a-ubuntu)):
+**Debian or Ubuntu** with the installation script ([details](docs/administration.md#installation-script-for-debian-and-ubuntu)):
 
 ```bash
 sudo git clone https://github.com/superwebycz/contexico /var/www/contexico
 sudo bash /var/www/contexico/scripts/install.sh --url=http://dms.example.org
 ```
 
-**Manually** on a machine with PHP 8.3, Composer and MariaDB (details in [`docs/administrace.md`](docs/administrace.md#instalace)):
+**Manually** on a machine with PHP 8.3, Composer and MariaDB (details in [`docs/administration.md`](docs/administration.md#installation)):
 
 ```bash
 git clone https://github.com/superwebycz/contexico contexico && cd contexico
 composer install --no-dev
 cp .env.example .env              # set APP_URL and the database connection
 php artisan contexico:install     # app key, migrations, first administrator
-php artisan serve                 # for a trial; queue and scheduler: see docs/administrace.md
+php artisan serve                 # for a trial; queue and scheduler: see docs/administration.md
 ```
 
 Demo data on a fresh installation: `php artisan contexico:demo-seed`.
@@ -142,16 +144,14 @@ Demo data on a fresh installation: `php artisan contexico:demo-seed`.
 
 | Document | Contents |
 |---|---|
-| [`docs/administrace.md`](docs/administrace.md) | **administrator manual:** installation, server operation, backups and restore, updates, email import, bulk changes, working in Administration (users, roles and groups in the menu, workflows, types, rules, Inbox, audit), modules, AI module, troubleshooting |
+| [`docs/administration.md`](docs/administration.md) | **administrator manual:** installation, server operation, backups and restore, updates, email import, bulk changes, working in Administration (users, roles and groups in the menu, workflows, types, rules, Inbox, audit), modules, AI module, troubleshooting |
 | [`docs/modules.md`](docs/modules.md) | for module authors: the module manifest, external API v1, webhooks and their security |
-| [`docs/vydani.md`](docs/vydani.md) | how to release a version |
+| [`docs/releasing.md`](docs/releasing.md) | how to release a version |
 | [`docs/licenses.md`](docs/licenses.md) | licences of dependencies (background material) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | development environment, checks, conventions, API overview |
 | [`SECURITY.md`](SECURITY.md) | reporting security vulnerabilities |
 
-The administrator manual (`docs/administrace.md`), the module guide (`docs/modules.md`), the release procedure
-(`docs/vydani.md`), the dependency licence overview (`docs/licenses.md`), `CHANGELOG.md` and `SECURITY.md` are
-currently available in Czech only.
+The documentation is available in English and in Czech.
 
 ## Licence
 

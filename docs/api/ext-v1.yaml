@@ -3,15 +3,16 @@ info:
   title: Contexico external API
   version: v1
   description: >-
-    Stabilní API pro moduly. Autentizace jen tokenem klienta modulu (Authorization: Bearer ctx_…).
-    Každá operace vyžaduje scope uvedený v x-scope (none = bez scope). Chyby mají tvar
-    {"error": {"code": "…", "message": "…"}} (401, 403 scope_missing, 404, 409, 422, 429 + Retry-After; /stats/* navíc
-    503 stats_timeout; od jádra 0.29.0 výpadek úložiště souborů na každé trase 503 storage_unavailable a chybějící
-    soubor při stažení 410 file_missing; od jádra 0.34.0 GET /inbox/{id}/text a PUT /inbox/{id}/suggestion navíc
-    403 item_excluded a item_unclassified). Stránkování kurzorem: parametry cursor a limit (výchozí 50, nejvýše 100; /stats/dated-documents
-    výchozí i nejvýše 1 000), odpověď next_cursor; bez celkového počtu.
-    Změny v1 jsou jen zpětně kompatibilní; nekompatibilní změna = /api/ext/v2. Výjimkou je zpřísnění ochrany dat:
-    smí u existující trasy přidat odpověď 403 s novým kódem (od jádra 0.34.0 item_excluded a item_unclassified).
+    Stable API for modules. Authentication only with the token of the module's client (Authorization: Bearer ctx_…).
+    Every operation requires the scope given in x-scope (none = without a scope). Errors have the form {"error":
+    {"code": "…", "message": "…"}} (401, 403 scope_missing, 404, 409, 422, 429 + Retry-After; /stats/* also 503
+    stats_timeout; since core 0.29.0 a failure of the file storage on every route 503 storage_unavailable and a
+    missing file on download 410 file_missing; since core 0.34.0 GET /inbox/{id}/text and PUT /inbox/{id}/suggestion
+    also 403 item_excluded and item_unclassified). Paging by a cursor: the parameters cursor and limit (default 50, at
+    most 100; /stats/dated-documents default and at most 1,000), the answer next_cursor; without a total count.
+    Changes in v1 are only backward compatible; an incompatible change = /api/ext/v2. The exception is stricter data
+    protection: it may add to an existing route a 403 answer with a new code (since core 0.34.0 item_excluded and
+    item_unclassified).
 servers:
   - url: /api/ext/v1
 security:
@@ -36,7 +37,7 @@ paths:
   /me:
     get:
       x-scope: none
-      summary: 'Identita klienta: modul, schválené scopes a události.'
+      summary: 'Identity of the client: the module, the approved scopes and events.'
       responses:
         '200':
           description: OK
@@ -47,12 +48,13 @@ paths:
   /settings:
     get:
       x-scope: none
-      summary: 'Nastavení tohoto modulu z Administrace → Moduly (milník 12): hodnoty polí z manifestu (settings) včetně tajných, výchozí hodnoty u nevyplněných; jen vlastní modul.'
+      summary: 'Settings of this module from Administration → Modules (milestone 12): the values of the fields from the manifest (settings) including secret ones, default values for those not filled in; only the client''s own module.'
       description: >-
-        Přibylo ve verzi jádra 0.12.0 (zpětně kompatibilní změna v1). Tajné hodnoty (např. API klíč) dostane jen
-        modul, kterému patří; odpověď má Cache-Control no-store. updated_at = čas poslední změny (null = nikdy).
-        Od 0.13.0 navíc secrets_blocked: true = adresa modulu se změnila (nebo nebyla potvrzena) a tajné hodnoty
-        jsou null, dokud správce adresu v Administraci nepotvrdí.
+        Added in core version 0.12.0 (a backward compatible change of v1). Only the module that owns them gets the
+        secret values (for example an API key); the answer has Cache-Control no-store. updated_at = the time of the
+        last change (null = never). Since 0.13.0 also secrets_blocked: true = the address of the module has changed
+        (or was not confirmed) and the secret values are null until the administrator confirms the address in
+        Administration.
       responses:
         '200':
           description: OK
@@ -60,7 +62,7 @@ paths:
             application/json:
               examples:
                 ai_module:
-                  summary: Nastavení AI modulu
+                  summary: Settings of the AI module
                   value:
                     data:
                       values: {provider: anthropic, anthropic_api_key: sk-ant-…, model: claude-opus-5-5, cloud_ack: true}
@@ -71,19 +73,19 @@ paths:
   /usage:
     put:
       x-scope: usage:write
-      summary: 'Modul hlásí vlastní spotřebu tokenů (milník 13): absolutní počty po dnech (UTC, nejvýše 2 dny zpět), poskytovatelích a modelech; nové hlášení stejného dne, poskytovatele a modelu nahradí předchozí.'
+      summary: 'The module reports its own token usage (milestone 13): absolute counts by day (UTC, at most 2 days back), provider and model; a new report for the same day, provider and model replaces the previous one.'
       description: >-
-        Přibylo ve verzi jádra 0.13.0. Tělo {records: [...]}, nejvýše 100 záznamů, každý přesně s poli date
-        (YYYY-MM-DD), provider a model (do 80 znaků, ^[A-Za-z0-9._:/-]+$), requests, succeeded, failed,
-        input_tokens, output_tokens (celá nezáporná čísla). Jiná pole, opakovaný den/poskytovatel/model v
-        jednom volání a neplatné hodnoty = 422 validation_failed. Žádný obsah, id položek ani ceny. Jádro
-        počty neověřuje; v Administraci jsou označené „Údaje ohlašuje modul“.
+        Added in core version 0.13.0. Body {records: [...]}, at most 100 records, each with exactly the fields date
+        (YYYY-MM-DD), provider and model (up to 80 characters, ^[A-Za-z0-9._:/-]+$), requests, succeeded, failed,
+        input_tokens, output_tokens (whole non-negative numbers). Other fields, a repeated day/provider/model in one
+        call and invalid values = 422 validation_failed. No content, item ids or prices. The core does not verify the
+        counts; in Administration they are marked “Reported by the module”.
       requestBody:
         content:
           application/json:
             examples:
               ai_module:
-                summary: Dnešek a včerejšek, jeden model
+                summary: Today and yesterday, one model
                 value:
                   records:
                     - {date: '2026-10-18', provider: anthropic, model: claude-opus-5-5, requests: 12, succeeded: 11, failed: 1, input_tokens: 15200, output_tokens: 820}
@@ -95,7 +97,7 @@ paths:
             application/json:
               examples:
                 stored:
-                  summary: Uloženo
+                  summary: Stored
                   value:
                     data: {stored: 2}
         '401':
@@ -107,10 +109,11 @@ paths:
   /catalog/document-types:
     get:
       x-scope: catalog:read
-      summary: Aktivní typy dokumentů s poli aktuální verze.
+      summary: Active document types with the fields of the current version.
       description: >-
-        Od 0.18.0 nepovinné linking = kódy aktivních cílových typů z nastavení Propojení typu (čísla kterých dokladů
-        se v dokladu tohoto typu hledají), prázdný seznam bez nastavení. Klient, který linking nezná, ho ignoruje.
+        Since 0.18.0 an optional linking = the codes of the active target types from the Linking settings of the type
+        (the documents whose numbers are looked for in a document of this type), an empty list without the settings. A
+        client that does not know linking ignores it.
       responses:
         '200':
           description: OK
@@ -118,10 +121,10 @@ paths:
             application/json:
               examples:
                 linking:
-                  summary: Faktura hledá čísla objednávek a smluv
+                  summary: An invoice looks for the numbers of orders and contracts
                   value:
                     data:
-                      - {id: 3, name: Faktura, code: invoice, version: 2, fields: [{key: invoice_number, name: Číslo faktury, data_type: text, required: true, options: null}], linking: [order, contract]}
+                      - {id: 3, name: Invoice, code: invoice, version: 2, fields: [{key: invoice_number, name: Invoice number, data_type: text, required: true, options: null}], linking: [order, contract]}
         '401':
           description: Unauthenticated
         '403':
@@ -129,7 +132,7 @@ paths:
   /catalog/departments:
     get:
       x-scope: catalog:read
-      summary: Aktivní oddělení.
+      summary: Active departments.
       responses:
         '200':
           description: OK
@@ -140,7 +143,7 @@ paths:
   /documents:
     get:
       x-scope: documents:read
-      summary: Seznam dokladů celého systému (filtry type_id, department_id, status, created_after; kurzor).
+      summary: List of the documents of the whole system (filters type_id, department_id, status, created_after; cursor).
       responses:
         '200':
           description: OK
@@ -150,10 +153,10 @@ paths:
           description: scope_missing
     post:
       x-scope: documents:create
-      summary: Založí koncept jménem aktivního uživatele (on_behalf_of_user_id); hlavička Idempotency-Key (8–64 znaků).
+      summary: Creates a draft on behalf of an active user (on_behalf_of_user_id); header Idempotency-Key (8–64 characters).
       description: >-
-        Od 0.15.0 nepovinné summary = shrnutí dokladu (prostý text, nejvýše 600 znaků); tělo klienta z 0.9.0 platí
-        beze změny.
+        Since 0.15.0 an optional summary = the summary of the document (plain text, at most 600 characters); the body
+        of a client from 0.9.0 is still valid without a change.
       responses:
         '201':
           description: Created
@@ -164,10 +167,10 @@ paths:
   /documents/{id}:
     get:
       x-scope: documents:read
-      summary: Detail dokladu (metadata, stav, přílohy bez cest, summary).
+      summary: Detail of a document (metadata, status, attachments without paths, summary).
       description: >-
-        Od verze jádra 0.15.0 nepovinné pole summary = shrnutí dokladu (prostý text, nejvýše 600 znaků) nebo null;
-        zpětně kompatibilní změna v1, ostatní pole se nemění.
+        Since core version 0.15.0 an optional field summary = the summary of the document (plain text, at most 600
+        characters) or null; a backward compatible change of v1, the other fields do not change.
       responses:
         '200':
           description: OK
@@ -177,10 +180,11 @@ paths:
           description: scope_missing
     put:
       x-scope: documents:update
-      summary: Úprava konceptu založeného tímto klientem (stav draft nebo rejected).
+      summary: Editing a draft created by this client (status draft or rejected).
       description: >-
-        Od 0.15.0 nepovinné summary (prostý text, nejvýše 600 znaků; null shrnutí smaže). Klient, který summary
-        nepošle, shrnutí nemění; tělo klienta z 0.9.0 platí beze změny.
+        Since 0.15.0 an optional summary (plain text, at most 600 characters; null deletes the summary). A client that
+        does not send summary does not change the summary; the body of a client from 0.9.0 is still valid without a
+        change.
       responses:
         '200':
           description: OK
@@ -191,7 +195,7 @@ paths:
   /documents/{id}/approval:
     get:
       x-scope: approvals:read
-      summary: Kola a kroky schvalování bez komentářů.
+      summary: Approval rounds and steps without comments.
       responses:
         '200':
           description: OK
@@ -202,7 +206,7 @@ paths:
   /documents/{id}/files:
     post:
       x-scope: files:write
-      summary: Nahraje přílohu ke konceptu založenému tímto klientem (multipart, pole file).
+      summary: Uploads an attachment to a draft created by this client (multipart, field file).
       responses:
         '201':
           description: Created
@@ -211,7 +215,7 @@ paths:
         '403':
           description: scope_missing
         '503':
-          description: storage_unavailable (úložiště souborů je dočasně nedostupné; od jádra 0.29.0 ve standardní obálce)
+          description: storage_unavailable (the file storage is temporarily unavailable; since core 0.29.0 in the standard envelope)
           content:
             application/json:
               schema:
@@ -221,7 +225,7 @@ paths:
   /documents/{id}/files/{fileId}/download:
     get:
       x-scope: files:read
-      summary: Stažení přílohy.
+      summary: Download of an attachment.
       responses:
         '200':
           description: OK
@@ -231,8 +235,8 @@ paths:
           description: scope_missing
         '410':
           description: >-
-            file_missing (od jádra 0.29.0): soubor přílohy v úložišti chybí; opakování nepomůže, dokud ho správce
-            neobnoví ze zálohy
+            file_missing (since core 0.29.0): the file of the attachment is missing from the storage; trying again
+            does not help until the administrator restores it from a backup
           content:
             application/json:
               schema:
@@ -240,7 +244,7 @@ paths:
               example:
                 error: {code: file_missing, message: The stored file is missing.}
         '503':
-          description: storage_unavailable (úložiště souborů je dočasně nedostupné; od jádra 0.29.0 ve standardní obálce)
+          description: storage_unavailable (the file storage is temporarily unavailable; since core 0.29.0 in the standard envelope)
           content:
             application/json:
               schema:
@@ -250,10 +254,10 @@ paths:
   /search:
     get:
       x-scope: search:read
-      summary: Fulltextové hledání v celém systému (q, document_type_id, department_id, status; kurzor).
+      summary: Full-text search in the whole system (q, document_type_id, department_id, status; cursor).
       description: >-
-        matched_in[].source je name | metadata | file; od 0.15.0 také summary (shoda ve shrnutí dokladu). Klient,
-        který hodnotu summary nezná, ji může ignorovat.
+        matched_in[].source is name | metadata | file; since 0.15.0 also summary (a match in the summary of the
+        document). A client that does not know the value summary may ignore it.
       responses:
         '200':
           description: OK
@@ -264,11 +268,12 @@ paths:
   /inbox:
     get:
       x-scope: inbox:read
-      summary: Příchozí položky ve stavu new (bez obsahu a cest; kurzor).
+      summary: Inbox items in the status new (without content and paths; cursor).
       description: >-
-        Od 0.30.0 nepovinné source = {kind}, kind je folder (sledovaný adresář nebo nahraný soubor) nebo mail
-        (příloha zprávy z e-mailové schránky). Vrací se jen druh zdroje; odesílatel, předmět, datum zprávy ani
-        schránka se modulům nikdy nevracejí. Klient, který source nezná, ho ignoruje.
+        Since 0.30.0 an optional source = {kind}, kind is folder (the watched folder or an uploaded file) or mail (an
+        attachment of a message from a mailbox). Only the kind of the source is returned; the sender, the subject, the
+        date of the message and the mailbox are never returned to modules. A client that does not know source ignores
+        it.
       responses:
         '200':
           description: OK
@@ -279,20 +284,21 @@ paths:
   /inbox/{id}:
     get:
       x-scope: inbox:read
-      summary: Detail příchozí položky; rule_suggestion = co navrhují pravidla zatřídění (document_type {id, code}, department {id, name} nebo null, fields = klíče polí, které pravidla vyplní), nebo null. Čtení statistiky pravidel nemění.
+      summary: Detail of an Inbox item; rule_suggestion = what the classification rules suggest (document_type {id, code}, department {id, name} or null, fields = the keys of the fields that the rules fill in), or null. Reading does not change the statistics of the rules.
       description: >-
-        Pole rule_suggestion přibylo ve verzi jádra 0.11.0 jako nepovinné (zpětně kompatibilní změna v1);
-        pole z 0.9.0 (id, name, size, mime_type, status, text_status, received_at) se nemění. Klient, který
-        rule_suggestion nezná, ho ignoruje. Od 0.15.0 nepovinné summary = shrnutí, které k položce navrhl tento
-        klient (nebo null); návrhy jiných klientů se nevracejí. Od 0.18.0 nepovinné rule_suggestion.references =
-        kolik čísel jiných dokladů najdou v textu štítky Propojení navrženého typu (jen počet; čísla ani to, zda
-        doklad s číslem existuje, se nikdy nevracejí). Od 0.30.0 nepovinné source = {kind} s kind folder nebo mail
-        (jen druh zdroje; odesílatel, předmět, datum zprávy ani schránka se nikdy nevracejí). Pravidla zatřídění
-        v rule_suggestion vidí u položky z e-mailu i odesílatele, předmět a schránku, stejně jako ve webovém rozhraní.
-        Od 0.34.0 u položky, jejíž text by modul podle vyplněného vyloučení nedostal (403 u /inbox/{id}/text), je
-        v rule_suggestion fields = [] a references = 0 (obojí se počítá z textu). Typ a oddělení zůstávají, jak je
-        určí pravidla: u nezatříděné položky je rule_suggestion null, u položky bez oddělení je department null. Tvar
-        odpovědi se nemění.
+        The field rule_suggestion was added in core version 0.11.0 as an optional one (a backward compatible change of
+        v1); the fields from 0.9.0 (id, name, size, mime_type, status, text_status, received_at) do not change. A
+        client that does not know rule_suggestion ignores it. Since 0.15.0 an optional summary = the summary that this
+        client suggested for the item (or null); suggestions of other clients are not returned. Since 0.18.0 an
+        optional rule_suggestion.references = how many numbers of other documents the Linking labels of the suggested
+        type find in the text (only the count; the numbers, and whether a document with the number exists, are never
+        returned). Since 0.30.0 an optional source = {kind} with kind folder or mail (only the kind of the source; the
+        sender, the subject, the date of the message and the mailbox are never returned). For an item from e-mail, the
+        classification rules in rule_suggestion also see the sender, the subject and the mailbox, just as in the web
+        interface. Since 0.34.0, for an item whose text the module would not get because of a filled-in exclusion (403
+        for /inbox/{id}/text), rule_suggestion holds fields = [] and references = 0 (both are computed from the text).
+        The type and the department stay as the rules determine them: for an unclassified item rule_suggestion is
+        null, for an item without a department the key department is null. The form of the answer does not change.
       responses:
         '200':
           description: OK
@@ -300,7 +306,7 @@ paths:
             application/json:
               examples:
                 rule_suggestion:
-                  summary: Pravidla navrhují typ a dvě pole
+                  summary: The rules suggest a type and two fields
                   value:
                     data:
                       id: 42
@@ -313,11 +319,11 @@ paths:
                       source: {kind: mail}
                       rule_suggestion:
                         document_type: {id: 3, code: invoice}
-                        department: {id: 2, name: Finanční oddělení}
+                        department: {id: 2, name: Finance Department}
                         fields: [invoice_number, due_date]
                         references: 1
                 no_rule:
-                  summary: Žádné pravidlo nesedí
+                  summary: No rule matches
                   value:
                     data: {id: 43, name: dopis.pdf, size: 9120, mime_type: application/pdf, status: new, text_status: done, received_at: '2026-10-17T08:05:00.000000Z', source: {kind: folder}, rule_suggestion: null}
         '401':
@@ -327,107 +333,115 @@ paths:
   /inbox/{id}/text:
     get:
       x-scope: inbox:text
-      summary: Extrahovaný text; 409 text_not_ready, pokud není hotový.
+      summary: Extracted text; 409 text_not_ready if it is not ready.
       description: >-
-        Od jádra 0.34.0 může trasa vrátit 403 item_excluded nebo item_unclassified (zpřísnění ochrany dat). Týká se
-        jen modulu, který v nastavení (manifest, settings) deklaruje vyhrazená pole exclude_departments nebo
-        exclude_types a správce je vyplnil. item_excluded = pravidla zatřídění zařadí položku do vyloučeného oddělení
-        nebo k vyloučenému typu; item_unclassified = pravidla položku nezatřídí, nebo jí při vyplněném
-        exclude_departments nepřidělí oddělení. Pořadí kontrol: 404 (položka není new), 409 text_not_ready, 403.
-        Odpověď 403 nenese text ani názvy oddělení a typů; modul má položku přeskočit. Modul bez těchto polí dostává
-        text jako dřív.
+        Since core 0.34.0 the route may return 403 item_excluded or item_unclassified (stricter data protection). This
+        concerns only a module that declares the reserved fields exclude_departments or exclude_types in its settings
+        (manifest, settings) and whose administrator has filled them in. item_excluded = the classification rules file
+        the item under an excluded department or an excluded type; item_unclassified = the rules do not file the item,
+        or, with exclude_departments filled in, do not give it a department. The order of the checks: 404 (the item is
+        not new), 409 text_not_ready, 403. The 403 answer carries neither the text nor the names of departments and
+        types; the module should skip the item. A module without these fields gets the text as before.
       responses:
         '200':
           description: OK
         '401':
           description: Unauthenticated
         '403':
-          description: scope_missing | item_excluded | item_unclassified (od jádra 0.34.0)
+          description: scope_missing | item_excluded | item_unclassified (since core 0.34.0)
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
               examples:
                 item_excluded:
-                  summary: Pravidla zařadí položku do vyloučeného oddělení nebo k vyloučenému typu
+                  summary: The rules file the item under an excluded department or an excluded type
                   value:
                     error: {code: item_excluded, message: The item belongs to a department or type this module excludes.}
                 item_unclassified:
-                  summary: Pravidla položku nezatřídí (nebo jí nepřidělí oddělení) a vyloučení je vyplněné
+                  summary: The rules do not file the item (or do not give it a department) and an exclusion is filled in
                   value:
                     error: {code: item_unclassified, message: 'The rules do not place the item; with exclusions set, its text is not given out.'}
   /inbox/{id}/suggestion:
     put:
       x-scope: inbox:suggest
-      summary: Nastaví návrh klienta (document_type_id, department_id, fields[{key, value, evidence, confidence}], volitelně confidence, reason ≤ 200 znaků prostého textu, truncated); confidence = high | medium | low. Nový PUT nahradí předchozí. Položka musí být new (409).
+      summary: Sets the suggestion of the client (document_type_id, department_id, fields[{key, value, evidence, confidence}], optionally confidence, reason ≤ 200 characters of plain text, truncated); confidence = high | medium | low. A new PUT replaces the previous one. The item must be new (409).
       description: >-
-        confidence (celkově i u pole), reason a truncated přibyly ve verzi jádra 0.11.0 jako nepovinná pole
-        (zpětně kompatibilní změna v1). Tělo klienta z 0.9.0 platí beze změny a odpověď má stejný tvar.
-        reason se uloží jako prostý text (bez značek a řídicích znaků, nejvýše 200 znaků); truncated = true
-        znamená, že modul viděl jen začátek textu dokladu. Od 0.13.0 nepovinné dropped = proč modul hodnotu
-        vynechal: objekt klíč pole (nebo "department", nebo "#n" pro údaj, který není polem typu) → kód
-        invalid_field | duplicate_key | not_a_field_of_type | no_evidence | evidence_too_long | evidence_not_in_text
-        | invalid_value | unknown_department; nejvýše 100 položek, jen kódy, žádný text. Zobrazí se u návrhu v
-        Příchozích. Od 0.15.0 nepovinné summary = navržené shrnutí dokladu (2–4 věty, nejvýše 600 znaků; jádro
-        ho uloží jako prostý text bez značek a řídicích znaků); v Příchozích předvyplní pole Shrnutí, které člověk
-        potvrdí, upraví nebo smaže. Pravidla zatřídění shrnutí nenavrhují. Od 0.18.0 nepovinné references =
-        čísla jiných dokladů, na která text odkazuje (ne vlastní číslo dokladu): seznam nejvýše 10 položek
-        {type_code, number ≤ 60 znaků, evidence}; type_code jen z linking navrženého typu. Jádro každý odkaz ověří
-        samo: evidence je v textu položky (po sloučení bílých znaků), číslo je v evidence jako celé slovo se stejným
-        kanonickým tvarem a projde filtry čísel (datum, částka, IBAN, DIČ, IČO za štítkem). Neověřený odkaz se
-        zahodí jednotlivě (odpověď 200, ostatní části návrhu platí; počty do auditu); 422 jen pro chybný tvar.
-        Číslo se hledá jako celý token textu položky uvnitř citace (na svém řádku, jako u pravidel) a uloží se tak, jak je
-        v textu. Číslo rovné vlastnímu číslu dokladu nebo jeho IČO/DIČ, nebo na typ, který už není cílem propojení, se
-        nepoužije, dokud to platí (přepočet rozhoduje znovu). Při zatřídění se odkazy na cílové typy zvoleného typu zkopírují do rejstříku čísel dokladu a vazbu najde
-        stejná shoda jako u pravidel (původ module). Starší jádro references ignoruje. Od 0.19.0 nepovinné relations
-        = jiné doklady, které text zmiňuje bez čísla (např. „k rámcové smlouvě ze dne 3. 2. 2027“): seznam nejvýše 5
-        položek {type_code, quote ≤ EXT_SUGGESTION_EVIDENCE_MAX znaků, výchozí 200}; type_code jen z linking navrženého
-        typu. Jádro každou položku ověří samo: citát je v textu položky (obojí po sloučení bílých znaků a bez řídicích a
-        bidi znaků), typ je cílem propojení navrženého typu a citát obsahuje aspoň jedno datum nebo aspoň jedno slovo
-        předmětu (ne slovo typu, spojovací slovo jako „ze dne“, „dle“, „dated“, „under“ ani slovo kratší než nejmenší
-        délka slova fulltextu). Neověřená položka se zahodí jednotlivě (200, ostatní části návrhu platí; 422 jen pro
-        chybný tvar nebo více než 5 položek, nový kód do dropped se nezavádí). Citát se uloží očištěný (bez značek,
-        řídicích a bidi znaků). V odpovědi pak data.relations = {kept, dropped} (počty; jen když klient relations
-        poslal) a počty jdou do auditu. Kandidáty hledá výhradně jádro (podle obchodního partnera, data a slov předmětu,
-        jen z dokladů, které uživatel vidí) a modulu je nikdy nevrací; při zatřídění se ověřené položky aktivních modulů
-        na cílové typy zvoleného typu zkopírují k dokladu jako návrh AI, který vždy potvrdí člověk (vazba nikdy
-        nevznikne sama). Starší jádro relations ignoruje. Od 0.34.0 vrátí PUT 403 item_excluded nebo item_unclassified
-        u položky, jejíž text by modul nedostal (stejné pravidlo jako /inbox/{id}/text, zpřísnění ochrany dat).
-        Rozhoduje se hned po nalezení položky (404, když není; 409 item_not_new, když už není new), před kontrolou
-        těla (422), i když text ještě není hotový (pravidla pak běží bez textu); nic se neuloží. DELETE vlastního
-        návrhu se nemění.
+        confidence (overall and per field), reason and truncated were added in core version 0.11.0 as optional fields
+        (a backward compatible change of v1). The body of a client from 0.9.0 is still valid without a change and the
+        answer has the same form. reason is stored as plain text (without tags and control characters, at most 200
+        characters); truncated = true means that the module saw only the beginning of the text of the document. Since
+        0.13.0 an optional dropped = why the module left a value out: an object mapping the key of the field (or
+        "department", or "#n" for a value that is not a field of the type) → a code invalid_field | duplicate_key |
+        not_a_field_of_type | no_evidence | evidence_too_long | evidence_not_in_text | invalid_value |
+        unknown_department; at most 100 entries, only codes, no text. It is shown at the suggestion in the Inbox.
+        Since 0.15.0 an optional summary = the suggested summary of the document (2–4 sentences, at most 600
+        characters; the core stores it as plain text without tags and control characters); in the Inbox it pre-fills
+        the Summary field, which a person confirms, edits or deletes. The classification rules do not suggest a
+        summary. Since 0.18.0 an optional references = numbers of other documents that the text refers to (not the
+        document's own number): a list of at most 10 entries {type_code, number ≤ 60 characters, evidence}; type_code
+        only from linking of the suggested type. The core verifies every reference itself: the evidence is in the text
+        of the item (after collapsing white space), the number is in the evidence as a whole word with the same
+        canonical form and passes the number filters (date, amount, IBAN, VAT number (DIČ), company ID (IČO) after a
+        label). An unverified reference is discarded individually (answer 200, the other parts of the suggestion
+        apply; counts go to the audit); 422 only for a wrong form. The number is looked for as a whole token of the
+        item's text inside the quotation (on its line, as with rules) and is stored as it is in the text. A number
+        equal to the document's own number or to its company ID/VAT number (IČO/DIČ), or one for a type that is no
+        longer a linking target, is not used as long as this holds (a recomputation decides again). When the item is
+        filed, the references to target types of the chosen type are copied to the index of the document's numbers,
+        and the link is found by the same matching as for rules (origin module). An older core ignores references.
+        Since 0.19.0 an optional relations = other documents that the text mentions without a number (for example “k
+        rámcové smlouvě ze dne 3. 2. 2027”, Czech for “to the framework agreement dated …”): a list of at most 5
+        entries {type_code, quote ≤ EXT_SUGGESTION_EVIDENCE_MAX characters, default 200}; type_code only from linking
+        of the suggested type. The core verifies every entry itself: the quotation is in the text of the item (both
+        after collapsing white space and without control and bidi characters), the type is a linking target of the
+        suggested type, and the quotation contains at least one date or at least one word of the subject (not a type
+        word, not a connecting word such as “ze dne”, “dle”, “dated”, “under”, and not a word shorter than the minimum
+        word length of the full-text index). An unverified entry is discarded individually (200, the other parts of
+        the suggestion apply; 422 only for a wrong form or more than 5 entries, no new code is introduced for
+        dropped). The quotation is stored cleaned (without tags, control and bidi characters). The answer then holds
+        data.relations = {kept, dropped} (counts; only when the client sent relations) and the counts go to the audit.
+        Only the core looks for candidates (by the business partner, the date and the words of the subject, only among
+        documents that the user sees) and it never returns them to the module; when the item is filed, the verified
+        entries from active modules for target types of the chosen type are copied to the document as an AI hint,
+        which a person always confirms (a link is never created by itself). An older core ignores relations. Since
+        0.34.0, PUT returns 403 item_excluded or item_unclassified for an item whose text the module would not get
+        (the same rule as /inbox/{id}/text, stricter data protection). This is decided right after the item is found
+        (404 when it does not exist; 409 item_not_new when it is no longer new), before the check of the body (422),
+        even when the text is not ready yet (the rules then run without the text); nothing is stored. DELETE of the
+        client's own suggestion does not change.
       requestBody:
         content:
           application/json:
             examples:
               old_client:
-                summary: Klient z 0.9.0 (bez nových polí)
+                summary: Client from 0.9.0 (without the new fields)
                 value:
                   document_type_id: 3
                   department_id: 2
                   fields:
                     - {key: invoice_number, value: FV-2026-0042, evidence: 'Číslo faktury: FV-2026-0042'}
               new_client:
-                summary: Klient z 0.11.0 s jistotou, důvodem a zkrácením
+                summary: Client from 0.11.0 with a confidence, a reason and truncation
                 value:
                   document_type_id: 3
                   department_id: 2
                   fields:
                     - {key: invoice_number, value: FV-2026-0042, evidence: 'Číslo faktury: FV-2026-0042', confidence: high}
                   confidence: medium
-                  reason: Hlavička Faktura a číslo dokladu odpovídají typu Faktura.
+                  reason: The Invoice header and the document number match the Invoice type.
                   truncated: false
                   dropped: {amount_net: invalid_value, due_date: evidence_not_in_text}
               summary_client:
-                summary: Klient z 0.15.0 se shrnutím
+                summary: Client from 0.15.0 with a summary
                 value:
                   document_type_id: 3
                   department_id: 2
                   fields:
                     - {key: invoice_number, value: FV-2026-0042, evidence: 'Číslo faktury: FV-2026-0042', confidence: high}
-                  summary: Dodávka granulí pro služební psy. Faktura za říjen 2026 se splatností 30 dní.
+                  summary: Delivery of dry food for service dogs. Invoice for October 2026 due in 30 days.
               references_client:
-                summary: Klient z 0.18.0 s odkazy na jiné doklady
+                summary: Client from 0.18.0 with references to other documents
                 value:
                   document_type_id: 3
                   department_id: 2
@@ -436,7 +450,7 @@ paths:
                   references:
                     - {type_code: order, number: OBJ-2026-0107, evidence: 'dodáno dle Vaší objednávky OBJ-2026-0107'}
               relations_client:
-                summary: Klient z 0.19.0 se zmínkou o dokladu bez čísla
+                summary: Client from 0.19.0 with a mention of a document without a number
                 value:
                   document_type_id: 3
                   department_id: 2
@@ -446,12 +460,12 @@ paths:
                     - {type_code: contract, quote: 'dle smlouvy ze dne 15. 6. 2026'}
       responses:
         '200':
-          description: OK (od 0.19.0 s data.relations = {kept, dropped}, jen když klient relations poslal)
+          description: OK (since 0.19.0 with data.relations = {kept, dropped}, only when the client sent relations)
           content:
             application/json:
               examples:
                 relations_counts:
-                  summary: Odpověď 0.19.0 na návrh se zmínkami
+                  summary: Answer of 0.19.0 to a suggestion with mentions
                   value:
                     data:
                       inbox_item_id: 42
@@ -462,23 +476,23 @@ paths:
         '401':
           description: Unauthenticated
         '403':
-          description: scope_missing | item_excluded | item_unclassified (od jádra 0.34.0)
+          description: scope_missing | item_excluded | item_unclassified (since core 0.34.0)
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
               examples:
                 item_excluded:
-                  summary: Pravidla zařadí položku do vyloučeného oddělení nebo k vyloučenému typu
+                  summary: The rules file the item under an excluded department or an excluded type
                   value:
                     error: {code: item_excluded, message: The item belongs to a department or type this module excludes.}
                 item_unclassified:
-                  summary: Pravidla položku nezatřídí (nebo jí nepřidělí oddělení) a vyloučení je vyplněné
+                  summary: The rules do not file the item (or do not give it a department) and an exclusion is filled in
                   value:
                     error: {code: item_unclassified, message: 'The rules do not place the item; with exclusions set, its text is not given out.'}
     delete:
       x-scope: inbox:suggest
-      summary: Smaže návrh klienta.
+      summary: Deletes the suggestion of the client.
       responses:
         '204':
           description: No Content
@@ -489,18 +503,20 @@ paths:
   /stats/documents:
     get:
       x-scope: stats:read
-      summary: 'Souhrn (milník 20): založené doklady podle období a typu (created_at = vložení do Contexica), jen id a počty.'
+      summary: 'Summary (milestone 20): documents created, by period and type (created_at = when it was entered into Contexico), only ids and counts.'
       description: >-
-        Přibylo ve verzi jádra 0.20.0 (zpětně kompatibilní změna v1). Parametry from a to (místní data RRRR-MM-DD
-        včetně), tz (pásmo IANA, např. Europe/Prague), bucket = day | week | month (týden od pondělí; první a poslední
-        období se ořízne na rozsah), nepovinné department_id. Nejvýše 92 dní po dnech, 106 týdnů a 36 měsíců (jinak 422
-        validation_failed). period = místní datum začátku období (pondělí týdne, první den měsíce). Hranice období
-        počítá jádro v pásmu tz a porovnává je s časy uloženými v UTC. Víc než 1 000 řádků = 422 too_many_rows (nic se
-        neořízne); příkaz do databáze delší než 5 s = 503 stats_timeout; neplatné tz = 422 invalid_timezone; to před from = 422
-        validation_failed (error.fields). Limit 60 dotazů za minutu na token klienta pro všechny /stats/* dohromady
-        (vedle limitu celého API, nelze měnit; po obnovení tokenu se počítá znovu), jinak 429 s Retry-After. Jen počty
-        nad živými tabulkami, nikdy názvy ani audit; jen nenulové kombinace, řazení podle období a typu; typ
-        a department_id jsou dnešní hodnoty dokladu.
+        Added in core version 0.20.0 (a backward compatible change of v1). Parameters from and to (local dates
+        YYYY-MM-DD, inclusive), tz (an IANA time zone, for example Europe/Prague), bucket = day | week | month (a week
+        starts on Monday; the first and the last period are cut to the range), optional department_id. At most 92 days
+        by day, 106 weeks and 36 months (otherwise 422 validation_failed). period = the local date of the start of the
+        period (the Monday of the week, the first day of the month). The core computes the boundaries of the periods
+        in the time zone tz and compares them with the times stored in UTC. More than 1,000 rows = 422 too_many_rows
+        (nothing is cut off); a database statement longer than 5 s = 503 stats_timeout; an invalid tz = 422
+        invalid_timezone; to before from = 422 validation_failed (error.fields). A limit of 60 requests per minute per
+        client token for all /stats/* together (besides the limit of the whole API, cannot be changed; after the token
+        is renewed, the count starts again), otherwise 429 with Retry-After. Only counts over the live tables, never
+        names or the audit; only non-zero combinations, sorted by period and type; the type and department_id are the
+        current values of the document.
       responses:
         '200':
           description: OK
@@ -508,7 +524,7 @@ paths:
             application/json:
               examples:
                 months:
-                  summary: Říjen a listopad 2026 po měsících
+                  summary: October and November 2026 by month
                   value:
                     data:
                       - {period: '2026-10-01', document_type_id: 1, count: 259}
@@ -527,15 +543,16 @@ paths:
   /stats/decisions:
     get:
       x-scope: stats:read
-      summary: 'Souhrn (milník 20): rozhodnutí kroků schvalování (schváleno, zamítnuto) v období podle osoby a výsledku.'
+      summary: 'Summary (milestone 20): decisions of approval steps (approved, rejected) in a period by person and outcome.'
       description: >-
-        Přibylo ve verzi jádra 0.20.0. Parametry from a to (místní data včetně, nejvýše 366 dní), tz, nepovinné
-        department_id (oddělení kola schvalování). Kroky ve stavu approved nebo rejected s decided_at v období; čekající,
-        aktivní a zrušené kroky ne. count = počet rozhodnutí, timed = kolik z nich má čas aktivace kroku, avg_seconds a
-        max_seconds = doba od aktivace do rozhodnutí v sekundách (TIMESTAMPDIFF nad uloženými časy; jen kroky s
-        aktivací, jinak null; avg_seconds zaokrouhleno na 4 desetinná místa). Jen kroky s vyplněným decided_by; řazení
-        podle user_id a výsledku. Dvě úrovně téhož dokladu jsou dvě rozhodnutí. Chyby a limit 60 dotazů za minutu jako
-        /stats/documents.
+        Added in core version 0.20.0. Parameters from and to (local dates, inclusive, at most 366 days), tz, optional
+        department_id (the department of the approval round). Steps in the state approved or rejected with decided_at
+        in the period; pending, active and cancelled steps are not included. count = the number of decisions, timed =
+        how many of them have the activation time of the step, avg_seconds and max_seconds = the time from the
+        activation to the decision in seconds (TIMESTAMPDIFF over the stored times; only steps with an activation,
+        otherwise null; avg_seconds rounded to 4 decimal places). Only steps with decided_by filled in; sorted by
+        user_id and outcome. Two levels of the same document are two decisions. Errors and the limit of 60 requests
+        per minute as with /stats/documents.
       responses:
         '200':
           description: OK
@@ -543,7 +560,7 @@ paths:
             application/json:
               examples:
                 decisions:
-                  summary: Jeden schvalovatel
+                  summary: One approver
                   value:
                     data:
                       - {user_id: 1, outcome: approved, count: 10, timed: 10, avg_seconds: 44400.5, max_seconds: 439500}
@@ -561,22 +578,23 @@ paths:
   /stats/dated-documents:
     get:
       x-scope: stats:read
-      summary: 'Souhrn (milník 20): doklady jednoho typu podle data v poli (např. splatnost) — id, stav, oddělení, datum, částka a průběh schvalování.'
+      summary: 'Summary (milestone 20): documents of one type by the date in a field (for example the due date) — id, status, department, date, amount and approval progress.'
       description: >-
-        Přibylo ve verzi jádra 0.20.0. Parametry type_id, date_field (klíč pole, které je v některé verzi typu date),
-        buď date_before (datum < date_before), nebo date_from a date_to (včetně), status = seznam oddělený čárkou
-        (draft, in_approval, approved, rejected; výchozí všechny), nepovinné value_field (pole typu amount nebo number
-        v některé verzi), kurzor cursor a limit (výchozí i nejvýše 1 000). Hodnoty jen z verzí typu, kde má klíč daný
-        typ; chybějící, prázdné nebo neplatné datum = doklad bez data (jen v meta.without_date). value = {value:
-        desetinný řetězec se 4 místy, currency: kód z číselníku měn nebo null} (amount bez měny a number mají currency
-        null), null bez hodnoty. approval ve schvalování = {level_order, levels, activated_at, approver_ids} aktivního
-        kroku, u zamítnutí = {decided_by_id, decided_at} z posledního kola, jinak null. První stránka nese
-        meta.without_date = počty dokladů bez data po stavech pro stejný typ a stavy, bez ohledu na období (další
-        stránky klíč meta nemají). Bez tz a department_id; řazení podle document_id. value je null vždy, když chybí
-        value_field. approval může být null i ve schvalování bez aktivního kroku. Žádné názvy, texty ani e-maily.
-        Chybné pole nebo parametry = 422 validation_failed (neznámý type_id = chyba u date_field); kterýkoli
-        z nejvýše pěti příkazů do databáze delší než 5 s = 503 stats_timeout; limit 60 dotazů za minutu jako
-        /stats/documents (429).
+        Added in core version 0.20.0. Parameters type_id, date_field (the key of a field that is of the type date in
+        some version of the document type), either date_before (date < date_before), or date_from and date_to
+        (inclusive), status = a comma-separated list (draft, in_approval, approved, rejected; default all), optional
+        value_field (a field of the type amount or number in some version), the cursor cursor and limit (default and
+        at most 1,000). Values only from type versions where the key has the given type; a missing, empty or invalid
+        date = a document without a date (only in meta.without_date). value = {value: a decimal string with 4 places,
+        currency: a code from the list of currencies or null} (an amount without a currency and a number have currency
+        null), null without a value. approval while in approval = {level_order, levels, activated_at, approver_ids} of
+        the active step, for a rejected document = {decided_by_id, decided_at} from the last round, otherwise null.
+        The first page carries meta.without_date = the counts of documents without a date by status for the same type
+        and statuses, regardless of the period (further pages do not have the key meta). Without tz and department_id;
+        sorted by document_id. value is always null when value_field is missing. approval can be null even in
+        approval, without an active step. No names, texts or e-mails. A wrong field or wrong parameters = 422
+        validation_failed (an unknown type_id = an error at date_field); any of the at most five database statements
+        longer than 5 s = 503 stats_timeout; a limit of 60 requests per minute as with /stats/documents (429).
       responses:
         '200':
           description: OK
@@ -584,7 +602,7 @@ paths:
             application/json:
               examples:
                 overdue:
-                  summary: Faktury se splatností před 9. 11. 2026, bez schválených
+                  summary: Invoices due before 9 November 2026, without approved ones
                   value:
                     data:
                       - {document_id: 12, status: draft, department_id: 1, date: '2026-10-20', value: {value: '18785.2500', currency: null}, approval: null}

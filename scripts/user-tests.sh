@@ -138,7 +138,7 @@ elif ! grep -qx zip <<<"$reader_modules" || ! grep -qx xmlreader <<<"$reader_mod
     say "FAILED: the Office text scenarios need the zip and xmlreader extensions in the PHP of the queue worker ($reader_php, from PHP_CLI_BIN in the dev .env or php); php -m does not list both. Install them (sudo apt install php8.3-zip php8.3-xml), then run php artisan queue:restart"
     fail=1
 elif queue_problem=$(queue_workers_problem) && [ -n "$queue_problem" ]; then
-    say "FAILED: $queue_problem. Restart the services supervisor: restart the computer (cron @reboot starts it), or kill -TERM the process php artisan contexico:services, wait until it has exited (it stops the services one by one) and start php artisan contexico:services again in the background; administrator manual docs/administrace.md, chapter Aktualizace na 0.28"
+    say "FAILED: $queue_problem. Restart the services supervisor: restart the computer (cron @reboot starts it), or kill -TERM the process php artisan contexico:services, wait until it has exited (it stops the services one by one) and start php artisan contexico:services again in the background; administrator manual docs/administration.md, chapter Updating to 0.28"
     fail=1
 elif ! curl -sf -o /dev/null "$url/api/health"; then
     say "FAILED: dev instance $url is not running (start it with: php artisan serve)"

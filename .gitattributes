@@ -8,5 +8,6 @@
 
 /.github export-ignore
 CHANGELOG.md export-ignore
+CHANGELOG.cs.md export-ignore
 /tools/semantic-prototype export-ignore
 .styleci.yml export-ignore

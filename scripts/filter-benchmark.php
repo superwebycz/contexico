@@ -549,7 +549,7 @@ function measureAssistant(string $work, User $admin, int $type): void
         $serialized ? 'ONE AFTER THE OTHER (the second waited for the first)' : 'CONCURRENTLY', $ended[0], $ended[1], $ended[1] - $ended[0], $delayMs / 1000);
     printf("Criterion (part M, risk Souběh asistenta): both questions answered within the core limit of %d s from the common start: %s; the Inbox webhook delivered in the end: %s (%d attempts)\n",
         $limit, $within ? 'yes' : 'NO', $delivered ? 'yes' : 'NO', $delivery->attempts);
-    echo $within && $delivered ? "RESULT: criterion met\n" : "RESULT: criterion NOT met -> a known limitation in docs/administrace.md, report to the user for a decision\n";
+    echo $within && $delivered ? "RESULT: criterion met\n" : "RESULT: criterion NOT met -> a known limitation in docs/administration.md, report to the user for a decision\n";
 }
 
 /**

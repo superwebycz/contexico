@@ -1,7 +1,10 @@
-# Ukázky
+# Examples
 
-Vše v `examples/` napsal projekt Contexico; nic nepochází od třetí strany a neobsahuje skutečná data.
+English · [Česky](README.cs.md)
 
-- `modules/hello-webhook`, `modules/suggest-demo` — ukázkové moduly (PHP, `php -S`) k průvodci
-  [`docs/modules.md`](../docs/modules.md); každý má vlastní `README.md`. Hodnoty `ctx_…` a `whsec_…` v nich jsou
-  zástupné texty, ne skutečné klíče.
+Everything in `examples/` was written by the Contexico project; nothing comes from a third party and nothing contains real
+data.
+
+- `modules/hello-webhook`, `modules/suggest-demo` — demo modules (PHP, `php -S`) for the guide
+  [`docs/modules.md`](../docs/modules.md); each has its own `README.md`. The values `ctx_…` and `whsec_…` in them are
+  placeholders, not real keys.

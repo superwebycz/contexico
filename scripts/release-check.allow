@@ -5,7 +5,7 @@
 # The check itself contains the patterns it looks for.
 ^scripts/release-check\.(sh|allow)
 # Example modules show placeholders "ctx_…" / "whsec_…" in their run instructions (no real values).
-^examples/modules/(hello-webhook|suggest-demo)/(README\.md|server\.php)(:[0-9]+:.*(ctx_|whsec_)(…|\.\.\.).*)?( \(commit [0-9a-f]+\))?$
+^examples/modules/(hello-webhook|suggest-demo)/(README(\.cs)?\.md|server\.php)(:[0-9]+:.*(ctx_|whsec_)(…|\.\.\.).*)?( \(commit [0-9a-f]+\))?$
 # A manifest-validation test case: credentials in a webhook URL must be rejected (fictitious example.org).
 ^tests/Feature/ModuleRegistryTest\.php(:[0-9]+:.*http://user:pass@example\.org/hook.*)?( \(commit [0-9a-f]+\))?$
 # contexico:install tests: a fictitious APP_KEY that must stay unchanged in a temporary .env.
@@ -26,4 +26,4 @@
 # Module settings scenario: fictitious contract text with addresses under the reserved domain example.com.
 ^tests/scenarios/17-module-settings\.spec\.ts(:[0-9]+:.*@objednatel\.example\.com.*)?( \(commit [0-9a-f]+\))?$
 # Administrator guide: the home directory of the example service account "contexico" in a services example.
-^docs/administrace\.md(:[0-9]+:.*/home/contexico/\.local/ollama/bin/ollama.*)?( \(commit [0-9a-f]+\))?$
+^docs/(administrace|administration)\.md(:[0-9]+:.*/home/contexico/\.local/ollama/bin/ollama.*)?( \(commit [0-9a-f]+\))?$

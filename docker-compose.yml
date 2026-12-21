@@ -2,7 +2,7 @@
 #   docker compose up -d
 #   docker compose exec app php artisan contexico:install
 # Address and port: CONTEXICO_URL and CONTEXICO_PORT (environment or .env next to this file).
-# Other settings of .env.example: contexico.env next to this file. Details: docs/administrace.md, Instalace v Dockeru.
+# Other settings of .env.example: contexico.env next to this file. Details: docs/administration.md, Installation in Docker.
 name: contexico
 
 x-app: &app

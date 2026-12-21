@@ -1,8 +1,10 @@
 # Příručka správce
 
-Jediná příručka pro toho, kdo Contexico instaluje, provozuje a nastavuje. Uživatelům stačí [`README.md`](../README.md);
-vývojové prostředí popisuje [`CONTRIBUTING.md`](../CONTRIBUTING.md), technickou referenci pro autory modulů
-[`modules.md`](modules.md) a vydání nové verze [`vydani.md`](vydani.md).
+[English](administration.md) · Česky
+
+Jediná příručka pro toho, kdo Contexico instaluje, provozuje a nastavuje. Uživatelům stačí [`README.cs.md`](../README.cs.md);
+vývojové prostředí popisuje [`CONTRIBUTING.cs.md`](../CONTRIBUTING.cs.md), technickou referenci pro autory modulů
+[`modules.cs.md`](modules.cs.md) a vydání nové verze [`vydani.md`](vydani.md).
 
 **Obsah**
 
@@ -232,7 +234,7 @@ Vytvoří smyšlená oddělení, typy Faktura, Smlouva a Objednávka s pravidly 
 Smlouvy, Objednávky), role Referent a Vedoucí, workflow, doklady v různých stavech a ukázkové uživatele `@example.test`
 (hesla vypíše jen jednou). Od 0.19.0 vyplní i [Naši firmu](#nastavení-aplikace) ukázkového odběratele (IČO 87654321),
 aby ukázka propojení předvedla i kontrolu obchodního partnera. Ukázkové soubory pro příchozí jsou
-v [`examples/demo-files`](../examples/demo-files/README.md).
+v [`examples/demo-files`](../examples/demo-files/README.cs.md).
 
 ## Provoz serveru
 
@@ -607,7 +609,7 @@ služby jen zapíná a vypíná — příkaz se nikdy nezadává z prohlížeče
 cesta, `env` nepovinné proměnné. `detect` (nepovinný regulární výraz nad příkazovou řádkou procesu, části oddělené
 `\x00`) pozná službu spuštěnou jinak; bez něj se porovnají argumenty příkazu. `any_cwd: true` hledá proces
 v libovolném adresáři. Chybný soubor se nepoužije a Nastavení ukáže důvod. Příklad pro AI modul je v
-[README modulu](../modules/ai-suggest/README.md), pro modul reportů v [Službách modulu reportů](#služby-modulu-reportů).
+[README modulu](../modules/ai-suggest/README.cs.md), pro modul reportů v [Službách modulu reportů](#služby-modulu-reportů).
 
 ### Extrakce textu a OCR
 
@@ -1520,7 +1522,7 @@ i Microsoft 365.
 - **Odesílatel, předmět a schránka** jsou osobní údaje třetích osob. Vidí je ten, kdo vidí položku: správce všechny,
   ostatní jen položky přiřazené jim. Zobrazují se jen jako text.
   - Externí API (moduly, i AI modul) dostane jen druh zdroje (`source.kind`: `folder` nebo `mail`), nikdy adresu ani
-    předmět ([`modules.md`](modules.md)). Webhooky se nemění.
+    předmět ([`modules.cs.md`](modules.cs.md)). Webhooky se nemění.
   - Audit, log a Stav systému obsahují jen čísla schránek, kódy a počty.
   - Zatříděním se odesílatel ani předmět do dokladu nepřenesou.
 - Contexico nic neposílá e-mailem a ve schránce nic nemaže.
@@ -1650,8 +1652,8 @@ Portál může být česky i anglicky a Microsoft položky občas přejmenuje. V
    používá moje organizace (APIs my organization uses) → **Office 365 Exchange Online** → Delegovaná oprávnění
    (Delegated permissions) → IMAP → **IMAP.AccessAsUser.All** → Přidat oprávnění (Add permissions). Oprávnění
    `User.Read` (Microsoft Graph), které registrace dostala sama, nechte.
-5. **Souhlas správce:** tamtéž **Udělit souhlas správce pro <organizace>** (Grant admin consent for …) → Ano (Yes).
-   Sloupec Stav (Status) pak ukáže „Uděleno pro <organizace>“ (Granted for …). Souhlas platí pro celou organizaci
+5. **Souhlas správce:** tamtéž **Udělit souhlas správce pro …** (název vaší organizace; Grant admin consent for …) → Ano (Yes).
+   Sloupec Stav (Status) pak ukáže „Uděleno pro …“ (Granted for …). Souhlas platí pro celou organizaci
    a obrazovka souhlasu se pak při přihlášení běžně neukáže.
 6. Na stránce **Přehled** (Overview) registrace si opište **ID aplikace (klienta)** (Application (client) ID) a **ID
    adresáře (tenanta)** (Directory (tenant) ID). Místo ID adresáře jde použít i doménu organizace, např.
@@ -1864,7 +1866,7 @@ Schránky Contexica, kterých se zásah týká, pak při nejbližším stahován
 ### Postup aktualizace
 
 1. **Záloha** databáze, příloh a `.env` ([Zálohy a obnova](#zálohy-a-obnova)).
-2. Přečtěte `CHANGELOG.md` od své verze po novou (změny chování, nové proměnné v `.env.example`, kroky po
+2. Přečtěte `CHANGELOG.cs.md` od své verze po novou (změny chování, nové proměnné v `.env.example`, kroky po
    aktualizaci — např. od 0.14.0 jednou vytvořit skupiny v menu).
 3. Nový kód a závislosti:
 
@@ -2225,12 +2227,12 @@ jednu migraci:** `php artisan migrate --force` (krok 4) založí dvě nové tabu
   `php artisan contexico:thumbnails --missing`.
 - **Chybějící soubor:** stažení a náhled (v detailu dokladu, na kartě dokladu i v Příchozích) ukážou „Soubor přílohy
   v úložišti chybí. Obraťte se na správce.“ místo surové odpovědi serveru. Vnitřní API odpoví 410
-  `{"message": "The stored file is missing.", "code": "file_missing"}` (dřív 503); skutečný výpadek úložiště zůstává
-  503. Chybějící soubor se už nezapisuje do logu při každém kliknutí.
+  `{"message": "The stored file is missing.", "code": "file_missing"}` (dřív 503); skutečný výpadek úložiště zůstává 503.
+  Chybějící soubor se už nezapisuje do logu při každém kliknutí.
 - **Pro integrátory externího API:** stažení chybějícího souboru vrátí **410** s kódem `file_missing` ve standardní
   obálce `{"error": {"code", "message"}}`. Výpadek úložiště vrací na každé trase (i při nahrání souboru) **503**
   s kódem `storage_unavailable` ve standardní obálce (dřív `{"message": …}` bez obálky). Modul, který 503 opakuje, má
-  410 brát jako konečnou chybu ([`modules.md`](modules.md)).
+  410 brát jako konečnou chybu ([`modules.cs.md`](modules.cs.md)).
 - **Indexace:** nový kód chyby `file_missing` („soubor v úložišti chybí“) přijde hned při prvním pokusu. „Zopakovat
   neúspěšné“ a `contexico:index-files` takové přílohy přeskočí, dokud soubor chybí. Přílohy, které dřív kvůli
   chybějícímu souboru skončily „neočekávaná chyba“, dostanou `file_missing` při dalším opakování.
@@ -2269,7 +2271,7 @@ se nemění.
   a Položky Příchozích. Počty a Neúspěšné položky platí pro oba zdroje; seznam má sloupec Zdroj. Hláška vypnutého
   adresáře zní „Import z adresáře je vypnutý. …“.
 - **Pro integrátory externího API:** seznam a detail Příchozích mají nepovinné `source: {kind}` (`folder` nebo
-  `mail`). Odesílatel, předmět ani schránka se modulům nikdy nevracejí. Webhooky se nemění ([`modules.md`](modules.md)).
+  `mail`). Odesílatel, předmět ani schránka se modulům nikdy nevracejí. Webhooky se nemění ([`modules.cs.md`](modules.cs.md)).
 - Existující pravidla zatřídění fungují beze změny.
 - V `.env` nepřibyla žádná proměnná. Moduly a jejich manifesty se nemění.
 
@@ -2286,7 +2288,7 @@ selže, postupujte podle [Když selže migrace](#když-selže-migrace).
   a skryje ji stejně jako schránku, kterou správce smazal (dřív smazaná si ponechá den smazání). Její evidence zpráv,
   položky Příchozích s odesílatelem a předmětem i audit zůstávají; položky, které se z ní právě přebíraly, skončí chybou
   „Zprávu už nešlo dočíst.“ Potom odebere sloupce `tenant_id`, `client_id` a `secret_expires_on`. Schránky s heslem se
-  nemění. Schránku Microsoft 365 po aktualizaci připojit nejde; jednodušší přihlášení je v plánu. Contexico se už
+  nemění. Schránku Microsoft 365 po aktualizaci připojit nejde; jednodušší přihlášení u Microsoftu přinesla verze 0.33. Contexico se už
   nespojuje s `login.microsoftonline.com` a varování před koncem platnosti tajemství klienta ze Stavu systému
   i z `contexico:doctor` zmizí. Starší záznamy auditu Vyzkoušet připojení u schránky Microsoft 365 ukážou místo textu
   chyby jen její kód (`m365_…`).
@@ -2299,7 +2301,7 @@ selže, postupujte podle [Když selže migrace](#když-selže-migrace).
   změny“); událost celé změny vidí jen správce v Administrace → Audit ([Audit](#audit)).
 - **Moduly** s odběrem `document.updated` dostanou při hromadné změně oddělení nebo hodnoty pole jednu událost za každý
   změněný doklad, tedy až stovky najednou. Modul, který odpovídá pomalu, zdrží frontu lehkých úloh i hromadnou změnu
-  ([Hromadné změny a moduly](#hromadné-změny-a-moduly), [`modules.md`](modules.md)). Externí API se nemění.
+  ([Hromadné změny a moduly](#hromadné-změny-a-moduly), [`modules.cs.md`](modules.cs.md)). Externí API se nemění.
 - V `.env` nepřibyla žádná proměnná a žádný balík. Moduly a jejich manifesty se nemění.
 
 ### Aktualizace na 0.32
@@ -2447,7 +2449,7 @@ smlouvy (až 100 000 znaků) a s Ollamou posílá velikost okna i u návrhů pol
   `POST /api/admin/mail-accounts/{id}/microsoft/start` a `POST /api/admin/mail-accounts/microsoft/complete` a stránka
   návratu `GET /inbox/import/microsoft`. Externí API a webhooky se nemění; z modulů se mění jen AI modul (body AI
   modul výše). Popis nastavení modulu (`manifest.json`) smí nově mít u číselných polí nepovinné `min` a `max`
-  ([`modules.md`](modules.md)) a záznam auditu `inbox.module_suggestion_set` má u návrhu ze zkráceného textu
+  ([`modules.cs.md`](modules.cs.md)) a záznam auditu `inbox.module_suggestion_set` má u návrhu ze zkráceného textu
   `truncated: true`.
 
 ### Aktualizace na 0.34
@@ -2496,7 +2498,7 @@ neopustí server ani u cloudového modelu. Dřív ho modul modelu poslal a zahod
 - **Pro autory modulů:** externí API v1 nově odpoví u textu příchozí položky (`GET /inbox/{id}/text`) a u zápisu
   návrhu (`PUT /inbox/{id}/suggestion`) chybou 403 s kódem `item_excluded` nebo `item_unclassified`. Týká se to jen
   modulu, který v `manifest.json` deklaruje pole `exclude_departments` nebo `exclude_types` a správce je vyplnil
-  ([`modules.md`](modules.md)). Modul bez těchto polí (Reporty, ukázkové moduly) dostává text jako dřív. Webhooky se
+  ([`modules.cs.md`](modules.cs.md)). Modul bez těchto polí (Reporty, ukázkové moduly) dostává text jako dřív. Webhooky se
   nemění.
 - **Hlavička CSP bez `'unsafe-eval'`.** Obrazovky běží na CSP buildu Alpine.js (`public/js/alpine-csp-3.17.6.min.js`),
   takže `Content-Security-Policy` stránek už `'unsafe-eval'` nepovoluje ([Nastavení pro produkci](#nastavení-pro-produkci)).
@@ -2527,10 +2529,10 @@ a dva nové způsoby instalace ([Instalace v Dockeru](#instalace-v-dockeru),
 ### Politika verzí
 
 - Před verzí 1.0 se **nepoužívá sémantické verzování**: i druhé číslo (0.x) může přinést změnu chování; změny
-  popisuje `CHANGELOG.md`.
+  popisuje `CHANGELOG.cs.md`.
 - Migrace jsou udržované tak, aby šlo **aktualizovat z kterékoli předchozí verze** přímo na novou (bez mezikroků).
 - Externí API `/api/ext/v1` pro moduly je stabilní: mění se jen zpětně kompatibilně; nekompatibilní změna by byla
-  `/api/ext/v2` ([`modules.md`](modules.md)). Výjimkou je zpřísnění ochrany dat: od 0.34.0 může modul
+  `/api/ext/v2` ([`modules.cs.md`](modules.cs.md)). Výjimkou je zpřísnění ochrany dat: od 0.34.0 může modul
   s vyplněným vyloučením dostat u textu a návrhu příchozí položky odpověď 403 ([Aktualizace na
   0.34](#aktualizace-na-034)).
 
@@ -2553,7 +2555,7 @@ schvalování a audit na ně odkazují.
 - **Reset hesla** vygeneruje nové dočasné heslo (zobrazí se jednou).
 - **Jazyk** (od 0.21.0) si každý uživatel volí sám v horní liště; správce ho za něj nastavit nemůže
   ([Jazyk](#jazyk)).
-- **Zaseknuté schvalování** pod seznamem ukáže aktivní kroky bez aktivního schvalovatele — otevřete doklad a v panelu
+- **Zaseknutá schvalování** pod seznamem ukáže aktivní kroky bez aktivního schvalovatele — otevřete doklad a v panelu
   schvalování doplňte schvalovatele.
 - Filtr podle role a odkaz „Zobrazit uživatele role“ z Administrace → Role ukáží členy jedné role.
 
@@ -3681,7 +3683,7 @@ změněný doklad**, stejně jako uložení v detailu: změna 500 dokladů tedy 
 partnera webhook neposílá. Nová událost ani `batch_id` ve webhooku ani v externím API nejsou. Doručuje se nejvýš 50
 událostí za jeden běh doručování (úloha fronty po události a plánovač každou minutu); s rychle odpovídajícím modulem se
 při měření doručilo všech 500 událostí už během změny. Modul, který odpovídá pomalu, zdrží frontu lehkých úloh (výše)
-a doručování ([`modules.md`](modules.md)).
+a doručování ([`modules.cs.md`](modules.cs.md)).
 
 ## Propojení dokladů
 
@@ -4234,7 +4236,7 @@ u obchodního partnera bez jména IČO); štítek je odkazem na stránku obchodn
 
 Modul je samostatná služba mimo Contexico (jiný proces nebo stroj), která přes externí API a podepsané webhooky
 něco doplňuje — např. [AI modul](#ai-modul). Technické podrobnosti pro autory modulů (popis `manifest.json`,
-katalog scopes a událostí, ověření podpisu, API) jsou v [`modules.md`](modules.md).
+katalog scopes a událostí, ověření podpisu, API) jsou v [`modules.cs.md`](modules.cs.md).
 
 ### Zapnutí modulů
 
@@ -4261,7 +4263,7 @@ katalog scopes a událostí, ověření podpisu, API) jsou v [`modules.md`](modu
 Modul si pole nastavení nese sám; Contexico z nich vykreslí formulář **Nastavení** (u AI modulu karty konektorů
 Anthropic, OpenAI, Ollama) a hodnoty uloží **šifrovaně** (`APP_KEY`). Každý modul má vlastní nastavení.
 
-- API klíč se po uložení **nikdy neukáže** (jen „nastaveno“), nezapíše se do logu ani auditu a dostane ho jen tento
+- API klíč se po uložení **nikdy neukáže** (jen to, že je nastavený), nezapíše se do logu ani auditu a dostane ho jen tento
   modul na adrese, kterou jste potvrdili zaškrtnutím „Rozumím, že klíč poskytovatele dostane modul X na adrese Y“.
   Změní-li se adresa modulu, klíče se mu neposílají, dokud ji znovu nepotvrdíte. Ke vzdálenému modulu jdou klíče
   jen přes `https://`.
@@ -4271,7 +4273,7 @@ Anthropic, OpenAI, Ollama) a hodnoty uloží **šifrovaně** (`APP_KEY`). Každ�
 
 ### Texty modulů v angličtině
 
-Modul může v `manifest.json` nést anglické texty (popis polí je v [`modules.md`](modules.md)). Od 0.21.0 přibyla
+Modul může v `manifest.json` nést anglické texty (popis polí je v [`modules.cs.md`](modules.cs.md)). Od 0.21.0 přibyla
 pole `name_en` (název modulu), `description_en` (popis modulu) a `description_en` karty nastavení (popis karty). Popisky karet a polí `label_en`
 a nápovědu polí `help_en` manifest smí mít už od 0.12.0, Contexico je ale ukazuje až od 0.21.0. Kdo má rozhraní
 anglicky ([Jazyk](#jazyk)), uvidí anglické texty karet a polí v Nastavení modulu a anglický název a popis modulu
@@ -4629,8 +4631,8 @@ Obecně:
 - Shrnutí (od 0.15.0) zvýší spotřebu o **stovky výstupních tokenů na doklad**; počet volání modelu se nemění a
   limity ani hlášení spotřeby se kvůli tomu nemění.
 - **Dlouhý text u cloudu (od 0.33.0):** s prázdným polem **Nejvýše znaků textu pro model** dostane Anthropic
-  u Příchozích celý text položky až do 100 000 znaků. Krátký doklad stojí stejně jako dřív, dlouhý víc. Změřeno
-  7. 12. 2026 s modelem `claude-sonnet-5-5`: smyšlená smlouva s 98 871 znaky = 51 327 vstupních a 987 výstupních
+  u Příchozích celý text položky až do 100 000 znaků. Krátký doklad stojí stejně jako dřív, dlouhý víc. Změřeno 7. 12. 2026
+  s modelem `claude-sonnet-5-5`: smyšlená smlouva s 98 871 znaky = 51 327 vstupních a 987 výstupních
   tokenů, 7,9 s, asi **0,11 USD** za jeden návrh (ceník 2 USD za milion vstupních a 10 USD za milion výstupních
   tokenů, ověřený 6. 12. 2026; ceny i modely se mění). Náklad roste zhruba s délkou textu (odhad). Při výchozích
   30 požadavcích za hodinu by samé tak dlouhé položky stály až asi 3,4 USD za hodinu (odhad).
@@ -4729,8 +4731,8 @@ beze změny.
 
 ### Technické údaje AI modulu
 
-Modul je samostatná aplikace v [`modules/ai-suggest`](../modules/ai-suggest/README.md) (PHP 8.3, bez frameworku);
-jádro Contexica o něm nic neví a komunikuje s ním jen přes externí API a webhooky ([`modules.md`](modules.md)).
+Modul je samostatná aplikace v [`modules/ai-suggest`](../modules/ai-suggest/README.cs.md) (PHP 8.3, bez frameworku);
+jádro Contexica o něm nic neví a komunikuje s ním jen přes externí API a webhooky ([`modules.cs.md`](modules.cs.md)).
 
 **Požadavek:** PHP rozšíření `pdo_sqlite`. Fronta úloh modulu je soubor SQLite v `AI_DATA_DIR` (oddělený od
 databáze Contexica, aby modul neměl přístup k datům jádra). Instalace: `sudo apt install php8.3-sqlite3`
@@ -4742,7 +4744,7 @@ aplikace a jádro o jeho požadavcích neví.
 
 Od verze jádra 0.12.0 se vše kromě připojení k Contexicu zadává v **Administraci → Moduly → Nastavení**
 (pole popisuje `manifest.json` modulu: karty konektorů `setting_groups` a pole `settings`). Contexico hodnoty
-ukládá šifrovaně (`APP_KEY`), API klíč po uložení už nikdy neukáže (jen „nastaveno“), nezapisuje ho do logu ani
+ukládá šifrovaně (`APP_KEY`), API klíč po uložení už nikdy neukáže (jen to, že je nastavený), nezapisuje ho do logu ani
 auditu a dostane ho jen tento modul (`GET /api/ext/v1/settings`); modul si nastavení načítá každou minutu.
 Do `.env` modulu patří jen `CONTEXICO_URL`, `CONTEXICO_TOKEN`, `CONTEXICO_WEBHOOK_SECRET` (blok z aktivace).
 
@@ -5225,7 +5227,7 @@ typ samy nemění.
 | Stav systému varuje „Jsou nastavené zkušební adresy přihlášení Microsoft 365 …“ | v `.env` jsou `MAIL_MS_TEST_*` pro viditelné scénáře; na ostré instanci je odstraňte a spusťte `php artisan config:cache` — [Adresa Contexica a https](#adresa-contexica-a-https) |
 | Chybová položka z e-mailu nemá Zopakovat a nejde zahodit | tak to má být: příloha se znovu převezme jen novým posláním nebo přeposláním zprávy. Proti spamu pomůže vyhrazená schránka a filtr spamu u poskytovatele — [Vyhrazená schránka proti spamu](#vyhrazená-schránka-proti-spamu) |
 | Seznam ukáže „Filtr trval příliš dlouho. Zužte ho (typ, období) nebo to zkuste později.“ | dotaz s filtrem pole překročil strop 5 s na příkaz (velký typ, široké období); zužte typ nebo období — [Filtry seznamu Dokumenty](#filtry-seznamu-dokumenty) |
-| Filtr pole odpoví „Příliš mnoho požadavků“ (HTTP 429) | jeden uživatel poslal za minutu víc než `FILTER_FIELDS_PER_MINUTE` (60) dotazů s filtrem pole; počkat minutu, případně limit zvýšit v `.env` |
+| Filtr pole odpoví „Příliš mnoho dotazů s filtry polí“ (HTTP 429) | jeden uživatel poslal za minutu víc než `FILTER_FIELDS_PER_MINUTE` (60) dotazů s filtrem pole; počkat minutu, případně limit zvýšit v `.env` |
 | Uložený filtr se otevře, ale seznam se nespustí a nad formulářem je „Tento filtr teď nejde použít“ s přeškrtnutými štítky | část filtru dnes neplatí: smazaná skupina, nová verze typu bez pole nebo volby, typ, který role uživatele nemá (i po změně role), obchodní partner, kterého uživatel nevidí, autor u uživatele, který už není správce. Uživatel štítky odebere křížkem (seznam se pak spustí) a filtr uloží tlačítkem Uložit změny, nebo správce vrátí roli typ či skupinu — [Moje filtry](#moje-filtry) |
 | „Uložený filtr už neexistuje.“ | filtr byl smazán (i v jiné kartě nebo na jiném zařízení), nebo odkaz s `filter=` patří jinému uživateli — filtry jsou osobní a cizí filtr se chová jako neexistující; seznam běží s ostatními podmínkami adresy. Uložit změny u takového filtru hlásí „Filtr mezitím zmizel. Uložte ho jako nový.“ — [Moje filtry](#moje-filtry) |
 | „Máte už 30 filtrů. Nějaký smažte.“ | uživatel má nejvýš 30 filtrů (pevně v kódu, v `.env` se nemění); nepotřebný filtr otevře z menu Moje filtry a smaže tlačítkem Smazat — [Moje filtry](#moje-filtry) |

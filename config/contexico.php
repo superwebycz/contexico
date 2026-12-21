@@ -148,7 +148,7 @@ return [
 
     'login_per_minute' => max(1, (int) env('LOGIN_PER_MINUTE', 5)),
 
-    'version' => '0.34.2',
+    'version' => '0.34.3',
 
     'locales' => ['cs', 'en'],
 

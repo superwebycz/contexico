@@ -1,8 +1,10 @@
 # Contributing
 
+English · [Česky](CONTRIBUTING.cs.md)
+
 ## Development environment
 
-Requirements and installation are described in [`docs/administrace.md`](docs/administrace.md#instalace) (in Czech). For development:
+Requirements and installation are described in [`docs/administration.md`](docs/administration.md#installation). For development:
 
 ```
 composer install
@@ -115,8 +117,9 @@ The full list of routes is printed by `php artisan route:list --path=api`; the A
 
 ## Conventions
 
-- Code, names, comments and commit messages are in **English**. `README.md` and `CONTRIBUTING.md` are in English;
-  the user and administrator documentation in `docs/`, `CHANGELOG.md` and `SECURITY.md` are in **Czech**.
+- Code, names, comments and commit messages are in **English**. Every document exists in English
+  and in Czech (`README.md` and `README.cs.md`, `docs/administration.md` and `docs/administrace.md`); change both together.
+  `DocumentationLinksTest` compares their structure.
 - Architectural rules are enforced by the tests in `tests/Architecture` (run by `composer quality`). The web interface
   is a thin client over `/api/*`.
 - New migrations are added after the last existing one; migrations that have already run are never renamed or changed.
@@ -127,7 +130,7 @@ The full list of routes is printed by `php artisan route:list --path=api`; the A
 Every change must pass `composer quality`; the git hook `scripts/pre-commit` runs it before each commit (install it
 with `bash scripts/install-git-hooks.sh`), and `git commit --no-verify` is never used. End-to-end tests and user
 scenarios against a running development instance run with `composer user-tests` (see Checks). Changes that affect
-users are recorded in `CHANGELOG.md`.
+users are recorded in `CHANGELOG.md` and `CHANGELOG.cs.md`.
 
 ## Licence and contributor agreement
 
@@ -138,4 +141,4 @@ Code contributions to the core (pull requests) are not accepted yet, until a con
 published. Under the CLA, a contribution will be accepted only if the contributor agrees that it may be distributed
 under this licence and that the project author may also license it under other terms. Bug reports and feature
 suggestions are welcome through GitHub Issues. Report security vulnerabilities only privately, as described in
-[`SECURITY.md`](SECURITY.md) (in Czech).
+[`SECURITY.md`](SECURITY.md).

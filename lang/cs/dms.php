@@ -1685,7 +1685,7 @@ return [
         'next' => [
             'Spusťte web (php-fpm a webový server, nebo pro vyzkoušení php artisan serve).',
             'Spusťte frontu a plánovač jako služby: worker lehkých úloh (php artisan queue:work --queue=default), aspoň jeden worker příloh pro text, OCR a náhledy (php artisan queue:work --queue=extraction --name=extraction-1) a plánovač (php artisan schedule:work), nebo je nechte spouštět vestavěný dohled (php artisan contexico:services --install) — viz docs/administrace.md.',
-            'Adresář příchozích: INBOX_ENABLED a INBOX_PATH v .env; moduly: MODULES_ENABLED a MODULES_PATH (docs/modules.md).',
+            'Adresář příchozích: INBOX_ENABLED a INBOX_PATH v .env; moduly: MODULES_ENABLED a MODULES_PATH (docs/modules.cs.md).',
             'Ukázková data na čisté instalaci: php artisan contexico:demo-seed.',
             'Kontrola prostředí: php artisan contexico:doctor.',
         ],
@@ -1895,7 +1895,7 @@ return [
             'path_not_directory' => 'Cesta k modulům (MODULES_PATH) neexistuje nebo není adresář.',
             'path_not_readable' => 'Adresář modulů nelze číst.',
         ],
-        'empty' => 'V adresáři modulů zatím není žádný modul. Průvodce autorem modulu najdete v docs/modules.md.',
+        'empty' => 'V adresáři modulů zatím není žádný modul. Průvodce autorem modulu najdete v docs/modules.cs.md.',
         'last_scan' => 'Poslední skenování',
         'name' => 'Název',
         'version' => 'Verze',

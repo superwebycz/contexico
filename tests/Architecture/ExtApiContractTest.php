@@ -253,9 +253,11 @@ class ExtApiContractTest extends TestCase
     public function test_the_module_guide_documents_every_scope_event_and_the_signature_vector(): void
     {
         $guide = (string) file_get_contents(base_path('docs/modules.md'));
+        $czech = (string) file_get_contents(base_path('docs/modules.cs.md'));
 
         foreach ([...array_keys(Catalog::SCOPES), ...array_keys(Catalog::EVENTS)] as $name) {
             $this->assertStringContainsString('| `'.$name.'` |', $guide, $name.' is missing from docs/modules.md.');
+            $this->assertStringContainsString('| `'.$name.'` |', $czech, $name.' is missing from docs/modules.cs.md.');
         }
 
         $this->assertStringContainsString('v1=c89214b5b5da833daed6f0b8c5bb6bd58cea9022bd80ccc78230f3942d632925', $guide);
@@ -289,7 +291,7 @@ class ExtApiContractTest extends TestCase
         $this->assertSame([$item->id, 'faktura.pdf', 'new'], [$detail['id'], $detail['name'], $detail['status']]);
 
         $spec = (string) file_get_contents(base_path('docs/api/ext-v1.yaml'));
-        foreach (['rule_suggestion:', 'old_client:', 'new_client:', 'truncated:', 'reason:', 'summary_client:', 'summary: Dodávka', 'source: {kind: mail}', 'source: {kind: folder}'] as $documented) {
+        foreach (['rule_suggestion:', 'old_client:', 'new_client:', 'truncated:', 'reason:', 'summary_client:', 'summary: Delivery', 'source: {kind: mail}', 'source: {kind: folder}'] as $documented) {
             $this->assertStringContainsString($documented, $spec, "$documented is documented with an example.");
         }
     }

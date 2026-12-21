@@ -1,84 +1,100 @@
-# ai-suggest — AI modul pro Contexico
+# ai-suggest — AI module for Contexico
 
-Volitelný modul, který navrhuje typ dokumentu, oddělení, hodnoty polí a (od 0.15.0) shrnutí příchozích položek.
-Co dělá, kam jdou data a jak ho zapnout popisuje [`docs/administrace.md`](../../docs/administrace.md#ai-modul);
-princip modulů [`docs/modules.md`](../../docs/modules.md). Tento soubor je jen o instalaci a vývoji.
+English · [Česky](README.cs.md)
 
-Shrnutí (`summary`, 2–4 věty, první věta předmět dokladu) je parafráze: validátor ho jen vyčistí (bez značek
-a řídicích znaků, celé věty do 600 znaků, kratší než 10 znaků zahodí), ale **nelze ho ověřit** doslovnou oporou
-v textu jako hodnoty polí — potvrzuje ho člověk v Příchozích a nikdy neovlivní typ, oddělení ani pole.
-`bin/ai-suggest eval` u fixtur s `summary_keywords` vypíše podíl shrnutí, která zmiňují aspoň jedno očekávané slovo.
+An optional module that suggests the document type, department, field values and (since 0.15.0) a summary for Inbox
+items. What it does, where the data goes and how to switch it on is described in
+[`docs/administration.md`](../../docs/administration.md#ai-module); the principle of modules is in
+[`docs/modules.md`](../../docs/modules.md). This file is only about installation and development.
 
-Délka textu pro model (od Contexica 0.33.0): u návrhu polí dostane model nejvýš `Config::maxInputChars()` znaků textu
-položky. Platí pole „Nejvýše znaků textu pro model“ (`max_input_chars`; `AI_MAX_INPUT_CHARS` v `.env` modulu nebo
-v prostředí má přednost); hodnotu mimo 2 000–100 000 (`INPUT_CHARS_MIN`, `INPUT_CHARS_MAX`) modul upraví na nejbližší
-mez. Prázdné pole, 0 nebo neplatná hodnota = výchozí podle konektoru: `anthropic` 100 000 (`CLOUD_INPUT_CHARS`, celý
-text i dlouhé smlouvy), ostatní 12 000 (`INPUT_CHARS_DEFAULT`). Stejný limit používají `bin/ai-suggest check`
-i `eval`; Ověřit nastavení ho ukáže i s původem (výchozí pro konektor, z Administrace, z `.env` modulu). Pole
-v manifestu nemá `default` (jinak by Contexico výchozí číslo poslalo modulu vždy) a jeho `min`/`max` musí sedět
-s konstantami `Config` a s mezemi jádra pro AI u dokladu (hlídá test jádra `tests/Feature/DocumentAssistantTextTest.php`).
-Delší text dostane model jako začátek (nejvýš 75 % místa) a konec spojené značkou `[…]` (`PromptBuilder::shorten`):
-začátek končí na konci řádku, jinak před mezerou, konec začíná na začátku řádku, jinak za mezerou (hledá se nejvýš 200
-znaků od řezu, jinak řez po znacích); výsledek není nikdy delší než limit. U zkráceného textu validátor hledá citace
-hodnot, odkazů i souvislostí zvlášť v začátku a v konci, citace přes `[…]` neprojde. Ollama dostane u návrhu polí,
-souhrnu i otázky k dokladu velikost okna `num_ctx`: bajty promptu / 2 + 2 048 tokenů na odpověď, nahoru na mocninu
-dvou, v mezích 4 096–131 072 (bez ní Ollama dlouhý prompt tiše zkrátí; mocniny dvou, protože každá změna okna znamená
-nové načtení modelu); u Ollamy na stroji jen s procesorem viz Minimální konfigurace pro Ollamu v příručce.
-OpenAI-kompatibilnímu serveru modul okno neposílá, nastavuje se na serveru. Řádek úlohy v `ai-suggest.log` má u úloh,
-které volaly model, `truncated` a `text_chars` (jen příznak a počet znaků celého textu, nikdy text) a jádro zapíše
-`truncated: true` do auditu `inbox.module_suggestion_set`.
+The summary (`summary`, 2–4 sentences, the first one being the subject of the document) is a paraphrase: the validator
+only cleans it (no tags or control characters, whole sentences up to 600 characters, anything shorter than 10 characters
+is discarded), but it **cannot be verified** by literal support in the text as field values can — a person confirms it
+in the Inbox and it never affects the type, department or fields. For fixtures with `summary_keywords`,
+`bin/ai-suggest eval` prints the share of summaries that mention at least one expected word.
 
-Odkazy na jiné doklady (`references`, od Contexica 0.18.0): když katalog typů obsahuje `linking`, model navíc vrátí
-čísla jiných dokladů, na která text odkazuje (ne vlastní číslo). Validátor pustí jen cílový typ zvoleného typu, číslo
-celé v doslovné citaci z textu a číslo podle pravidel propojení jádra (`src/Suggestion/ReferenceRules.php`, kopie
-pravidel jádra); zahozené odkazy jsou jen kódy v logu. Úplná pravidla model přeskočí jen u typu bez cílů propojení
-nebo když pravidla našla aspoň jeden odkaz — u typů s propojením se tedy model volá častěji. Případy `NN-link-*`
-v `eval/fixtures` generuje `php tests/Fixtures/linking/make-fixtures.php` (sada propojení jádra);
-`bin/ai-suggest eval --references FILE` uloží odkazy, které prošly validátorem, pro měření v jádře
-(`LINKING_AI_REFERENCES=FILE php artisan test --filter=references_of_the_ai_module`). Zmínky bez čísla (`relations`,
-od Contexica 0.19.0) vyhodnocení počítá jen s `bin/ai-suggest eval --relations` nebo `AI_RELATION_HINTS=1`: nalezené,
-chybné a chybějící podle typu a citátu; citát se počítá jako nalezený, když očekávaný obsahuje, nebo je jeho částí se
-všemi jeho čísly a aspoň polovinou jeho písmen (samotné slovo, samotné datum ani jiné místo se stejným datem ne).
+Length of the text for the model (since Contexico 0.33.0): for field suggestions the model gets at most
+`Config::maxInputChars()` characters of the text of the item. The field “Maximum characters of text for the model”
+applies (`max_input_chars`; `AI_MAX_INPUT_CHARS` in the module's `.env` or in the environment takes precedence); the
+module adjusts a value outside 2,000–100,000 (`INPUT_CHARS_MIN`, `INPUT_CHARS_MAX`) to the nearest bound. An empty
+field, 0 or an invalid value = the default by connector: `anthropic` 100,000 (`CLOUD_INPUT_CHARS`, the whole text even
+of long contracts), the others 12,000 (`INPUT_CHARS_DEFAULT`). `bin/ai-suggest check` and `eval` use the same limit;
+Check settings shows it together with its origin (default for the connector, from Administration, from the module's
+`.env`). The field has no `default` in the manifest (otherwise Contexico would always send the default number to the
+module), and its `min`/`max` must match the constants of `Config` and the bounds of the core for AI in the document
+detail (guarded by the core test `tests/Feature/DocumentAssistantTextTest.php`). The model gets a longer text as the
+beginning (at most 75% of the space) and the end joined by the mark `[…]` (`PromptBuilder::shorten`): the beginning ends
+at the end of a line, otherwise before a space, the end starts at the beginning of a line, otherwise after a space (the
+search goes at most 200 characters from the cut, otherwise the cut is by characters); the result is never longer than
+the limit. In a shortened text, the validator looks for the quotes of values, references and hints of related documents
+separately in the beginning and in the end; a quote across `[…]` does not pass. For field suggestions, the summary and a
+question about a document, Ollama gets the window size `num_ctx`: bytes of the prompt / 2 + 2,048 tokens for the answer,
+up to a power of two, within 4,096–131,072 (without it Ollama silently shortens a long prompt; powers of two because
+every change of the window means loading the model again); for Ollama on a machine with a processor only, see Minimal
+configuration for Ollama in the manual. The module does not send the window to an OpenAI-compatible server; it is set on
+the server. For jobs that called the model, the line of the job in `ai-suggest.log` has `truncated` and `text_chars`
+(only a flag and the number of characters of the whole text, never the text), and the core writes `truncated: true` to
+the audit entry `inbox.module_suggestion_set`.
 
-Návrh slov pro typ (`linking_words`, od Contexica 0.19.0; schopnost ohlášená v `manifest.json` pod `capabilities`,
-starší jádro ji ignoruje): na kliknutí správce v Propojení typu odpovídá `bin/ai-suggest serve` na podepsaný dotaz
-`POST /linking-words` (`src/Settings/LinkingWords.php`). Model dostane jen název, kód a pole typu, dnešní slova a
-štítky a názvy a kódy cílových typů — žádné doklady; volá se nejvýše 25 s (o 5 s méně, než čeká jádro, a o čas dotazu strávený před voláním), v cenových
-limitech a se záznamem spotřeby jako ve workeru. Odpověď má přísné schéma a modul ji vyčistí (délky, duplicity, dnešní
-hodnoty, jen cílové typy z dotazu, velikost do limitu jádra). Přepínač **Návrh slov pro typ** (výchozí zapnuto,
-`AI_LINKING_WORDS=0` v `.env` ho vypne); testovací poskytovatel `fake` odpovídá podle pravidel `linking_words` ve fixtuře,
-jinak deterministicky z popisu typu.
+References to other documents (`references`, since Contexico 0.18.0): when the catalogue of types contains `linking`,
+the model also returns the numbers of other documents the text refers to (not the document's own number). The validator
+lets through only a target type of the chosen type, a number that is whole in a literal quote from the text and a number
+that follows the linking rules of the core (`src/Suggestion/ReferenceRules.php`, a copy of the rules of the core);
+discarded references are only codes in the log. Complete rules skip the model only for a type without linking targets or
+when the rules found at least one reference — so for types with linking, the model is called more often. The cases
+`NN-link-*` in `eval/fixtures` are generated by `php tests/Fixtures/linking/make-fixtures.php` (the linking set of the
+core); `bin/ai-suggest eval --references FILE` saves the references that passed the validator, for measuring in the core
+(`LINKING_AI_REFERENCES=FILE php artisan test --filter=references_of_the_ai_module`). The evaluation counts mentions
+without a number (`relations`, since Contexico 0.19.0) only with `bin/ai-suggest eval --relations` or
+`AI_RELATION_HINTS=1`: found, wrong and missing ones by type and quote; a quote counts as found when it contains the
+expected one, or when it is a part of it with all its numbers and at least half of its letters (a word alone, a date
+alone or another place with the same date does not count).
 
-## Asistent filtrů (od Contexica 0.23.0)
+Word proposals for a type (`linking_words`, since Contexico 0.19.0; a capability declared in `manifest.json` under
+`capabilities`, an older core ignores it): when the administrator clicks in the Linking section of a type,
+`bin/ai-suggest serve` answers the signed request `POST /linking-words` (`src/Settings/LinkingWords.php`). The model
+gets only the name, code and fields of the type, its current words and labels and the names and codes of the target
+types — no documents; it is called for at most 25 s (5 s less than the core waits, and less the time the request spent
+before the call), within the cost limits and with usage recorded as in the worker. The answer has a strict schema and
+the module cleans it (lengths, duplicates, current values, only target types from the request, size within the limit of
+the core). The switch is **Word proposals for a document type** (on by default, `AI_LINKING_WORDS=0` in `.env` switches
+it off); the test provider `fake` answers by the `linking_words` rules in the fixture, otherwise deterministically from
+the description of the type.
 
-Schopnost `filter_assistant` (ohlášená v `manifest.json` pod `capabilities`, starší jádro ji ignoruje): uživatel
-seznamu Dokumenty napíše otázku a na jeho kliknutí odpovídá `bin/ai-suggest serve` na podepsaný dotaz
-`POST /filter-assistant` (`src/Settings/FilterAssistant.php`, nejvýš 64 KB) návrhem filtrů.
+## Filter assistant (since Contexico 0.23.0)
 
-- **Co jde modelu:** otázka, včetně jmen, která do ní uživatel napíše, a katalog: seznam typů, polí (i voleb
-  výběrových polí), oddělení a stavů (k tomu slovník období, kódy aktivních měn a dnešní datum). **Nikdy obsah
-  dokladů ani registr obchodních partnerů.** Otázka i katalog jsou v promptu v blocích s náhodným nonce jako data,
-  ne pokyny. Podle nastavení modulu může model běžet mimo vaši síť (cloud).
-- **Přepínač Asistent filtrů** (Administrace → Moduly → Nastavení) je ve výchozím stavu **vypnutý**; po zapnutí ho
-  mohou použít všichni uživatelé seznamu. `AI_FILTER_ASSISTANT=1` v `.env` modulu ho zapne, `0` vypne a Administrace
-  ho pak ukáže zamčený. Bez hodnoty v Administraci i v `.env` platí `0`. Zapnutý má být jen u jednoho modulu.
-- **Limity:** dotazy se počítají do limitů modulu (`max_requests_per_hour`, `max_requests_per_day`,
-  `max_tokens_per_day`) a do Spotřeby jako volání workeru; vyčerpaný limit modul ohlásí bez volání modelu. Pro cloudový
-  model platí ve výchozím stavu jen 30 požadavků za hodinu; denní limity požadavků ani tokenů výchozí nejsou (0 = bez
-  limitu) — kdo je chce, nastaví je v Nastavení modulu nebo v `.env` (`AI_MAX_REQUESTS_PER_DAY`,
-  `AI_MAX_TOKENS_PER_DAY`). Lokální model nemá výchozí limity žádné. Model se
-  volá nejvýš 15 s (o 5 s méně, než čeká jádro, a o čas dotazu strávený před voláním).
-- **Odpověď** má přísné schéma s výčty id typů a oddělení, klíčů polí, stavů, období a měn z katalogu. Modul ji
-  vyčistí: zahodí id a klíče mimo katalog, pole jiného typu, operátory nevhodné k datovému typu pole, neplatná data,
-  čísla, měny a volby, příliš dlouhé texty a obchodního partnera u typu, který partnery nesleduje; počet zahozených
-  hodnot vrátí jako `dropped` a odpověď zkrátí na velikost, kterou jádro přijme. Jádro návrh ověří znovu a nic se
-  nepoužije, dokud uživatel neklikne Použít filtry.
-- **Soukromí v modulu:** otázku ani odpověď modul nezapisuje do logu ani do své databáze, ani s
-  `AI_DEBUG_LOG_PROMPTS=1`; počítají se jen počty volání a tokenů.
-- **Testovací pravidla:** poskytovatel `fake` odpovídá podle `filter_assistant.rules` ve fixtuře (`contains` hledá
-  v textu otázky, ne v katalogu; vyhraje první shoda), jinak podle `filter_assistant.default`, jinak návrhem bez
-  filtrů. Klíč `delay_ms` ve fixtuře (nejvýš 15 000) zdrží odpověď jako pomalý model — jen pro měření souběhu.
-  Výstup fixtury má tvar odpovědi modelu („bez hodnoty“ = `0`, `""` nebo `false`) a čistí se stejně:
+The capability `filter_assistant` (declared in `manifest.json` under `capabilities`, an older core ignores it): a user
+of the Documents list writes a question, and when they click, `bin/ai-suggest serve` answers the signed request
+`POST /filter-assistant` (`src/Settings/FilterAssistant.php`, at most 64 KB) with a proposal of filters.
+
+- **What goes to the model:** the question, including any names the user writes in it, and the catalogue: the list of
+  types, fields (including the options of choice fields), departments and statuses (plus a dictionary of periods, the
+  codes of active currencies and today's date). **Never the content of documents or the register of business partners.**
+  The question and the catalogue are in the prompt in blocks with a random nonce as data, not instructions. Depending on
+  the module settings, the model may run outside your network (cloud).
+- **The switch Filter assistant** (Administration → Modules → Settings) is **off** by default; once it is on, all users
+  of the list can use the assistant. `AI_FILTER_ASSISTANT=1` in the module's `.env` switches it on, `0` switches it off,
+  and Administration then shows it locked. Without a value in Administration and in `.env`, `0` applies. It should be on
+  for one module only.
+- **Limits:** the requests count towards the limits of the module (`max_requests_per_hour`, `max_requests_per_day`,
+  `max_tokens_per_day`) and towards Usage like the calls of the worker; the module reports a used-up limit without
+  calling the model. For a cloud model, the default is only 30 requests per hour; there are no default daily limits of
+  requests or tokens (0 = no limit) — whoever wants them sets them in the module Settings or in `.env`
+  (`AI_MAX_REQUESTS_PER_DAY`, `AI_MAX_TOKENS_PER_DAY`). A local model has no default limits. The model is called for at
+  most 15 s (5 s less than the core waits, and less the time the request spent before the call).
+- **The answer** has a strict schema with enumerations of the ids of types and departments, the keys of fields,
+  statuses, periods and currencies from the catalogue. The module cleans it: it discards ids and keys outside the
+  catalogue, fields of another type, operators unsuitable for the data type of the field, invalid dates, numbers,
+  currencies and options, texts that are too long, and a business partner for a type that does not track partners; it
+  returns the number of discarded values as `dropped` and shortens the answer to a size the core accepts. The core
+  verifies the proposal again, and nothing is applied until the user clicks Apply filters.
+- **Privacy in the module:** the module does not write the question or the answer to the log or to its database, not
+  even with `AI_DEBUG_LOG_PROMPTS=1`; only the numbers of calls and tokens are counted.
+- **Test rules:** the provider `fake` answers by `filter_assistant.rules` in the fixture (`contains` searches in the
+  text of the question, not in the catalogue; the first match wins), otherwise by `filter_assistant.default`, otherwise
+  with a proposal without filters. The key `delay_ms` in the fixture (at most 15,000) delays the answer like a slow
+  model — only for measuring concurrency. The output of the fixture has the shape of the model's answer (“no value” =
+  `0`, `""` or `false`) and is cleaned in the same way:
 
 ```json
 {"filter_assistant": {"rules": [{"contains": "Netkraj", "output": {"document_type_id": 3, "department_id": 0, "status": "",
@@ -87,121 +103,133 @@ seznamu Dokumenty napíše otázku a na jeho kliknutí odpovídá `bin/ai-sugges
   "value": "", "contains": "", "equals": ""}]}}]}}
 ```
 
-## AI u dokladu (od Contexica 0.25.0)
+## AI in the document detail (since Contexico 0.25.0)
 
-Schopnost `document_assistant` (ohlášená v `manifest.json` pod `capabilities`, starší jádro ji ignoruje): v detailu
-dokladu si uživatel nechá navrhnout souhrn nebo se na doklad zeptá a na jeho kliknutí odpovídá `bin/ai-suggest serve`
-na podepsaný dotaz `POST /document-assistant` (`src/Settings/DocumentAssistant.php`, úloha `summary` nebo `question`,
-tělo nejvýš 256 KB; ostatní trasy dál 64 KB).
+The capability `document_assistant` (declared in `manifest.json` under `capabilities`, an older core ignores it): in the
+document detail the user has a summary proposed or asks about the document, and when they click, `bin/ai-suggest serve`
+answers the signed request `POST /document-assistant` (`src/Settings/DocumentAssistant.php`, the task `summary` or
+`question`, body at most 256 KB; other routes still 64 KB).
 
-- **Přepínač AI u dokladu** (Administrace → Moduly → Nastavení) je ve výchozím stavu **vypnutý**.
-  `AI_DOCUMENT_ASSISTANT=1` v `.env` modulu ho zapne, `0` vypne a Administrace ho pak ukáže zamčený. Bez hodnoty
-  v Administraci i v `.env` platí `0`. Kdo smí kliknout, hlídá jádro: shrnout (a souhrn uložit) jen autor dokladu
-  nebo správce, ptát se každý, kdo doklad vidí.
-- **Co jde modelu:** jen to, co jádro poskládá z jednoho otevřeného dokladu — údaje (název, typ, oddělení, stav, datum
-  založení, pole s popisky, obchodní partneři, u otázky i uložené Shrnutí) a texty aktivních příloh s jejich názvy,
-  u otázky navíc otázka a nejvýš 3 předchozí výměny rozhovoru. Komentáře schvalování, historii ani propojené doklady
-  ne. Modul sám žádný doklad nečte (nové oprávnění ext API nemá). Vše je v promptu v blocích s náhodným nonce jako
-  data, ne pokyny. Délku textu omezí jádro podle „Nejvýše znaků textu pro model“ z Administrace (2 000–100 000;
-  prázdné pole = 12 000, výchozí hodnota podle konektoru platí jen pro Příchozí) a u dlouhého dokladu vybere části
-  nejbližší otázce; menší `AI_MAX_INPUT_CHARS` v `.env` modulu text zkrátí ještě víc (tady bez úpravy na meze rozsahu,
-  0 = bez dalšího ořezu). Zkrácený text = `complete: false`.
-- **Kam text jde:** podle nastavení modulu může model běžet mimo vaši síť (cloud). Odpověď, i chyba po předání textu
-  poskytovateli, nese `leaves` (`cloud`, `remote`, `local` nebo `fake`, stejné rozlišení jako `bin/ai-suggest status`);
-  jádro z něj uživateli ukáže, kde text zpracoval model.
-- **Modul mimo vaši síť jen přes https:** na veřejné adrese pošle jádro modulu text dokladu jen přes `https://`. Na
-  `http://` dotaz neodešle (`insecure_remote`, uživatel uvidí, že AI modul běží na nešifrované adrese) a AI u dokladu
-  s takovým modulem nefunguje. Modul na tomto serveru nebo v místní síti (výchozí `127.0.0.1:9301`) smí běžet
-  na `http://`.
-- **Vyloučená oddělení a typy** (Nenavrhovat pro oddělení / typy dokumentů, `AI_EXCLUDE_*`) jsou tady **skutečný
-  filtr**: u dokladu vyloučeného oddělení (podle názvu) nebo typu (podle kódu) jádro tlačítka neukáže a nic nepošle.
-  Hodnoty z `.env` modulu jádro nevidí, takový dotaz proto odmítne modul (`excluded`) dřív, než zavolá model.
-  U Příchozích je to od Contexica 0.34.0 také filtr před odesláním: jádro modulu nevydá text položky, kterou pravidla
-  zatřídí do vyloučeného oddělení nebo k vyloučenému typu, nebo které při vyloučených odděleních oddělení nepřidělí
-  (při vyloučených typech: kterou nezatřídí); odpoví 403 `item_excluded` / `item_unclassified` a worker úlohu přeskočí
-  (`excluded_by_core` / `unclassified_by_core`, bez opakování a bez volání modelu). Stejné pravidlo uplatní worker sám
-  s účinným nastavením (`.env` má přednost) dřív, než čeká na limit a přečte text (`excluded_department`,
+- **The switch AI in the document detail** (Administration → Modules → Settings) is **off** by default.
+  `AI_DOCUMENT_ASSISTANT=1` in the module's `.env` switches it on, `0` switches it off, and Administration then shows it
+  locked. Without a value in Administration and in `.env`, `0` applies. The core controls who may click: only the author
+  of the document or an administrator may summarise (and save the summary), everyone who sees the document may ask.
+- **What goes to the model:** only what the core puts together from the one open document — the data (name, type,
+  department, status, creation date, fields with labels, business partners, for a question also the stored Summary) and
+  the texts of active attachments with their names, for a question also the question and at most 3 previous exchanges of
+  the conversation. Approval comments, history and linked documents are not sent. The module itself reads no document
+  (it has no new permission of the ext API). Everything is in the prompt in blocks with a random nonce as data, not
+  instructions. The core limits the length of the text by “Maximum characters of text for the model” from Administration
+  (2,000–100,000; an empty field = 12,000, the default by connector applies to the Inbox only) and, for a long document,
+  selects the parts closest to the question; a smaller `AI_MAX_INPUT_CHARS` in the module's `.env` shortens the text
+  even more (here without adjustment to the bounds of the range, 0 = no further cut). A shortened text =
+  `complete: false`.
+- **Where the text goes:** depending on the module settings, the model may run outside your network (cloud). The answer,
+  and also an error after the text was handed to the provider, carries `leaves` (`cloud`, `remote`, `local` or `fake`,
+  the same distinction as in `bin/ai-suggest status`); from it the core shows the user where the model processed the
+  text.
+- **A module outside your network only over https:** at a public address, the core sends the document text to the module
+  only over `https://`. It does not send the request to `http://` (`insecure_remote`, the user sees that the AI module
+  runs on an unencrypted address), and AI in the document detail does not work with such a module. A module on this
+  server or in the local network (default `127.0.0.1:9301`) may run on `http://`.
+- **Excluded departments and types** (Do not suggest for departments / document types, `AI_EXCLUDE_*`) are a **real
+  filter** here: for a document of an excluded department (by name) or type (by code), the core does not show the
+  buttons and sends nothing. The core does not see values from the module's `.env`, so the module refuses such a request
+  (`excluded`) before it calls the model. For the Inbox, since Contexico 0.34.0 it is also a filter before sending: the
+  core does not give the module the text of an item that the rules file under an excluded department or an excluded
+  type, or that they leave without a department when departments are excluded (when types are excluded: that they leave
+  unclassified); it answers 403 `item_excluded` / `item_unclassified` and the worker skips the job (`excluded_by_core` /
+  `unclassified_by_core`, without retrying and without a model call). The worker itself applies the same rule with the
+  effective settings (`.env` takes precedence) before it waits for a limit and reads the text (`excluded_department`,
   `excluded_type`, `unclassified`).
-- **Termín a fronta:** jádro čeká nejvýš 60 s a posílá absolutní termín (`limits.deadline`). `bin/ai-suggest serve`
-  je jeden proces a dotazy vyřizuje **jeden po druhém** — mezitím čekají i webhooky Příchozích a `/options`, `/check`
-  správce. Když termín uplyne dřív, než modul dotaz převezme, model se nevolá (`deadline_passed`); jinak model běží
-  nejvýš `min(AI_TIMEOUT, termín − 5 s)`. Zrušení v prohlížeči zastaví jen čekání stránky, modul dotaz dokončí.
-  Pro víc uživatelů najednou provozujte modul za nginx a PHP-FPM jako u asistenta filtrů.
-- **Limity:** dotazy se počítají do limitů modulu a do Spotřeby jako Příchozí a asistent filtrů; vyčerpaný limit modul
-  ohlásí bez volání modelu (`limit_reached`). Tyto limity jsou **společné s Příchozími**: když je vyčerpají
-  dotazy u dokladů, nové položky Příchozích počkají, až se limit uvolní. Pro Anthropic (cloud) platí ve výchozím stavu
-  jen 30 požadavků za hodinu — bude-li AI u dokladu používat víc lidí, zvyšte „Nejvýše požadavků za hodinu“
-  (`AI_MAX_REQUESTS_PER_HOUR`) nebo použijte lokální model. Jádro navíc pustí jednomu uživateli nejvýš 10 dotazů
-  za minutu (`DOCUMENT_ASSISTANT_PER_MINUTE` v `.env` Contexica).
-- **Nic se neukládá ani neloguje:** otázku, historii, text dokladu ani odpověď modul nezapisuje do logu ani do své
-  databáze, ani s `AI_DEBUG_LOG_PROMPTS=1`; počítají se jen počty volání a tokenů.
-- **Záznam v Auditu:** každý pokus poslat doklad modulu (souhrn i otázka, i neúspěšný, vypršelý nebo zrušený
-  v prohlížeči) zapíše jádro jako `document.assistant_used`: kdo, kdy, u kterého dokladu, výsledek, kam text šel
-  (`leaves`), počet znaků textu a zda byl celý. Otázku, odpověď ani text dokladu nikdy. Záznam vidí jen správce
-  (Audit a audit dokladu), v historii dokladu není.
-- **Testovací pravidla:** poskytovatel `fake` má sekce `document_summary` a `document_question`; vyhraje první pravidlo,
-  jehož podmínky platí (`question_contains` v otázce, `text_contains` v údajích a textech příloh), a jeho `output` se
-  vrátí tak, jak je (i s citací, kterou jádro neověří); jinak `default`, jinak začátek dokladu jako souhrn nebo „v dokladu
-  to není“. Vlastní `delay_ms` sekce smí být až 60 000 (jen pro tyto úlohy).
+- **Deadline and queue:** the core waits at most 60 s and sends an absolute deadline (`limits.deadline`).
+  `bin/ai-suggest serve` is a single process and handles requests **one after another** — in the meantime Inbox webhooks
+  and the administrator's `/options` and `/check` wait too. When the deadline passes before the module takes the
+  request, the model is not called (`deadline_passed`); otherwise the model runs for at most
+  `min(AI_TIMEOUT, deadline − 5 s)`. Cancelling in the browser only stops the waiting of the page; the module completes
+  the request. For several users at once, run the module behind nginx and PHP-FPM, as with the filter assistant.
+- **Limits:** the requests count towards the limits of the module and towards Usage like the Inbox and the filter
+  assistant; the module reports a used-up limit without calling the model (`limit_reached`). These limits are **shared
+  with the Inbox**: when requests in the document detail use them up, new Inbox items wait until the limit frees up. For
+  Anthropic (cloud), the default is only 30 requests per hour — if several people are going to use AI in the document
+  detail, raise “Maximum requests per hour” (`AI_MAX_REQUESTS_PER_HOUR`) or use a local model. In addition, the core
+  lets one user make at most 10 requests per minute (`DOCUMENT_ASSISTANT_PER_MINUTE` in Contexico's `.env`).
+- **Nothing is stored or logged:** the module does not write the question, the history, the document text or the answer
+  to the log or to its database, not even with `AI_DEBUG_LOG_PROMPTS=1`; only the numbers of calls and tokens are
+  counted.
+- **Record in the Audit:** every attempt to send a document to the module (a summary or a question, even one that
+  failed, timed out or was cancelled in the browser) is recorded by the core as `document.assistant_used`: who, when,
+  for which document, the result, where the text went (`leaves`), the number of characters of the text and whether it
+  was whole. Never the question, the answer or the document text. Only administrators see the record (Audit and the
+  audit of the document); it is not in the document history.
+- **Test rules:** the provider `fake` has the sections `document_summary` and `document_question`; the first rule whose
+  conditions hold wins (`question_contains` in the question, `text_contains` in the data and the texts of attachments),
+  and its `output` is returned as it is (even with a citation the core cannot verify); otherwise `default`, otherwise
+  the beginning of the document as the summary or “it is not in the document”. The section's own `delay_ms` may be up to
+  60,000 (only for these tasks).
 
-## Instalace
+## Installation
 
-Požadavky: PHP 8.3 s rozšířeními `curl`, `json`, `mbstring` a **`pdo_sqlite`** (fronta úloh je soubor SQLite
-v `AI_DATA_DIR`). Chybí-li `pdo_sqlite`: `sudo apt install php8.3-sqlite3` (Debian/Ubuntu), `sudo dnf install
-php-pdo` (Fedora/RHEL), jinde `extension=pdo_sqlite` v `php.ini`; `bin/ai-suggest check` to ohlásí.
+Requirements: PHP 8.3 with the extensions `curl`, `json`, `mbstring` and **`pdo_sqlite`** (the job queue is an SQLite
+file in `AI_DATA_DIR`). If `pdo_sqlite` is missing: `sudo apt install php8.3-sqlite3` (Debian/Ubuntu),
+`sudo dnf install php-pdo` (Fedora/RHEL), elsewhere `extension=pdo_sqlite` in `php.ini`; `bin/ai-suggest check` reports
+it.
 
 ```bash
 cd modules/ai-suggest
 composer install --no-dev
-cp .env.example .env        # vyplňte podle docs/administrace.md (AI modul)
-bin/ai-suggest check        # ověří konfiguraci, model, API Contexica a tajemství webhooku
+cp .env.example .env        # fill in according to docs/administration.md (AI module)
+bin/ai-suggest check        # verifies the configuration, the model, the Contexico API and the webhook secret
 ```
 
-Popis modulu pro Contexico je `manifest.json` — zkopírujte adresář s ním do `MODULES_PATH` (název adresáře
-`ai-suggest`) a modul aktivujte v Administrace → Moduly.
+The module description for Contexico is `manifest.json` — copy the directory with it to `MODULES_PATH` (directory name
+`ai-suggest`) and activate the module in Administration → Modules.
 
-Do `.env` stačí blok konfigurace z aktivace (`CONTEXICO_URL`, `CONTEXICO_TOKEN`, `CONTEXICO_WEBHOOK_SECRET`);
-konektory (API klíče), model a limity se zadávají v Administraci → Moduly → Nastavení (popsané v
-`manifest.json`: `setting_groups`, `settings`); Contexico je ukládá šifrovaně a klíč poskytne modulu jen na
-potvrzené adrese. Hodnota v `.env` má přednost a Administrace takové pole ukáže zamčené. Spotřebu tokenů modul
-hlásí do Contexica jen jako počty (oprávnění `usage:write`, záložka Spotřeba).
+The configuration block from the activation (`CONTEXICO_URL`, `CONTEXICO_TOKEN`, `CONTEXICO_WEBHOOK_SECRET`) is enough
+for `.env`; connectors (API keys), the model and the limits are entered in Administration → Modules → Settings
+(described in `manifest.json`: `setting_groups`, `settings`); Contexico stores them encrypted and provides a key to the
+module only at the confirmed address. A value in `.env` takes precedence and Administration shows such a field locked.
+The module reports token usage to Contexico only as counts (the permission `usage:write`, the Usage tab).
 
-Spuštění: `bin/ai-suggest serve` (webhooky, výchozí `127.0.0.1:9301`) a `bin/ai-suggest worker` (zpracování
-fronty) jako služby — vzory `deploy/ai-suggest-serve.service`, `deploy/ai-suggest-worker.service` (systemd)
-a `deploy/supervisor.conf`; služby vašeho uživatele (systemd --user) s cestami tohoto modulu připraví
-`bin/ai-suggest install-user-services` (nic nespouští, příkazy k zapnutí vypíše). Stav: `bin/ai-suggest status`; selhané úlohy znovu: `retry-failed`; úklid:
-`purge`. Podrobnosti v [`docs/administrace.md`](../../docs/administrace.md#provoz-ai-modulu).
+Running: `bin/ai-suggest serve` (webhooks, default `127.0.0.1:9301`) and `bin/ai-suggest worker` (queue processing) as
+services — examples `deploy/ai-suggest-serve.service`, `deploy/ai-suggest-worker.service` (systemd) and
+`deploy/supervisor.conf`; `bin/ai-suggest install-user-services` prepares services of your user (systemd --user) with
+the paths of this module (it starts nothing and prints the commands to enable them). Status: `bin/ai-suggest status`;
+failed jobs again: `retry-failed`; clean-up: `purge`. Details in
+[`docs/administration.md`](../../docs/administration.md#running-the-ai-module).
 
-Nebo je spouští a hlídá Contexico (Nastavení → Služby při startu, [příručka](../../docs/administrace.md#služby-při-startu)):
-do adresáře `SERVICES_PATH` Contexica (výchozí `storage/services`) uložte dva soubory, `cwd` = cesta k tomuto modulu.
+Or Contexico starts and supervises them (Settings → Services at startup,
+[manual](../../docs/administration.md#services-at-startup)): save two files to Contexico's `SERVICES_PATH` directory
+(default `storage/services`), `cwd` = the path to this module.
 
 `ai_suggest_serve.json`:
 
 ```json
-{"name": {"cs": "AI modul — příjem událostí", "en": "AI module — receiving events"}, "command": ["{php}", "bin/ai-suggest", "serve"], "cwd": "/cesta/k/modules/ai-suggest", "detect": "/ai-suggest\\/public\\/index\\.php|bin\\/ai-suggest\\x00serve/"}
+{"name": {"cs": "AI modul — příjem událostí", "en": "AI module — receiving events"}, "command": ["{php}", "bin/ai-suggest", "serve"], "cwd": "/path/to/modules/ai-suggest", "detect": "/ai-suggest\\/public\\/index\\.php|bin\\/ai-suggest\\x00serve/"}
 ```
 
 `ai_suggest_worker.json`:
 
 ```json
-{"name": {"cs": "AI modul — zpracování návrhů", "en": "AI module — processing suggestions"}, "command": ["{php}", "bin/ai-suggest", "worker"], "cwd": "/cesta/k/modules/ai-suggest"}
+{"name": {"cs": "AI modul — zpracování návrhů", "en": "AI module — processing suggestions"}, "command": ["{php}", "bin/ai-suggest", "worker"], "cwd": "/path/to/modules/ai-suggest"}
 ```
 
-## Vývoj
+## Development
 
 ```bash
 composer install
-composer quality            # lint, Pint, PHPStan level 8, testy s pokrytím ≥ 90 %, composer audit
-bin/ai-suggest eval         # vyhodnocení nastaveného modelu na sadě eval/fixtures (--json, --references FILE, --relations)
+composer quality            # lint, Pint, PHPStan level 8, tests with coverage ≥ 90%, composer audit
+bin/ai-suggest eval         # evaluation of the configured model on the set eval/fixtures (--json, --references FILE, --relations)
 ```
 
-Testy nikdy nevolají skutečné modely: poskytovatelé se testují proti místnímu zástupnému serveru a
-vyhodnocení s poskytovatelem `fake` (`AI_PROVIDER=fake`, jen s `AI_ENV=testing`). Sada `eval/fixtures` je
-uměle vytvořená (smyšlené firmy, čísla a osoby; IČO s neplatným kontrolním součtem), viz `eval/fixtures/catalog.json`
-a `expected.json` u každého dokumentu.
+Tests never call real models: providers are tested against a local stand-in server and the evaluation with the provider
+`fake` (`AI_PROVIDER=fake`, only with `AI_ENV=testing`). The set `eval/fixtures` is artificially created (fictitious
+companies, numbers and people; company IDs (IČO) with an invalid checksum), see `eval/fixtures/catalog.json` and the
+`expected.json` of each document.
 
-`bin/ai-suggest eval` používá stejnou délku textu jako worker (`Config::maxInputChars()`), okna jde porovnat proměnnou
-prostředí, např. `AI_MAX_INPUT_CHARS=12000 bin/ai-suggest eval`. U případu s úspěšným voláním vypíše v chybách
-chybějící a chybná pole (`<případ>: missing fields …`, `<případ>: wrong fields …`; jen klíče, bez hodnot a textu).
-Případy `104-smlouva-dlouha-hodnoty-uprostred` (česky) a `105-contract-long-values-in-middle` (anglicky) jsou smlouvy
-o ~30 000 znacích s cenou a platností uprostřed: s oknem 12 000 je model nevidí, s výchozím oknem pro Anthropic ano.
+`bin/ai-suggest eval` uses the same text length as the worker (`Config::maxInputChars()`); you can compare windows with
+an environment variable, e.g. `AI_MAX_INPUT_CHARS=12000 bin/ai-suggest eval`. For a case with a successful call, it
+lists the missing and wrong fields among the errors (`<case>: missing fields …`, `<case>: wrong fields …`; only the
+keys, without values and text). The cases `104-smlouva-dlouha-hodnoty-uprostred` (in Czech) and
+`105-contract-long-values-in-middle` (in English) are contracts of ~30,000 characters with the price and the validity in
+the middle: with a window of 12,000 the model does not see them, with the default window for Anthropic it does.

@@ -1,38 +1,45 @@
-# Licence — podklad k rozhodnutí
+# Licences — a basis for the decision
 
-Projekt je pod licencí **`AGPL-3.0-or-later`** (rozhodnutí uživatele 2026-10-17): plné znění v
-[`LICENSE`](../LICENSE), pole `license` v `composer.json`, zmínka v README.
+English · [Česky](licenses.cs.md)
 
-Tento dokument nehodnotí právní důsledky; jen shrnuje licence závislostí.
+The project is licensed under **`AGPL-3.0-or-later`** (decision of the project owner, 2026-10-17): the full text is in
+[`LICENSE`](../LICENSE), the `license` field in `composer.json`, a mention in the README.
 
-## Jak podklad obnovit
+This document does not assess legal consequences; it only summarises the licences of the dependencies.
+
+## How to refresh this overview
 
 ```
 bash scripts/licenses.sh
 ```
 
-Skript pracuje bez sítě (čte nainstalované balíčky Composeru a `package-lock.json`), přepíše
-[`THIRD-PARTY-LICENSES.md`](../THIRD-PARTY-LICENSES.md) (úplný seznam) a níže uvedený výpis.
+The script works offline (it reads the installed Composer packages and `package-lock.json`) and overwrites
+[`THIRD-PARTY-LICENSES.md`](../THIRD-PARTY-LICENSES.md) (the full list) and the extract below.
 
-- *runtime* = balíček je součástí běžící aplikace (Composer bez `--dev`; npm balíčky bez příznaku `dev`),
-- *development* = jen pro vývoj, testy a sestavení; do provozní instalace (`composer install --no-dev`) se nedostane.
-- U výrazu `A OR B` (nebo seznamu licencí v Composeru) stačí jedna z vyjmenovaných licencí.
+- *runtime* = the package is part of the running application (Composer without `--dev`; npm packages without the `dev`
+  flag),
+- *development* = only for development, tests and the build; it does not get into a production installation
+  (`composer install --no-dev`).
+- For an expression `A OR B` (or a list of licences in Composer), one of the listed licences is enough.
 
-Součástí distribuce (adresář `public/js`) je navíc `alpine-csp-3.17.6.min.js` z npm balíčku `@alpinejs/csp` (MIT); v přehledu je
-veden jako vývojová závislost, protože se do `public/js` jen kopíruje.
+The distribution (directory `public/js`) also contains `alpine-csp-3.17.6.min.js` from the npm package `@alpinejs/csp`
+(MIT); the overview lists it as a development dependency, because it is only copied to `public/js`.
 
-Ikony rozhraní (`public/icons/material.svg`, od verze 0.17) jsou **Material Icons** od Googlu, licence **Apache-2.0**
-(https://github.com/google/material-design-icons). Tvary 92 ikon (a kopie ikony `error` v `public/icons/error.svg` pro chybové hlášky) jsou beze změny převzaté z fontu
-`MaterialIcons-Regular` (verze z 8. 2. 2016; ikony `link`, `link_off` a `refresh` od verze 0.18, ikona `translate` od verze 0.21, ikona `corporate_fare`
-od verze 0.22, ikony `filter_list` a `auto_awesome` od verze 0.23, ikona `bookmark_add` od verze 0.26 a ikona `slideshow` od verze 0.27 z novější verze téhož fontu ve formátu woff2) do SVG spritu; autorství a licence jsou uvedené i v hlavičce spritu.
-Načítají se lokálně, bez CDN. V přehledu je vede `scripts/licenses.sh` jako přibalený soubor.
+The interface icons (`public/icons/material.svg`, since version 0.17) are **Material Icons** by Google, licence
+**Apache-2.0** (https://github.com/google/material-design-icons). The shapes of 92 icons (and a copy of the `error` icon in
+`public/icons/error.svg` for error messages) are taken unchanged from the font `MaterialIcons-Regular` (version of
+8 February 2016; the icons `link`, `link_off` and `refresh` since version 0.18, the icon `translate` since version 0.21,
+the icon `corporate_fare` since version 0.22, the icons `filter_list` and `auto_awesome` since version 0.23, the icon
+`bookmark_add` since version 0.26 and the icon `slideshow` since version 0.27 from a newer version of the same font in the
+woff2 format) into an SVG sprite; the authorship and the licence are also stated in the header of the sprite.
+They are loaded locally, without a CDN. In the overview, `scripts/licenses.sh` lists them as a bundled file.
 
-## Závislosti s jinou licencí než MIT / BSD / Apache-2.0 / ISC
+## Dependencies with a licence other than MIT / BSD / Apache-2.0 / ISC
 
 <!-- licenses:start -->
-Stav podle `scripts/licenses.sh`: 273 balíčků, z toho **24** s licencí jinou než MIT / BSD / Apache-2.0 / ISC (k posouzení uživatelem):
+State according to `scripts/licenses.sh`: 273 packages, **24** of them with a licence other than MIT / BSD / Apache-2.0 / ISC (to be assessed by the author):
 
-| Ekosystém | Balíček | Verze | Licence | Použití |
+| Ecosystem | Package | Version | Licence | Use |
 |---|---|---|---|---|
 | npm | `lightningcss` | 1.32.0 | MPL-2.0 | development |
 | npm | `lightningcss-android-arm64` | 1.32.0 | MPL-2.0 | development |

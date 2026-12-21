@@ -630,7 +630,7 @@ class DoctorTest extends TestCase
             'cs' => 'Schránky Microsoft 365 nepůjde připojit: adresa přesměrování http://dms.firma.test/inbox/import/microsoft nezačíná https (http jen na tomto počítači: localhost, 127.0.0.1, [::1]).',
             'en' => 'Microsoft 365 mailboxes cannot be connected: the redirect URI http://dms.firma.test/inbox/import/microsoft does not start with https (http is allowed only on this computer: localhost, 127.0.0.1, [::1]).',
             'advice' => 'Nastavte APP_URL na adresu https, na které uživatelé Contexico otevírají, a stejnou adresu přesměrování zapište do registrace aplikace v Microsoft Entra; postup popisuje příručka správce v kapitole Microsoft 365 a Exchange Online.',
-            'advice_en' => 'Set APP_URL to the https address users open Contexico at, and add the same redirect URI to the app registration in the Microsoft Entra admin center; the administrator manual (docs/administrace.md, chapter Microsoft 365 a Exchange Online) tells how.',
+            'advice_en' => 'Set APP_URL to the https address users open Contexico at, and add the same redirect URI to the app registration in the Microsoft Entra admin center; the administrator manual (docs/administration.md, chapter Microsoft 365 and Exchange Online) tells how.',
         ], $this->row('ms_redirect'));
 
         $this->app->instance(SystemProbe::class, $this->probe());

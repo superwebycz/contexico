@@ -37,7 +37,7 @@ final class ProviderFactory
             return FakeProvider::fromFile($this->config->string('AI_FAKE_FIXTURE'));
         }
         if ($model === '') {
-            throw new ConfigException('Set AI_MODEL (recommended models are listed in docs/administrace.md).');
+            throw new ConfigException('Set AI_MODEL (recommended models are listed in docs/administration.md).');
         }
         if (CurlTransport::origin($base) === null) {
             throw new ConfigException('Set AI_BASE_URL to the http(s) address of the model server.');

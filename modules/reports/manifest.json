@@ -5,7 +5,7 @@
   "name_en": "Reports",
   "version": "1.0.0-dev",
   "description": "Přehledy pro správce: neschválené faktury po splatnosti, založené doklady a kdo kolik schválil. Modul počítá ze souhrnných statistik (id, data, částky, počty), nevidí názvy, texty ani přílohy; stránku Reporty vidí jen správce. Dokumentace: docs/administrace.md.",
-  "description_en": "Reports for the administrator: unapproved overdue invoices, documents created and approvals by person. The module computes from summary statistics only (IDs, dates, amounts, counts) and never sees names, texts or attachments; only the administrator sees the Reports page. Docs: docs/administrace.md.",
+  "description_en": "Reports for the administrator: unapproved overdue invoices, documents created and approvals by person. The module computes from summary statistics only (IDs, dates, amounts, counts) and never sees names, texts or attachments; only the administrator sees the Reports page. Docs: docs/administration.md.",
   "author": "Contexico",
   "license": "AGPL-3.0-or-later",
   "requires": {

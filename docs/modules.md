@@ -1,50 +1,56 @@
-# Moduly pro Contexico — průvodce autorem modulu
+# Modules for Contexico — module author guide
 
-Modul je **samostatná služba mimo Contexico** (jiný proces, jiný stroj nebo jiný jazyk). Contexico jeho kód
-**nikdy nespouští ani nečte** — z adresáře modulu čte jen `manifest.json`. Modul s Contexicem mluví jen přes
-**externí API v1** (`/api/ext/v1`, specifikace [`docs/api/ext-v1.yaml`](api/ext-v1.yaml)) a dostává
-**podepsané webhooky** o událostech. Skutečný modul postavený tímto způsobem je volitelný AI modul ([`administrace.md`](administrace.md#ai-modul)).
-Postup pro správce (zapnutí, aktivace, nastavení, spotřeba) je v [Příručce správce](administrace.md#moduly).
+English · [Česky](modules.cs.md)
 
-## Životní cyklus
+A module is a **separate service outside Contexico** (another process, another machine or another language). Contexico
+**never runs or reads** its code — from the directory of the module it reads only `manifest.json`. The module talks to
+Contexico only through the **external API v1** (`/api/ext/v1`, specification [`docs/api/ext-v1.yaml`](api/ext-v1.yaml))
+and receives **signed webhooks** about events. A real module built this way is the optional AI module
+([`administration.md`](administration.md#ai-module)).
+The steps for administrators (switching on, activation, settings, usage) are in the
+[Administrator manual](administration.md#modules).
 
-1. **Skenování** — správce zkopíruje adresář modulu do `MODULES_PATH`; Contexico ho najde při plánovaném
-   skenování (každých 5 minut) nebo po „Obnovit seznam“ v Administrace → Moduly. Platný popis = stav
-   *Neaktivní*, neplatný = *Neplatný* s kódem důvodu.
-2. **Aktivace** — správce v dialogu vidí požadované scopes (s úrovní rizika) a události; po potvrzení se
-   **jednou** zobrazí token (`ctx_…`) a podpisové tajemství (`whsec_…`). Zkopírujte je do konfigurace modulu;
-   Contexico z tokenu ukládá jen otisk SHA-256 a tajemství šifrovaně. Adresu webhooku a tajemství dostane jen modul,
-   který odebírá události **nebo** nabízí schopnost (od 0.20.0 i bez událostí); bez obojího se `webhook_url`
-   nepoužije a tajemství nevznikne. Modul jen se schopnostmi (bez událostí) aktivovaný jádrem před 0.20.0 dostane
-   adresu a tajemství až po změně svého `manifest.json` a jejím schválení, nebo po deaktivaci a nové aktivaci.
-3. **Změny popisu** — menší požadavky (méně scopes/událostí) se zúží automaticky; nové scopes, nové události
-   nebo jiná `webhook_url` převedou modul do stavu *Vyžaduje schválení* — do potvrzení platí původní
-   schválení a token se nemění. Změna verze, textů nebo `homepage` nic nemění.
-4. **Zmizelý adresář** — aktivní modul přejde do stavu *Chybí* a **dál funguje** (služba běží jinde);
-   neaktivní modul se ze seznamu odstraní.
-5. **Deaktivace** — token přestane platit, čekající doručení se zruší, tajemství a návrhy modulu se smažou.
-   Historie (audit, doklady založené modulem) zůstává. **Obnovení tokenu** vydá nový token i tajemství a starý
-   token přestane platit okamžitě.
+## Life cycle
 
-## Adresář a popis modulu
+1. **Scanning** — the administrator copies the directory of the module to `MODULES_PATH`; Contexico finds it in the
+   scheduled scan (every 5 minutes) or after “Refresh list” in Administration → Modules. A valid description = the
+   status *Inactive*, an invalid one = *Invalid* with the code of the reason.
+2. **Activation** — in the dialog, the administrator sees the requested scopes (with the level of risk) and events;
+   after confirmation the token (`ctx_…`) and the signing secret (`whsec_…`) are shown **once**. Copy them to the
+   configuration of the module; Contexico stores only a SHA-256 hash of the token, and the secret encrypted. A webhook
+   address and a secret are given only to a module that subscribes to events **or** offers a capability (since 0.20.0
+   also without events); with neither, `webhook_url` is not used and no secret is created. A module with capabilities
+   only (without events) that was activated by a core before 0.20.0 gets an address and a secret only after its
+   `manifest.json` changes and the change is approved, or after deactivation and a new activation.
+3. **Changes of the description** — smaller requirements (fewer scopes/events) are narrowed automatically; new scopes,
+   new events or a different `webhook_url` move the module to the status *Needs approval* — until this is confirmed, the
+   original approval applies and the token does not change. A change of the version, the texts or `homepage` changes
+   nothing.
+4. **A directory that disappeared** — an active module moves to the status *Missing* and **keeps working** (the service
+   runs elsewhere); an inactive module is removed from the list.
+5. **Deactivation** — the token stops working, pending deliveries are cancelled, the secrets and the suggestions of the
+   module are deleted. The history (the audit, documents created by the module) stays. **Renewing the token** issues a
+   new token and a new secret, and the old token stops working immediately.
+
+## Directory and module description
 
 ```
 <MODULES_PATH>/<id>/manifest.json
 ```
 
-Název adresáře se musí rovnat `id`. Symbolické odkazy se nenásledují.
+The name of the directory must equal `id`. Symbolic links are not followed.
 
 ```json
 {
   "manifest_version": 1,
-  "id": "navrhy-demo",
+  "id": "suggestions-demo",
   "name": "Ukázkový návrh zatřídění",
   "name_en": "Demo classification suggestions",
   "version": "1.0.0",
   "description": "Čte text příchozí položky a navrhuje typ dokumentu.",
   "description_en": "Reads the text of an incoming item and suggests a document type.",
-  "author": "Jméno autora",
-  "homepage": "https://example.org/navrhy-demo",
+  "author": "Name of the author",
+  "homepage": "https://example.org/suggestions-demo",
   "license": "MIT",
   "requires": { "contexico": ">=0.9.0" },
   "scopes": ["inbox:read", "inbox:text", "inbox:suggest", "catalog:read"],
@@ -53,78 +59,81 @@ Název adresáře se musí rovnat `id`. Symbolické odkazy se nenásledují.
 }
 ```
 
-| Pole | Povinné | Pravidlo | Kód chyby |
+| Field | Required | Rule | Error code |
 |---|---|---|---|
-| `manifest_version` | ano | `1` | `unsupported_manifest_version` |
-| `id` | ano | `^[a-z][a-z0-9-]{2,39}$`, shodné s adresářem | `invalid_id`, `id_mismatch` |
-| `name` | ano | 1–80 znaků | `invalid_name` |
-| `name_en` | ne | (od 0.21.0) anglický název, 1–80 znaků | `invalid_name` |
-| `version` | ano | `X.Y.Z`, volitelně s označením předběžné verze (`1.0.0-dev`, `2.1.0-rc.1`) | `invalid_version` |
-| `author` | ano | 1–80 znaků | `invalid_author` |
-| `description` | ne | do 500 znaků | `invalid_description` |
-| `description_en` | ne | (od 0.21.0) anglický popis, do 500 znaků | `invalid_description` |
-| `license` | ne | do 40 znaků | `invalid_license` |
-| `homepage` | ne | jen `http`/`https` | `invalid_homepage` |
-| `requires.contexico` | ne | `>=X.Y.Z` | `invalid_requires`, `incompatible_version` |
-| `scopes` | ne | podmnožina katalogu | `unknown_scope` |
-| `events` | ne | podmnožina katalogu, s odpovídajícím čtecím scope | `unknown_event`, `event_without_scope` |
-| `webhook_url` | při událostech nebo schopnostech (od 0.20.0) | `http`/`https`, bez jména a hesla, do 500 znaků | `webhook_required`, `invalid_webhook_url` |
-| `capabilities` | ne | (od 0.19.0) seznam položek `{key, setting}`: `key` ze [katalogu schopností](#schopnosti-modulu-od-0190), `setting` = klíč pole nastavení typu `boolean`, které schopnost zapíná (bez něj vždy zapnutá); známá schopnost nejvýše jednou | `invalid_capabilities` (není seznam; známá schopnost dvakrát nebo s jiným přepínačem než polem `boolean`) |
+| `manifest_version` | yes | `1` | `unsupported_manifest_version` |
+| `id` | yes | `^[a-z][a-z0-9-]{2,39}$`, the same as the directory | `invalid_id`, `id_mismatch` |
+| `name` | yes | 1–80 characters | `invalid_name` |
+| `name_en` | no | (since 0.21.0) the English name, 1–80 characters | `invalid_name` |
+| `version` | yes | `X.Y.Z`, optionally with a pre-release label (`1.0.0-dev`, `2.1.0-rc.1`) | `invalid_version` |
+| `author` | yes | 1–80 characters | `invalid_author` |
+| `description` | no | up to 500 characters | `invalid_description` |
+| `description_en` | no | (since 0.21.0) the English description, up to 500 characters | `invalid_description` |
+| `license` | no | up to 40 characters | `invalid_license` |
+| `homepage` | no | only `http`/`https` | `invalid_homepage` |
+| `requires.contexico` | no | `>=X.Y.Z` | `invalid_requires`, `incompatible_version` |
+| `scopes` | no | a subset of the catalogue | `unknown_scope` |
+| `events` | no | a subset of the catalogue, with the matching read scope | `unknown_event`, `event_without_scope` |
+| `webhook_url` | with events or capabilities (since 0.20.0) | `http`/`https`, without a user name and password, up to 500 characters | `webhook_required`, `invalid_webhook_url` |
+| `capabilities` | no | (since 0.19.0) a list of entries `{key, setting}`: `key` from the [catalogue of capabilities](#module-capabilities-since-0190), `setting` = the key of a settings field of the type `boolean` that switches the capability on (without it, always on); a known capability at most once | `invalid_capabilities` (not a list; a known capability twice or with a switch other than a `boolean` field) |
 
-Další kódy: `too_large` (nad `MODULES_MANIFEST_MAX_BYTES`), `not_utf8`, `invalid_json`, `invalid_lists` (`scopes`/`events` nejsou seznamy), `manifest_missing`, `manifest_unreadable`,
-`manifest_is_link`. **Neznámá pole** se ignorují a zobrazí jako varování (kompatibilita do budoucna); stejně
-**neznámá schopnost** nebo nečitelná položka `capabilities` (`unknown_capability:<key>`, nečitelný klíč jako `?`, nejvýše
-10 varování) se vynechá bez ohledu na svůj `setting` — starší jádro ignoruje celé pole `capabilities`. Popis uložený
-starším jádrem (bez novějších klíčů) jádro při dalším skenování načte znovu, i když se soubor nezměnil.
+Other codes: `too_large` (over `MODULES_MANIFEST_MAX_BYTES`), `not_utf8`, `invalid_json`, `invalid_lists`
+(`scopes`/`events` are not lists), `manifest_missing`, `manifest_unreadable`, `manifest_is_link`. **Unknown fields** are
+ignored and shown as a warning (forward compatibility); in the same way an **unknown capability** or an
+unreadable entry of `capabilities` (`unknown_capability:<key>`, an unreadable key as `?`, at most 10 warnings) is left
+out regardless of its `setting` — an older core ignores the whole field `capabilities`. A description stored by an older
+core (without the newer keys) is read again by the core at the next scan, even if the file has not changed.
 
-**Texty v jazyce uživatele (od 0.21.0).** Rozhraní Contexica je česky nebo anglicky podle volby uživatele. Uživateli
-s angličtinou jádro ukáže `name_en` a `description_en` modulu a v nastavení `label_en` karet a polí, `help_en` polí
-a `description_en` karet, pokud jsou vyplněné; jinak, a v každém dalším jazyce, základní `name`, `description`,
-`label` a `help`. Platí to všude, kde jádro modul jmenuje (Moduly, aktivační dialog, Nastavení, Stav systému,
-Reporty, Propojení, Příchozí, Související doklady, historie a audit). Nové jsou `name_en`, `description_en`
-a `description_en` karty; `label_en` a `help_en` jádro přijímá od 0.12.0, ukazuje je ale až od 0.21.0. Texty se
-vypisují jen jako prostý text se stejnými limity. Volby `{value, label}` mají jen jeden jazyk. Starší jádro
-`name_en` a `description_en` ignoruje s varováním `unknown_field:…`, proto důležité upozornění (např. že text dokladů
-odchází poskytovateli) patří i do základního `description`. Kopie názvu u tokenu modulu (`api_clients.name`) se
-nepřekládá.
+**Texts in the language of the user (since 0.21.0).** The interface of Contexico is in Czech or English according to the
+user's choice. To a user with English, the core shows the module's `name_en` and `description_en` and, in the settings,
+`label_en` of cards and fields, `help_en` of fields and `description_en` of cards, if they are filled in; otherwise, and
+in every other language, the basic `name`, `description`, `label` and `help`. This applies everywhere the core names the
+module (Modules, the activation dialog, Settings, System status, Reports, Linking, the Inbox, Related documents, the
+history and the audit). The new ones are `name_en`, `description_en` and `description_en` of a card; the core has accepted
+`label_en` and `help_en` since 0.12.0 but shows them only since 0.21.0. The texts are printed only as plain text, with
+the same limits. Options `{value, label}` have only one language. An older core ignores `name_en` and `description_en`
+with the warning `unknown_field:…`, so an important notice (for example that the text of documents leaves for the
+provider) belongs in the basic `description` too. The copy of the name at the token of the module (`api_clients.name`)
+is not translated.
 
-## Katalog scopes
+## Catalogue of scopes
 
-| Scope | Co dovoluje | Riziko |
+| Scope | What it allows | Risk |
 |---|---|---|
-| `catalog:read` | číst typy dokumentů (včetně polí) a oddělení | nízké |
-| `documents:read` | číst doklady (metadata, stav, seznam příloh) | vysoké |
-| `files:read` | stahovat přílohy dokladů | vysoké |
-| `search:read` | fulltextové hledání v celém systému | vysoké |
-| `approvals:read` | číst průběh schvalování dokladu (bez komentářů) | střední |
-| `inbox:read` | číst seznam a stav příchozích položek (bez obsahu) | střední |
-| `inbox:text` | číst extrahovaný text příchozí položky (od 0.27.0 i text dokumentů DOCX, XLSX, PPTX, ODT, ODS a ODP; od 0.34.0 jen položky, které modul podle svých vyplněných polí `exclude_departments` / `exclude_types` dostat smí, jinak 403 `item_excluded` / `item_unclassified`, viz [Nastavení modulu v Administraci](#nastavení-modulu-v-administraci-od-0120)) | vysoké |
-| `inbox:suggest` | dodávat návrhy zatřídění k příchozím položkám (volitelně s kódy vynechaných hodnot `dropped`, od 0.13.0, a se shrnutím dokladu `summary`, od 0.15.0, s čísly jiných dokladů `references`, od 0.18.0, a se zmínkami o dokladech bez čísla `relations`, od 0.19.0) | střední |
-| `documents:create` | zakládat koncepty dokladů jménem aktivního uživatele | vysoké |
-| `documents:update` | upravovat koncepty, které modul sám založil | vysoké |
-| `files:write` | nahrávat přílohy ke konceptům, které modul sám založil | vysoké |
-| `usage:write` | hlásit vlastní spotřebu tokenů po dnech a modelech (jen počty; `PUT /usage`) | nízké |
-| `stats:read` | (od 0.20.0) souhrnné počty a doby za celý systém (`GET /stats/documents`, `/stats/decisions`, `/stats/dated-documents`): id dokladů a uživatelů, data a částky z polí, která modul vyžádá; bez názvů, textů a příloh | střední |
+| `catalog:read` | read document types (including fields) and departments | low |
+| `documents:read` | read documents (metadata, status, list of attachments) | high |
+| `files:read` | download the attachments of documents | high |
+| `search:read` | full-text search in the whole system | high |
+| `approvals:read` | read the approval progress of a document (without comments) | medium |
+| `inbox:read` | read the list and status of Inbox items (without content) | medium |
+| `inbox:text` | read the extracted text of an Inbox item (since 0.27.0 also the text of DOCX, XLSX, PPTX, ODT, ODS and ODP documents; since 0.34.0 only items that the module may get according to its filled-in fields `exclude_departments` / `exclude_types`, otherwise 403 `item_excluded` / `item_unclassified`, see [Module settings in Administration](#module-settings-in-administration-since-0120)) | high |
+| `inbox:suggest` | deliver classification suggestions for Inbox items (optionally with the codes of left-out values `dropped`, since 0.13.0, and with a document summary `summary`, since 0.15.0, with numbers of other documents `references`, since 0.18.0, and with mentions of documents without a number `relations`, since 0.19.0) | medium |
+| `documents:create` | create draft documents on behalf of an active user | high |
+| `documents:update` | edit drafts that the module itself created | high |
+| `files:write` | upload attachments to drafts that the module itself created | high |
+| `usage:write` | report its own token usage by day and model (counts only; `PUT /usage`) | low |
+| `stats:read` | (since 0.20.0) summary counts and durations for the whole system (`GET /stats/documents`, `/stats/decisions`, `/stats/dated-documents`): IDs of documents and users, dates and amounts from the fields that the module requests; without names, texts and attachments | medium |
 
-**Modul není uživatel:** se čtecím scope vidí data **v celém systému** (proto vysoké riziko). Role uživatelů se na externí API neuplatňují. Přes externí API
-**nikdy** nelze odeslat ke schválení, schválit, zamítnout, měnit workflow, uživatele, nastavení ani audit.
+**A module is not a user:** with a read scope it sees data **in the whole system** (hence the high risk). The roles of
+users do not apply to the external API. Through the external API it is **never** possible to submit for approval,
+approve, reject, or change workflows, users, settings or the audit.
 
-## Katalog událostí
+## Catalogue of events
 
-| Událost | Kdy | `data` | Potřebný scope |
+| Event | When | `data` | Required scope |
 |---|---|---|---|
-| `document.created` | vznikl doklad | `document_id` | `documents:read` |
-| `document.updated` | doklad byl upraven | `document_id` | `documents:read` |
-| `document.submitted` | doklad odeslán ke schválení | `document_id`, `round` | `documents:read` |
-| `document.approved` | doklad schválen | `document_id`, `round` | `documents:read` |
-| `document.rejected` | doklad zamítnut | `document_id`, `round` | `documents:read` |
-| `file.attached` | k dokladu přibyla příloha | `document_id`, `file_id` | `documents:read` |
-| `file.text_extracted` | dokončena extrakce textu přílohy | `document_id`, `file_id` | `documents:read` |
-| `inbox.item_imported` | příchozí položka převzata | `inbox_item_id` | `inbox:read` |
-| `inbox.item_text_ready` | text příchozí položky hotový | `inbox_item_id` | `inbox:read` |
-| `inbox.item_converted` | příchozí položka zatříděna do dokladu | `inbox_item_id`, `document_id` | `inbox:read` |
+| `document.created` | a document was created | `document_id` | `documents:read` |
+| `document.updated` | a document was edited | `document_id` | `documents:read` |
+| `document.submitted` | a document was submitted for approval | `document_id`, `round` | `documents:read` |
+| `document.approved` | a document was approved | `document_id`, `round` | `documents:read` |
+| `document.rejected` | a document was rejected | `document_id`, `round` | `documents:read` |
+| `file.attached` | an attachment was added to a document | `document_id`, `file_id` | `documents:read` |
+| `file.text_extracted` | the text extraction of an attachment finished | `document_id`, `file_id` | `documents:read` |
+| `inbox.item_imported` | an Inbox item was imported | `inbox_item_id` | `inbox:read` |
+| `inbox.item_text_ready` | the text of an Inbox item is ready | `inbox_item_id` | `inbox:read` |
+| `inbox.item_converted` | an Inbox item was filed as a document | `inbox_item_id`, `document_id` | `inbox:read` |
 
-Tvar (jen identifikátory, nikdy jména ani hodnoty; tělo do 4 KB):
+The form (identifiers only, never names or values; body up to 4 KB):
 
 ```json
 {
@@ -137,44 +146,50 @@ Tvar (jen identifikátory, nikdy jména ani hodnoty; tělo do 4 KB):
 }
 ```
 
-Detail si modul dotáhne přes externí API („oznámení + dotažení“). Událost, kterou vyvolal sám modul (např.
-založil doklad), **se mu nedoručuje**; ostatním modulům ano.
+The module fetches the details through the external API (“notification + fetch”). An event that the module itself caused
+(for example, it created a document) **is not delivered to it**; it is delivered to the other modules.
 
-**Hromadné změny (od jádra 0.31.0):** uživatel může v seznamu Dokumenty změnit jedním krokem oddělení nebo hodnotu
-jednoho pole až u stovek dokladů (výchozí limit 500, nejvýš 1 000). Jádro pak pošle **jednu událost `document.updated`
-za každý změněný doklad**, stejně jako při uložení v detailu (tělo jen `document_id`); vrácení hromadné změny také.
-Změna 500 dokladů tedy znamená 500 událostí během desítek sekund až minut. Změna a vrácení obchodního partnera webhook neposílá (stejně
-jako v detailu). Nová událost ani `batch_id` nepřibyly; že změna byla hromadná, modul z webhooku ani z externího API
-nepozná.
+**Bulk changes (since core 0.31.0):** in the Documents list, a user can change the department or the value of one field
+for up to hundreds of documents in one step (default limit 500, at most 1,000). The core then sends **one
+`document.updated` event for every changed document**, just as when a document is saved in the detail (the body holds
+only `document_id`); so does undoing a bulk change. A change of 500 documents therefore means 500 events within tens of
+seconds to minutes. Changing the business partner, and undoing that change, sends no webhook (just as in the detail).
+Neither a new event nor a `batch_id` was added; a module cannot tell from the webhook or from the external API that a
+change was a bulk one.
 
-- **Doručování po 50:** jeden běh doručování (úloha fronty lehkých úloh po události a plánovač každou minutu) pošle
-  nejvýš 50 splatných doručení (`WebhookDispatcher::BATCH`). S přijímačem, který odpovídá hned, se při měření na
-  vývojovém stroji doručilo všech 500 událostí už během hromadné změny (po 50 v jedné úloze na každou část změny).
-- **Odpovídejte hned** (2xx a práci udělejte až potom). Doručení čeká na odpověď až `MODULES_WEBHOOK_TIMEOUT_SECONDS`
-  (výchozí 10 s), takže pomalý přijímač drží úlohu doručování: 50 doručení po 10 s by trvalo přes 8 minut, worker
-  fronty lehkých úloh ji ale po 330 s (`--timeout=330`) ukončí. Po tu dobu čekají ostatní lehké úlohy jádra i části
-  hromadné změny (změřeno: změna oddělení 500 dokladů trvala s přijímačem odpovídajícím po 10 s asi 6 minut místo
-  35 s). Zámek doručování (`Cache::lock` na 600 s od začátku běhu) po ukončené úloze zůstane držený, takže se do jeho
-  vypršení nedoručuje nic. Přijímač, který odpovídá déle než časový limit, má každé doručení neúspěšné a opakované
-  později.
-- **Události mohou přijít se zpožděním:** změna hodnoty pole zařadí u dokladů, kterých se Propojení týká, přepočet
-  Propojení (u dokladů s velkými texty OCR 1–2 s na doklad) a úlohy doručování se řadí za ně; lehké úlohy pak mohou čekat
-  desítky sekund. Plánovač doručuje nezávisle na frontě každou minutu.
-- Modul, který si po události dotahuje detail přes externí API, pošle stovky požadavků; platí běžný limit
-  `EXT_API_PER_MINUTE` na klienta (429). Buďte idempotentní podle `id` události (doručení alespoň jednou).
+- **Delivery in batches of 50:** one delivery run (a job of the queue of light jobs after an event, and the scheduler
+  every minute) sends at most 50 due deliveries (`WebhookDispatcher::BATCH`). With a receiver that answers at once, a
+  measurement on the development machine delivered all 500 events while the bulk change was still running (50 in one job
+  for each part of the change).
+- **Answer at once** (2xx, and do the work only afterwards). A delivery waits for the answer for up to
+  `MODULES_WEBHOOK_TIMEOUT_SECONDS` (default 10 s), so a slow receiver holds the delivery job: 50 deliveries of 10 s each
+  would take over 8 minutes, but the worker of the queue of light jobs ends the job after 330 s (`--timeout=330`).
+  During that time the other light jobs of the core wait, including the parts of the bulk change (measured: changing the
+  department of 500 documents took about 6 minutes with a receiver answering after 10 s, instead of 35 s). The delivery
+  lock (`Cache::lock` for 600 s from the start of the run) stays held after a job that was ended, so nothing is delivered
+  until it expires. For a receiver that takes longer to answer than the time limit, every delivery fails and is repeated
+  later.
+- **Events can arrive with a delay:** for documents that Linking concerns, a change of a field value queues a
+  recomputation of Linking (1–2 s per document for documents with large OCR texts), and the delivery jobs queue behind
+  it; light jobs can then wait for tens of seconds. The scheduler delivers every minute, independently of the queue.
+- A module that fetches the details through the external API after an event sends hundreds of requests; the usual limit
+  `EXT_API_PER_MINUTE` per client applies (429). Be idempotent by the `id` of the event (at-least-once delivery).
 
-## Doručení a ověření podpisu
+## Delivery and signature verification
 
-`POST` na `webhook_url` s hlavičkami `Content-Type: application/json`, `User-Agent: Contexico-Webhook/<verze>`,
-`X-Contexico-Event`, `X-Contexico-Delivery` a `X-Contexico-Signature: t=<unix čas>,v1=<hex HMAC-SHA256>`.
-Podpis je HMAC-SHA256 řetězce `<t>.<tělo>` s tajemstvím modulu. Ověřte podpis a že `t` není starší než 5 minut.
+A `POST` to `webhook_url` with the headers `Content-Type: application/json`, `User-Agent: Contexico-Webhook/<version>`,
+`X-Contexico-Event`, `X-Contexico-Delivery` and `X-Contexico-Signature: t=<unix time>,v1=<hex HMAC-SHA256>`.
+The signature is the HMAC-SHA256 of the string `<t>.<body>` with the secret of the module. Verify the signature and that
+`t` is not older than 5 minutes.
 
-- **Alespoň jednou, bez záruky pořadí** — buďte idempotentní podle `id` události.
-- Úspěch = odpověď 2xx do `MODULES_WEBHOOK_TIMEOUT_SECONDS`; jinak opakování podle
-  `MODULES_WEBHOOK_BACKOFF_SECONDS`, po vyčerpání stav *Selhalo* (vidí správce v auditu).
-- Přesměrování se nenásledují a tělo odpovědi se nezpracovává; odpověď s tělem nad 64 KB přeruší přenos a doručení se počítá jako neúspěšné (`response_too_large`, zkusí se znovu).
+- **At least once, with no guarantee of order** — be idempotent by the `id` of the event.
+- Success = a 2xx answer within `MODULES_WEBHOOK_TIMEOUT_SECONDS`; otherwise the delivery is repeated according to
+  `MODULES_WEBHOOK_BACKOFF_SECONDS`, and once the attempts are used up its status is *Failed* (the administrator sees it
+  in the audit).
+- Redirects are not followed and the body of the answer is not processed; an answer with a body over 64 KB aborts the
+  transfer and the delivery counts as failed (`response_too_large`, it is tried again).
 
-**Testovací vektor:** tajemství `whsec_test`, čas `1700000000`, tělo `{"id":"evt_1"}` →
+**Test vector:** secret `whsec_test`, time `1700000000`, body `{"id":"evt_1"}` →
 `t=1700000000,v1=c89214b5b5da833daed6f0b8c5bb6bd58cea9022bd80ccc78230f3942d632925`.
 
 PHP:
@@ -202,452 +217,503 @@ ok = bool(m) and abs(time.time() - int(m[1])) <= 300 and hmac.compare_digest(
     hmac.new(secret.encode(), f"{m[1]}.{body}".encode(), hashlib.sha256).hexdigest(), m[2])
 ```
 
-## Bezpečnost
+## Security
 
-- Token posílejte jen v `Authorization: Bearer ctx_…` a jen na `/api/ext/v1`. Token uživatele tam neplatí a
-  token modulu neplatí na vnitřním API.
-- **SSRF:** Contexico při každém doručení přeloží adresu webhooku a odmítne cíle v privátních sítích,
-  loopback, link-local, multicast i číselné a IPv4-v-IPv6 zápisy (`blocked_address`); spojení se připne na
-  prověřenou adresu. Moduly na stejném stroji nebo v lokální síti vyžadují vědomé zapnutí
+- Send the token only in `Authorization: Bearer ctx_…` and only to `/api/ext/v1`. A user's token is not valid there, and
+  a module token is not valid on the internal API.
+- **SSRF:** on every delivery, Contexico resolves the webhook address and refuses targets in private networks, loopback,
+  link-local, multicast, and also numeric and IPv4-in-IPv6 notations (`blocked_address`); the connection is pinned to
+  the verified address. Modules on the same machine or in the local network require deliberately switching on
   `MODULES_ALLOW_PRIVATE_NETWORK=true`.
-- Externí API má limit `EXT_API_PER_MINUTE` na klienta; chyby mají tvar `{"error": {"code", "message"}}`
-  (422 `validation_failed` navíc `fields`; od jádra 0.29.0 i 410 `file_missing` u stažení a 503 `storage_unavailable`
-  při výpadku úložiště souborů na každé trase, viz konec dokumentu). Souhrnné dotazy `/stats/*` mají vlastní pevný limit 60 za minutu na
-  token (`throttle:ext-stats`, po obnovení tokenu se počítá znovu); při překročení 429 s `Retry-After`.
+- The external API has the limit `EXT_API_PER_MINUTE` per client; errors have the form
+  `{"error": {"code", "message"}}` (422 `validation_failed` also `fields`; since core 0.29.0 also 410 `file_missing` for
+  downloads and 503 `storage_unavailable` on every route when the file storage fails, see the end of the document). The
+  summary requests `/stats/*` have their own fixed limit of 60 per minute per token (`throttle:ext-stats`; after the
+  token is renewed, the count starts again); above it, 429 with `Retry-After`.
 
-## Příklad: aktivace AI modulu
+## Example: activating the AI module
 
-1. Zkopírujte adresář `modules/ai-suggest` (s `manifest.json`) do `MODULES_PATH` a v Administraci → Moduly
-   klikněte na „Obnovit“; modul se objeví jako Neaktivní. V detailu je upozornění, že čte text dokumentů
-   a posílá ho zvolenému modelu, a čtyři oprávnění (`catalog:read`, `inbox:read`, `inbox:text`, `inbox:suggest`).
-2. „Aktivovat“ — Contexico jednou ukáže token klienta API a tajemství webhooku a celý **blok konfigurace**
-   ke zkopírování.
-3. Blok vložte do `.env` modulu; adresa v `webhook_url` musí odpovídat `bin/ai-suggest serve`. Modul na
-   stejném stroji potřebuje `MODULES_ALLOW_PRIVATE_NETWORK=true`. Spusťte `serve` a `worker` (vzory služeb
-   v `modules/ai-suggest/deploy/`).
-4. **Nastavení** u modulu: v kartě konektoru vložte API klíč (nebo adresu lokálního serveru) → Uložit změny
-   → „Připojeno“; vyberte konektor a model (Načíst), Uložit nastavení, Ověřit nastavení.
-5. Vložte zkušební soubor do adresáře příchozích a zkontrolujte „Navrženo modulem …“ v Příchozí.
+1. Copy the directory `modules/ai-suggest` (with `manifest.json`) to `MODULES_PATH` and click “Refresh list” in
+   Administration → Modules; the module appears as Inactive. The detail holds a notice that it reads the text of
+   documents and sends it to the chosen model, and five permissions (`catalog:read`, `inbox:read`, `inbox:text`,
+   `inbox:suggest`, `usage:write`).
+2. “Activate” — Contexico shows once the token of the API client, the webhook secret and the whole **configuration
+   block** to copy.
+3. Paste the block into the `.env` of the module; the address in `webhook_url` must match `bin/ai-suggest serve`. A
+   module on the same machine needs `MODULES_ALLOW_PRIVATE_NETWORK=true`. Start `serve` and `worker` (examples of
+   services in `modules/ai-suggest/deploy/`).
+4. **Settings** at the module: enter the API key (or the address of the local server) in the connector card → Save
+   changes → “Connected”; choose the connector and the model (Load), Save settings, Check settings.
+5. Put a test file into the watched folder of the Inbox and check “Suggested by module …” in the Inbox.
 
-## Nastavení modulu v Administraci (od 0.12.0)
+## Module settings in Administration (since 0.12.0)
 
-Modul si pole nastavení nese sám v manifestu; Contexico z nich vykreslí formulář **Nastavení** a hodnoty uloží
-**šifrovaně** u modulu. Každý modul má vlastní nastavení (žádné společné místo pro všechny moduly).
+A module carries its settings fields itself in the manifest; Contexico renders the **Settings** form from them and
+stores the values **encrypted** at the module. Every module has its own settings (there is no common place for all
+modules).
 
-- `setting_groups` (nepovinné, nejvýše 10): karty `{key, label, label_en, description, description_en, icon,
-  connection}` (`description` i `description_en` do 300 znaků);
-  `icon` je `cloud`, `server`, `key` nebo `sparkles`; `connection: true` = **karta konektoru** se štítkem
-  Připojeno / Nepřipojeno / Chyba a vlastním tlačítkem Uložit změny (ukládá jen pole karty).
-- `settings` (nepovinné, nejvýše 30 polí): `{key, label, label_en, type, required, default, min, max, help,
+- `setting_groups` (optional, at most 10): cards `{key, label, label_en, description, description_en, icon,
+  connection}` (`description` and `description_en` up to 300 characters each);
+  `icon` is `cloud`, `server`, `key` or `sparkles`; `connection: true` = a **connector card** with the label Connected /
+  Not connected / Error and its own Save changes button (it saves only the fields of the card).
+- `settings` (optional, at most 30 fields): `{key, label, label_en, type, required, default, min, max, help,
   help_en, options, options_from_module, show_if, group}`; `type` = `text`, `secret`, `url`, `number`, `boolean`,
-  `select`; `secret` nemá výchozí hodnotu a po uložení se nikdy nevrací (jen `is_set`); `options` = pevné
-  volby `{value, label}`, `options_from_module: true` = volby dodá modul; `show_if: {key, equals}`;
-  `group` = klíč karty.
-- **Meze čísla (od 0.33.0):** pole `number` smí mít nepovinné celé `min` a `max` (nejvýše ±999 999 999 999,
-  `min` ≤ `max`, `default` uvnitř mezí; jinak `settings_invalid_range`); u jiných typů se klíče ignorují. Uložení
-  odmítne hodnotu mimo meze s hláškou u pole „Zadejte celé číslo od … do …“ (čísla podle jazyka správce; chybí-li
-  jedna mez, hláška uvede ±999 999 999 999); prázdné pole je platné. Hodnota, která se při uložení nemění (např.
-  starší uložená hodnota mimo meze), projde, aby nezablokovala uložení ostatních polí — **modul proto hodnotu do
-  mezí přitáhne sám** (stejně jako hodnotu ze svého `.env`); starší jádro klíče nezná a ignoruje je. Zamčené pole
-  s odeslanou hodnotou mimo meze se ohlásí jako `ignored`. Formulář dostane atributy `min` a `max` (jen nápověda
-  prohlížeče, rozhoduje server).
-- Kódy chyb popisu: `settings_invalid`, `settings_too_many`, `settings_invalid_key`, `settings_duplicate_key`,
-  `settings_unknown_type`, `settings_invalid_text`, `settings_invalid_options`, `settings_invalid_default`,
-  `settings_invalid_range`, `settings_invalid_show_if`, `settings_invalid_groups`, `settings_unknown_group`. Změna
-  polí nastavení (i nové nebo změněné `min` a `max`) nevyžaduje nové schválení modulu.
-- **Vyhrazené klíče `exclude_departments` a `exclude_types` (od 0.34.0):** jádro je čte u každého modulu, který je
-  v `settings` deklaruje, a jiný význam mít nesmějí. Hodnota je seznam oddělený čárkou: názvy oddělení, resp. kódy
-  typů. Jádro bere uloženou hodnotu (jinak `default` pole); vyplněná je, má-li aspoň jednu neprázdnou položku.
-  Vyplněné vyloučení jádro vynucuje jen tam, kde text vydává samo:
-  - `GET /inbox/{id}/text` a `PUT /inbox/{id}/suggestion` vrátí 403 `item_excluded`, když pravidla zatřídění zařadí
-    položku do vyloučeného oddělení nebo k vyloučenému typu, a 403 `item_unclassified`, když ji pravidla nezatřídí
-    (je-li vyplněné kterékoli pole) nebo jí nepřidělí oddělení (je-li vyplněné `exclude_departments`). Rozhodují
-    pravidla v okamžiku dotazu, stejně jako `rule_suggestion`. U textu platí dál nejdřív 404 a 409 `text_not_ready`;
-    u PUT přijde 403 po 404 a 409 `item_not_new`, před kontrolou těla, i bez hotového textu, a nic se neuloží.
-    `GET /inbox/{id}` u takové položky vrací v `rule_suggestion` `fields` = `[]` a `references` = `0`; typ
-    a oddělení zůstávají, jak je určí pravidla (u nezatříděné položky je `rule_suggestion` `null`, u položky bez
-    oddělení je `department` `null`). `GET /inbox` a `DELETE /inbox/{id}/suggestion` se nemění.
-  - Dotaz `/document-assistant` (AI u dokladu) jádro u dokladu vyloučeného oddělení nebo typu vůbec nepošle
-    ([Schopnosti modulu](#schopnosti-modulu-od-0190), `document_assistant`).
+  `select`; `secret` has no default value and is never returned after it is saved (only `is_set`); `options` = fixed
+  options `{value, label}`, `options_from_module: true` = the module supplies the options; `show_if: {key, equals}`;
+  `group` = the key of a card.
+- **Bounds of a number (since 0.33.0):** a `number` field may have an optional whole `min` and `max` (at most
+  ±999,999,999,999, `min` ≤ `max`, `default` within the bounds; otherwise `settings_invalid_range`); for other types the
+  keys are ignored. Saving refuses a value outside the bounds with the message “Enter a whole number from … to …” at the
+  field (the numbers in the format of the administrator's language; if one bound is missing, the message gives
+  ±999,999,999,999); an empty field is valid. A value that does not change when saving (for example an older stored
+  value outside the bounds) passes, so that it does not block saving the other fields — **the module therefore clamps
+  the value to the bounds itself** (as it does with a value from its `.env`); an older core does not know the keys and
+  ignores them. A locked field for which a value outside the bounds was sent is reported as `ignored`. The form gets the
+  attributes `min` and `max` (only a hint for the browser; the server decides).
+- Error codes of the description: `settings_invalid`, `settings_too_many`, `settings_invalid_key`,
+  `settings_duplicate_key`, `settings_unknown_type`, `settings_invalid_text`, `settings_invalid_options`,
+  `settings_invalid_default`, `settings_invalid_range`, `settings_invalid_show_if`, `settings_invalid_groups`,
+  `settings_unknown_group`. A change of the settings fields (including a new or changed `min` and `max`) does not require
+  a new approval of the module.
+- **Reserved keys `exclude_departments` and `exclude_types` (since 0.34.0):** the core reads them for every module that
+  declares them in `settings`, and they must not have any other meaning. The value is a comma-separated list: names of
+  departments, or codes of types respectively. The core takes the stored value (otherwise the `default` of the field);
+  it is filled in if it has at least one non-empty entry. The core enforces a filled-in exclusion only where it hands
+  out the text itself:
+  - `GET /inbox/{id}/text` and `PUT /inbox/{id}/suggestion` return 403 `item_excluded` when the classification rules
+    file the item under an excluded department or an excluded type, and 403 `item_unclassified` when the rules do not
+    file it (if either field is filled in) or do not give it a department (if `exclude_departments` is filled in). What
+    counts are the rules at the moment of the request, just as with `rule_suggestion`. For the text, 404 and 409
+    `text_not_ready` still come first; for the PUT, the 403 comes after 404 and 409 `item_not_new`, before the check of
+    the body, even when the text is not ready, and nothing is stored. For such an item, `GET /inbox/{id}` returns
+    `fields` = `[]` and `references` = `0` in `rule_suggestion`; the type and the department stay as the rules determine
+    them (for an unclassified item `rule_suggestion` is `null`, for an item without a department `department` is
+    `null`). `GET /inbox` and `DELETE /inbox/{id}/suggestion` do not change.
+  - The core does not send the `/document-assistant` request (AI in the document detail) at all for a document of an
+    excluded department or type ([Module capabilities](#module-capabilities-since-0190), `document_assistant`).
 
-  Na `documents:read`, `search:read`, `files:read` a `stats:read` se vyloučení **neuplatní**: modul s takovým
-  oprávněním čte doklady, úryvky, přílohy a souhrny bez ohledu na ně, i doklad vzniklý z vyloučené položky
-  (`inbox.item_converted`). Porovnává se celá položka seznamu s názvem oddělení nebo kódem typu po složení velikosti
-  písmen, diakritiky a mezer. Seznam se dělí podle čárky, takže oddělení s čárkou v názvu vyloučit nejde. Hodnoty
-  z `.env` modulu jádro nevidí, uplatnit je musí modul sám. Modul, který pole nedeklaruje, dostává text jako dřív;
-  odebráním polí z manifestu (nevyžaduje nové schválení) vynucení u modulu tiše skončí. Události se nemění, nesou
-  jen id.
-- Modul čte hodnoty přes `GET /api/ext/v1/settings` (jen vlastní, včetně tajných, `Cache-Control: no-store`).
-- Contexico se na pokyn správce modulu ptá (podepsáno jako webhook, jen na počátek `webhook_url`, stejná
-  ochrana adresy, bez přesměrování, 15 s, dotaz i odpověď ≤ 64 KB; neuložené hodnoty z formuláře jdou jen v těchto
-  dotazech):
-  - `POST <základ>/options` `{field, settings, locale}` → `{options: [{value, label}], error?}`;
-  - `POST <základ>/check` `{group, settings, locale}` → `{status: connected|not_configured|error, checks: [{status:
-    ok|warn|error, message}]}` (`group: null` = celé nastavení);
-  - `locale` (od 0.21.0) = jazyk rozhraní správce, který se ptá: dnes `cs` nebo `en`, později i další kódy. Modul
-    v tomto jazyce napíše `error`, `checks[].message` a popisky voleb. **Nerozumí-li kódu, nebo `locale` chybí
-    (starší jádro), odpoví svým výchozím jazykem.** Je to jen kód jazyka, nic o uživateli; ostatní dotazy
-    (`/linking-words`, `/reports`, `/reports/result`) `locale` nenesou; `/filter-assistant` (od 0.23.0)
-    a `/document-assistant` (od 0.25.0) ho nesou jako jazyk uživatele, který se ptá;
-  - (od 0.19.0, jen modul se schopností `linking_words`) `POST <základ>/linking-words` — limit **30 s**, viz
-    [Schopnosti modulu](#schopnosti-modulu-od-0190);
-  - (od 0.20.0, jen modul se schopností `reports`) `POST <základ>/reports` a `POST <základ>/reports/result` — limit
-    **10 s**, bez tajných hodnot, viz [Schopnosti modulu](#schopnosti-modulu-od-0190) (`reports`);
-  - (od 0.23.0, jen modul se schopností `filter_assistant`) `POST <základ>/filter-assistant` — limit **20 s**, viz
-    [Schopnosti modulu](#schopnosti-modulu-od-0190) (`filter_assistant`). Je to **první dotaz na modul z akce běžného
-    uživatele** (seznam Dokumenty), ne správce.
-  - (od 0.25.0, jen modul se schopností `document_assistant`) `POST <základ>/document-assistant` — limit **60 s**,
-    tělo dotazu až **256 KB** (262 144 B), odpověď ≤ 64 KB, nese uložená nastavení včetně tajných hodnot a jde mimo
-    smyčku a privátní sítě vždy jen přes `https://`, viz [Schopnosti modulu](#schopnosti-modulu-od-0190)
-    (`document_assistant`). I tento dotaz vzniká z akce běžného uživatele (detail dokladu).
-  `<základ>` = `webhook_url` bez posledního segmentu cesty (`http://127.0.0.1:9301/webhook` →
-  `http://127.0.0.1:9301`). Zprávy jsou prostý text bez tajemství. Jiné spojení s modulem jádro nenavazuje
-  (P-22: jen `WebhookDispatcher` a `ModuleClient`).
+  The exclusion **does not apply** to `documents:read`, `search:read`, `files:read` and `stats:read`: a module with such
+  a permission reads documents, snippets, attachments and summaries regardless of it, including a document created from
+  an excluded item (`inbox.item_converted`). A whole entry of the list is compared with the name of the department or
+  the code of the type after folding case, diacritics and spaces. The list is split at commas, so a department with a
+  comma in its name cannot be excluded. The core does not see values from the `.env` of the module; the module must
+  apply them itself. A module that does not declare the fields gets the text as before; if the fields are removed from
+  the manifest (which does not require a new approval), the enforcement silently ends. The events do not change; they
+  carry only ids.
+- The module reads the values through `GET /api/ext/v1/settings` (only its own, including secret ones,
+  `Cache-Control: no-store`).
+- When the administrator asks for it, Contexico sends requests to the module (signed like a webhook, only to the origin
+  of `webhook_url`, the same protection of the address, no redirects, 15 s, request and answer ≤ 64 KB; unsaved values
+  from the form go only in these requests):
+  - `POST <base>/options` `{field, settings, locale}` → `{options: [{value, label}], error?}`;
+  - `POST <base>/check` `{group, settings, locale}` → `{status: connected|not_configured|error, checks: [{status:
+    ok|warn|error, message}]}` (`group: null` = the whole settings);
+  - `locale` (since 0.21.0) = the interface language of the administrator who asks: today `cs` or `en`, later other
+    codes too. The module writes `error`, `checks[].message` and the labels of options in this language. **If it does
+    not understand the code, or `locale` is missing (an older core), it answers in its default language.** It is only a
+    language code, nothing about the user; the other requests (`/linking-words`, `/reports`, `/reports/result`) do not
+    carry `locale`; `/filter-assistant` (since 0.23.0) and `/document-assistant` (since 0.25.0) carry it as the language
+    of the user who asks;
+  - (since 0.19.0, only a module with the capability `linking_words`) `POST <base>/linking-words` — limit **30 s**, see
+    [Module capabilities](#module-capabilities-since-0190);
+  - (since 0.20.0, only a module with the capability `reports`) `POST <base>/reports` and `POST <base>/reports/result` —
+    limit **10 s**, without secret values, see [Module capabilities](#module-capabilities-since-0190) (`reports`);
+  - (since 0.23.0, only a module with the capability `filter_assistant`) `POST <base>/filter-assistant` — limit
+    **20 s**, see [Module capabilities](#module-capabilities-since-0190) (`filter_assistant`). It is the **first request
+    to a module caused by an action of an ordinary user** (the Documents list), not of an administrator.
+  - (since 0.25.0, only a module with the capability `document_assistant`) `POST <base>/document-assistant` — limit
+    **60 s**, request body up to **256 KB** (262,144 B), answer ≤ 64 KB; it carries the stored settings including secret
+    values and, outside loopback and private networks, always goes only over `https://`, see
+    [Module capabilities](#module-capabilities-since-0190) (`document_assistant`). This request, too, is caused by an
+    action of an ordinary user (the document detail).
+  `<base>` = `webhook_url` without the last segment of the path (`http://127.0.0.1:9301/webhook` →
+  `http://127.0.0.1:9301`). Messages are plain text without secrets. The core opens no other connection to a module
+  (P-22: only `WebhookDispatcher` and `ModuleClient`).
 
-### Ochrana klíčů a zamčená pole (od 0.13.0)
+### Protection of keys and locked fields (since 0.13.0)
 
-- **Komu a kam:** u každé karty konektoru a tajného pole stojí „Klíč uloží Contexico šifrovaně a poskytne ho modulu
-  *název* (*verze*), běžícímu na *hostitel*“ — hostitel je ze **schválené adresy modulu** (uložený záznam z
-  aktivace), ne z textu manifestu. Modul mimo smyčku a privátní sítě je označený varováním „Modul běží mimo vaši
-  síť; klíč mu bude odeslán přes internet“.
-- **Potvrzení:** první tajnou hodnotu pro modul (a znovu po změně adresy modulu — jiný `webhook_url` hostitel či
-  port, nová registrace) správce potvrdí zaškrtnutím „Rozumím, že klíč poskytovatele dostane modul X na adrese Y“;
-  zapíše se audit `module.secret_acknowledged` (modul, adresa, kdo, kdy; bez hodnoty). Dokud není nová adresa
-  potvrzená, `GET /api/ext/v1/settings` vrací tajná pole jako `null` a `secrets_blocked: true` a dotazy
-  `/options`, `/check` uložené klíče nenesou. Modul bez schválené adresy (neaktivní) klíč nedostane.
-- **Jen HTTPS ke vzdálenému modulu:** dotaz `/options`, `/check`, `/linking-words` nebo `/filter-assistant`, který nese
-  tajnou hodnotu, a dotaz `/document-assistant` **vždy** (nese text dokladu) jde k modulu mimo smyčku a privátní sítě
-  jen přes `https://`; přes `http://` ho Contexico odmítne (`insecure_remote`).
-- **Tajné pole bez odkazu:** popisek ani nápověda pole typu `secret` nesmí obsahovat webovou adresu
-  (`settings_secret_with_url`).
-- **Zamčená pole:** odpověď `/check` může mít nepovinné `overridden: ["klíč", …]` — pole, jejichž hodnotu určuje
-  prostředí modulu (`.env`). Administrace je ukáže zamčená („Nastaveno na serveru (.env), změna zde se
-  neprojeví“) bez hodnoty a `PUT …/settings` je ponechá beze změny s varováním (`ignored`). Starý modul pole
-  nevrací = nic není zamčené; neodpovídá-li modul, stránka řekne, že to nelze zjistit.
-- **Audit změn:** `module.settings_updated` obsahuje u netajných polí starou a novou hodnotu, u tajných jen
-  `set` / `changed` / `removed`.
+- **To whom and where:** at every connector card and secret field it says “Contexico stores the key encrypted and
+  provides it to module *name* (*version*), running on *host*” — the host comes from the **approved address of the
+  module** (the record stored at activation), not from the text of the manifest. A module outside loopback and private
+  networks is marked with the warning “The module runs outside your network; the key will be sent to it over the
+  internet”.
+- **Confirmation:** the administrator confirms the first secret value for a module (and again after a change of the
+  module's address — a different `webhook_url` host or port, a new registration) by ticking “I understand that module X
+  at Y receives the provider key”; the audit records `module.secret_acknowledged` (module, address, who, when; without
+  the value). Until the new address is confirmed, `GET /api/ext/v1/settings` returns the secret fields as `null` and
+  `secrets_blocked: true`, and the requests `/options`, `/check` do not carry the stored keys. A module without an
+  approved address (inactive) does not get the key.
+- **Only HTTPS to a remote module:** a request `/options`, `/check`, `/linking-words` or `/filter-assistant` that
+  carries a secret value, and the request `/document-assistant` **always** (it carries the text of a document), goes to
+  a module outside loopback and private networks only over `https://`; over `http://` Contexico refuses it
+  (`insecure_remote`).
+- **A secret field without a link:** neither the label nor the help of a field of the type `secret` may contain a web
+  address (`settings_secret_with_url`).
+- **Locked fields:** the answer to `/check` may have an optional `overridden: ["key", …]` — the fields whose value is
+  set by the environment of the module (`.env`). Administration shows them locked (“Set on the server (.env); changing
+  it here has no effect.”) without the value, and `PUT …/settings` leaves them unchanged with a warning (`ignored`). An
+  old module does not return the field = nothing is locked; if the module does not answer, the page says that this
+  cannot be determined.
+- **Audit of changes:** `module.settings_updated` contains the old and the new value for fields that are not secret, and
+  only `set` / `changed` / `removed` for secret ones.
 
-### Schopnosti modulu (od 0.19.0)
+### Module capabilities (since 0.19.0)
 
-Modul může v manifestu ohlásit **schopnosti** — dotazy správce, na které umí odpovědět. Katalog je uzavřený (změna
-jádra); jádro se na schopnost ptá jen při zapnutých modulech (`MODULES_ENABLED=true`) a jen **aktivního** modulu se
-schválenou adresou webhooku, který ji ohlásil a má zapnutý její přepínač (uložená hodnota pole `setting`, jinak jeho
-výchozí hodnota; pole zamčené v `.env` modulu rozhoduje modul sám — jádro jeho hodnotu nezná, nabídne ho a modul
-vypnutý v `.env` odpoví `disabled`, které správce uvidí jako „funkci nenabízí nebo ji má vypnutou“).
+A module can announce **capabilities** in its manifest — requests of the administrator that it can answer. The catalogue
+is closed (extending it means changing the core); the core asks for a capability only when modules are switched on
+(`MODULES_ENABLED=true`), and only an **active** module with an approved webhook address that announced it and has its
+switch on (the stored value of the field `setting`, otherwise its default value; for a field locked in the `.env` of the
+module, the module itself decides — the core does not know its value and offers the module, and a module with the
+capability switched off in `.env` answers `disabled`, which the administrator sees as “does not offer the function or
+has it switched off”).
 
-| Schopnost | Dotaz | Kde ji správce použije |
+| Capability | Request | Where the administrator uses it |
 |---|---|---|
-| `linking_words` | `POST <základ>/linking-words` | Typy dokumentů → Propojení: tlačítko „Navrhnout pomocí AI“ |
-| `reports` | `POST <základ>/reports`, `POST <základ>/reports/result` | (od 0.20.0) Administrace → Reporty (jen správce): uzavřený katalog reportů jádra; modul odpovídá jen z uložených výsledků (10 s) a během odpovědi se jádra neptá |
-| `filter_assistant` | `POST <základ>/filter-assistant` | (od 0.23.0) seznam Dokumenty → Asistent filtrů: **každý uživatel seznamu**, když modul schopnost nabízí se zapnutým přepínačem (`meta.filter_assistant` v `/api/me`); jádro se ptá jen na kliknutí uživatele |
-| `document_assistant` | `POST <základ>/document-assistant` | (od 0.25.0) detail dokladu → **Shrnout pomocí AI** (autor dokladu nebo správce) a **Otázky k dokladu** (každý, kdo doklad vidí), když modul schopnost nabízí se zapnutým přepínačem (`meta.document_assistant` v `/api/me`, klíč `assistant` v detailu dokladu); jádro se ptá jen na kliknutí uživatele a posílá text jednoho dokladu |
+| `linking_words` | `POST <base>/linking-words` | Document types → Linking: the button “Propose with AI” |
+| `reports` | `POST <base>/reports`, `POST <base>/reports/result` | (since 0.20.0) Administration → Reports (administrators only): a closed catalogue of the core's reports; the module answers only from stored results (10 s) and does not ask the core while answering |
+| `filter_assistant` | `POST <base>/filter-assistant` | (since 0.23.0) the Documents list → Filter assistant: **every user of the list**, when a module offers the capability with its switch on (`meta.filter_assistant` in `/api/me`); the core asks only when the user clicks |
+| `document_assistant` | `POST <base>/document-assistant` | (since 0.25.0) the document detail → **Summarize with AI** (the author of the document or an administrator) and **Questions about the document** (everyone who sees the document), when a module offers the capability with its switch on (`meta.document_assistant` in `/api/me`, the key `assistant` in the document detail); the core asks only when the user clicks, and sends the text of one document |
 
-**`linking_words` — návrh slov a štítků pro typ.** Jádro pošle jen popis typu a nastavení modulu (stejně jako `/check`,
-včetně pravidla pro tajemství a `https`), **nikdy doklady**:
+**`linking_words` — proposing words and labels for a type.** The core sends only the description of the type and the
+settings of the module (as with `/check`, including the rule for secrets and `https`), **never documents**:
 
 ```json
 {
-  "document_type": {"name": "Faktura", "code": "faktura", "fields": [{"key": "invoice_number", "name": "Číslo faktury", "data_type": "text"}]},
-  "search_words": ["faktura"],
-  "own_labels": ["Číslo faktury"],
-  "targets": [{"name": "Objednávka", "code": "objednavka", "labels": ["Číslo objednávky"]}],
+  "document_type": {"name": "Invoice", "code": "invoice", "fields": [{"key": "invoice_number", "name": "Invoice number", "data_type": "text"}]},
+  "search_words": ["invoice"],
+  "own_labels": ["Invoice number"],
+  "targets": [{"name": "Order", "code": "order", "labels": ["Order number"]}],
   "limits": {"seconds": 30, "bytes": 65536},
   "settings": {"…": "…"}
 }
 ```
 
-`search_words`, `own_labels` a `labels` jsou dnešní hodnoty z formuláře Propojení (neuložené), `targets` cílové typy
-z formuláře. Odpověď `{"status": "ok", "search_words": [...], "own_labels": [...], "targets": [{"code", "labels"}]}`
-nebo chyba `{"status": "error", "error": "disabled|timeout|limit_reached|…", "message": "…"}` (prostý text). Jádro čeká
-nejvýše `limits.seconds` (30 s) a přijme nejvýše `limits.bytes`; modul má volat model s kratším limitem a při
-překročení odpovědět chybou `timeout`. Jádro návrhy znovu ověří (slovo 2–40 znaků, štítek 2–80, bez dnešních hodnot a
-duplicit bez ohledu na velikost písmen a diakritiku, nejvýše tolik, aby se vešly do 40 slov a 20 štítků, jen kódy
-cílových typů z dotazu) a ukáže je správci jako zaškrtávací seznam předvyplněný do formuláře; **nic se neuloží**, dokud
-správce neuloží Propojení (audit jako každá změna typu). Chyby vidí správce jako srozumitelnou zprávu jádra (cs/en);
-text `message` modulu připojí jen u chyb, které jádro samo nevysvětlí (`module_error`). Dotaz nad 64 KB (příliš
-dlouhé seznamy ve formuláři) jádro neodešle a odpoví 422 `request_too_large`.
+`search_words`, `own_labels` and `labels` are the current values from the Linking form (unsaved), `targets` the target
+types from the form. The answer is `{"status": "ok", "search_words": [...], "own_labels": [...], "targets": [{"code",
+"labels"}]}` or the error `{"status": "error", "error": "disabled|timeout|limit_reached|…", "message": "…"}` (plain
+text). The core waits at most `limits.seconds` (30 s) and accepts at most `limits.bytes`; the module should call the
+model with a shorter limit and answer with the error `timeout` when it is exceeded. The core verifies the proposals
+again (a word of 2–40 characters, a label of 2–80, without current values and duplicates regardless of case and
+diacritics, at most as many as fit into 40 words and 20 labels, only codes of the target types from the request) and
+shows them to the administrator as a tick list, pre-filled into the form; **nothing is saved** until the administrator
+saves the Linking (audited like every change of the type). The administrator sees errors as an understandable message of
+the core (cs/en); the core adds the module's text `message` only to errors that the core cannot explain itself
+(`module_error`). The core does not send a request over 64 KB (lists in the form that are too long) and answers 422
+`request_too_large`.
 
-**`reports` — reporty pro správce (od 0.20.0).** Modul počítá, jádro zobrazuje: uzavřený katalog tří reportů
-jádra (`overdue_invoices`, `documents_created`, `approvals_by_person`, `App\Reports\ReportCatalog`) na stránce
-Administrace → Reporty, kterou vidí jen správce. Modul vrací jen čísla, data, stavy a id; názvy dokladů, oddělení,
-uživatelů, typů a polí, popisky (cs/en) a formát čísel, měn a dat doplní jádro, **žádný text modulu se nezobrazí**.
-Data si modul počítá přes [`/stats/*`](#verze-api) (scope `stats:read`) do vlastního úložiště; jádru pak odpovídá
-**jen z uložených výsledků a během odpovědi se jádra nikdy neptá** (jinak by dva správci obsadili oba procesy webu).
-Referenční implementace: `modules/reports` (`bin/reports serve|worker|run|purge`).
+**`reports` — reports for administrators (since 0.20.0).** The module computes, the core displays: a closed catalogue of
+three reports of the core (`overdue_invoices`, `documents_created`, `approvals_by_person`, `App\Reports\ReportCatalog`)
+on the page Administration → Reports, which only administrators see. The module returns only numbers, dates, statuses
+and ids; the core adds the names of documents, departments, users, types and fields, the captions (cs/en) and the format
+of numbers, currencies and dates; **no text of the module is shown**. The module computes the data through
+[`/stats/*`](#api-version) (scope `stats:read`) into its own storage; it then answers the core **only from stored
+results and never asks the core while answering** (otherwise two administrators would occupy both processes of the web).
+Reference implementation: `modules/reports` (`bin/reports serve|worker|run|purge`).
 
-- Dotazy jsou podepsané jako webhook (bez `X-Contexico-Event`), limit **10 s** (`contexico.modules.reports_timeout_seconds`),
-  dotaz i odpověď ≤ 64 KB. `settings` = netajná pole nastavení modulu (uložená hodnota, jinak výchozí, jinak `null`);
-  tajná pole se nikdy neposílají, pravidlo `https` se tedy neuplatní.
-- `POST <základ>/reports` `{settings}` → `{"reports": [{"key", "configured"}]}` (přesně tyto klíče v tomto pořadí,
-  nejvýše 20 položek; neznámé reporty jádro přeskočí). Jádro se ptá **před každou stránkou, Obnovit i CSV** — odpověď
-  musí být okamžitá.
-- `POST <základ>/reports/result` `{report, params, page, page_size: 100, refresh, settings}` → obálka
-  `{state, error, computed_at, as_of, data}` (jiné klíče = `invalid_result`):
-  - `state` `ready` (s `data`, `computed_at` RFC 3339, `as_of` RRRR-MM-DD), `computing` (`data` = poslední výsledek
-    nebo `null`) nebo `error` (`error` ∈ `not_configured`, `core_unreachable`, `failed`, `too_many_rows`, `data`
-    = `null`); `error` je vyplněné právě u `state: error`. `refresh: true` (tlačítko Obnovit) = přepočítat.
-  - `params` jen parametry, které jádro ověřilo (R1 `group`; R2 `from`, `to`, `bucket`, `department_id`; R3 `from`,
-    `to`, `department_id`); chybějící období doplní modul svou výchozí hodnotou.
-  - `data` podle schématu reportu (`ReportCatalog::schema`; objekty přesně s danými klíči, `rows` po stránkách
-    nejvýše 100, `total_rows`): částky jako řetězec se 4 desetinnými místy (`"1234.5000"`, nejvýše 15 číslic před
-    tečkou), měna jen z kódů jádra nebo `null`, id celá čísla ≥ 1. R1 `config`, 10 dlaždic `{count, sums[{currency,
-    value}] (≤ 40), without_amount}`, řádky `{document_id, department_id, status, date, days_overdue, value,
-    approval}`; R2 `params`, `timezone`, `tiles {total}`, řádky `{period, document_type_id, count}`; R3 `params`,
-    `timezone`, `tiles {decisions, approved, rejected, avg_seconds}`, řádky `{user_id, approved, rejected, total,
-    avg_seconds, max_seconds}`.
-  - Odpovídejte **2xx i při `state: error`**; jiná odpověď než 2xx je pro jádro „modul neodpovídá“, 401 chyba
-    podpisu, HTML nebo nečitelný JSON `invalid_result` (správce uvidí „Modul vrátil výsledek, který Contexico nezná“).
-- CSV skládá jádro ze stránek `result` (nejvýše 100 stránek, 10 000 řádků, 30 s): jen ze stavu `ready` a se stejným
-  `computed_at` na všech stránkách (jinak 409 `not_ready` / `changed` a stránka počká na nový výsledek).
+- Requests are signed like a webhook (without `X-Contexico-Event`), limit **10 s**
+  (`contexico.modules.reports_timeout_seconds`), request and answer ≤ 64 KB. `settings` = the fields of the module
+  settings that are not secret (the stored value, otherwise the default, otherwise `null`); secret fields are never
+  sent, so the `https` rule does not apply.
+- `POST <base>/reports` `{settings}` → `{"reports": [{"key", "configured"}]}` (exactly these keys in this order, at most
+  20 entries; the core skips unknown reports). The core asks **before every page, Refresh and CSV** — the answer must be
+  immediate.
+- `POST <base>/reports/result` `{report, params, page, page_size: 100, refresh, settings}` → the envelope
+  `{state, error, computed_at, as_of, data}` (other keys = `invalid_result`):
+  - `state` `ready` (with `data`, `computed_at` RFC 3339, `as_of` YYYY-MM-DD), `computing` (`data` = the last result or
+    `null`) or `error` (`error` ∈ `not_configured`, `core_unreachable`, `failed`, `too_many_rows`, `data` = `null`);
+    `error` is filled in exactly with `state: error`. `refresh: true` (the Refresh button) = compute again.
+  - `params` holds only parameters that the core has verified (R1 `group`; R2 `from`, `to`, `bucket`, `department_id`;
+    R3 `from`, `to`, `department_id`); if the period is missing, the module fills in its own default value.
+  - `data` follows the schema of the report (`ReportCatalog::schema`; objects with exactly the given keys, `rows` in
+    pages of at most 100, `total_rows`): amounts as a string with 4 decimal places (`"1234.5000"`, at most 15 digits
+    before the point), a currency only from the codes of the core or `null`, ids as whole numbers ≥ 1. R1 `config`, 10
+    tiles `{count, sums[{currency, value}] (≤ 40), without_amount}`, rows `{document_id, department_id, status, date,
+    days_overdue, value, approval}`; R2 `params`, `timezone`, `tiles {total}`, rows `{period, document_type_id, count}`;
+    R3 `params`, `timezone`, `tiles {decisions, approved, rejected, avg_seconds}`, rows `{user_id, approved, rejected,
+    total, avg_seconds, max_seconds}`.
+  - Answer **2xx even with `state: error`**; for the core, any answer other than 2xx is “the module is not responding”,
+    401 a signature error, HTML or unreadable JSON `invalid_result` (the administrator sees “The module returned a
+    result Contexico cannot read”).
+- The core puts the CSV together from pages of `result` (at most 100 pages, 10,000 rows, 30 s): only from the state
+  `ready` and with the same `computed_at` on all pages (otherwise 409 `not_ready` / `changed`, and the page waits for a
+  new result).
 
-**`filter_assistant` — asistent filtrů seznamu Dokumenty (od 0.23.0).** Jádro pošle otázku uživatele (1–300 znaků),
-jeho jazyk, dnešní datum v pásmu jeho prohlížeče a katalog, který uživatel smí vidět — **nikdy doklady, hodnoty polí
-ani registr obchodních partnerů**:
+**`filter_assistant` — the filter assistant of the Documents list (since 0.23.0).** The core sends the user's question
+(1–300 characters), their language, today's date in the time zone of their browser and the catalogue that the user may
+see — **never documents, field values or the register of business partners**:
 
 ```json
-{"question": "faktury od Netkraje po splatnosti za letošek", "locale": "cs", "today": "2026-11-18",
- "catalog": {"document_types": [{"id": 3, "name": "Faktura", "partners": true, "fields": [
-     {"key": "due_date", "name": "Datum splatnosti", "data_type": "date"},
-     {"key": "payment", "name": "Úhrada", "data_type": "select", "options": ["zaplaceno", "nezaplaceno"]}]}],
-   "departments": [{"id": 1, "name": "Finanční oddělení"}], "statuses": [{"key": "approved", "label": "Schváleno"}],
+{"question": "overdue invoices from Netkraj this year", "locale": "en", "today": "2026-11-18",
+ "catalog": {"document_types": [{"id": 3, "name": "Invoice", "partners": true, "fields": [
+     {"key": "due_date", "name": "Due date", "data_type": "date"},
+     {"key": "payment", "name": "Payment", "data_type": "select", "options": ["paid", "unpaid"]}]}],
+   "departments": [{"id": 1, "name": "Finance Department"}], "statuses": [{"key": "approved", "label": "Approved"}],
    "periods": ["this_month", "last_month", "this_quarter", "this_year"], "currencies": ["CZK", "EUR"]},
  "limits": {"seconds": 20, "bytes": 65536}, "settings": {"…": "…"}}
 ```
 
-Katalog jádro zkrátí na meze, které modul přijímá (typy ≤ 100, pole ≤ 100 na typ, volby ≤ 50, oddělení ≤ 200);
-pole odkazující na oddělení a uživatele v něm nejsou. Odpověď `{"status": "ok", "filters": {"document_type_id",
-"department_id", "status", "partner", "without_partner", "created": {"period", "from", "to"}, "fields": [{"key",
-"period", "from", "to", "min", "max", "currency", "value", "contains", "equals"}]}, "dropped": N}` (nepoužitá hodnota
-`null`; `min`/`max` jako desetinné číslo s tečkou v řetězci) nebo chyba `{"status": "error", "error":
-"disabled|invalid_question|limit_reached|not_configured|timeout|provider_error", "message": "…"}`. **Jádro modelu
-nevěří:** jméno obchodního partnera dohledá samo v registru podle práv uživatele, zbytek ověří stejnými pravidly jako
-ruční filtr seznamu a neplatné části zahodí (počítají se do `dropped`). Uživatel vidí jen texty jádra podle kódu
-chyby; `message` modulu jádro **nikdy nepřepošle ani nezaloguje** (text poskytovatele může obsahovat část otázky).
-Dotaz nad 64 KB jádro neodešle (422 `request_too_large`). Jádro čeká nejvýše 20 s, modul má volat model s kratším
-limitem (AI modul nejvýše 15 s). Otázku jádro neukládá, nezapisuje do logu ani auditu; jádro má jen minutový limit
-dotazů na uživatele (`FILTER_ASSISTANT_PER_MINUTE`, 10), spotřebu omezují limity modulu.
+The core shortens the catalogue to the bounds that the module accepts (types ≤ 100, fields ≤ 100 per type, options ≤ 50,
+departments ≤ 200); fields that refer to departments and users are not in it. The answer is `{"status": "ok", "filters":
+{"document_type_id", "department_id", "status", "partner", "without_partner", "created": {"period", "from", "to"},
+"fields": [{"key", "period", "from", "to", "min", "max", "currency", "value", "contains", "equals"}]}, "dropped": N}`
+(an unused value is `null`; `min`/`max` as a decimal number with a point in a string) or the error `{"status": "error",
+"error": "disabled|invalid_question|limit_reached|not_configured|timeout|provider_error", "message": "…"}`. **The core
+does not trust the model:** it looks up the name of a business partner itself in the register according to the user's
+permissions, verifies the rest by the same rules as a manual filter of the list and discards invalid parts (they count
+towards `dropped`). The user sees only the core's texts by the error code; the core **never passes on or logs** the
+module's `message` (a text of the provider may contain part of the question). The core does not send a request over 64
+KB (422 `request_too_large`). The core waits at most 20 s; the module should call the model with a shorter limit (the AI
+module at most 15 s). The core does not store the question or write it to the log or the audit; the core only has a
+limit of requests per minute per user (`FILTER_ASSISTANT_PER_MINUTE`, 10), and the usage is restricted by the limits of
+the module.
 
-**`document_assistant` — AI u dokladu (od 0.25.0).** Souhrn jednoho založeného dokladu (`task: "summary"`) nebo
-odpověď na otázku k němu (`task: "question"`), na kliknutí uživatele v detailu dokladu. Tělo skládá jádro samo
-(`App\Documents\DocumentAssistantText`) z dokladu, který uživatel smí vidět (vazba `{document}` přes
-`DocumentAccess::visibleTo`): blok údajů a texty **aktivních příloh s hotovým textem** po id. **Nikdy** komentáře
-schvalování, historii, propojené doklady ani jiné doklady; modul nedostane žádné nové oprávnění externího API a žádný
-doklad nečte sám. Jádro rozhoduje předem a v těchto případech nepošle nic: modul nenabízí schopnost nebo má vypnutý
-přepínač, doklad patří vyloučenému oddělení (podle názvu) nebo typu (podle kódu) z uložených nastavení modulu
-`exclude_departments` / `exclude_types` (celé položky po složení velikosti písmen, diakritiky a mezer; vyhrazené
-klíče, od 0.34.0 platí i pro text Příchozích, viz [Nastavení modulu
-v Administraci](#nastavení-modulu-v-administraci-od-0120)), souhrn bez textu příloh, uživatel bez oprávnění. Dotaz:
+**`document_assistant` — AI in the document detail (since 0.25.0).** A summary of one filed document
+(`task: "summary"`) or the answer to a question about it (`task: "question"`), when the user clicks in the document
+detail. The core itself puts the body together (`App\Documents\DocumentAssistantText`) from a document that the user may
+see (the binding `{document}` through `DocumentAccess::visibleTo`): a data block and the texts of the **active
+attachments with a finished text**, by id. **Never** approval comments, the history, linked documents or any other
+documents; the module gets no new permission of the external API and reads no document itself. The core decides in
+advance and sends nothing in these cases: the module does not offer the capability or has its switch off, the document
+belongs to an excluded department (by name) or type (by code) from the stored module settings `exclude_departments` /
+`exclude_types` (whole entries after folding case, diacritics and spaces; reserved keys, since 0.34.0 they also apply to
+the text of Inbox items, see [Module settings in Administration](#module-settings-in-administration-since-0120)), a
+summary without any attachment text, a user without permission. The request:
 
 ```json
-{"task": "question", "locale": "cs", "question": "Jaká je výpovědní lhůta?",
- "history": [{"question": "Kdo jsou smluvní strany?", "answer": "Netkraj s.r.o. a Útulek Ořech z.s."}],
- "document": {"department": "Právní oddělení", "type_code": "smlouva",
-   "data": "Název: Smlouva o dodávce granulí\nTyp dokumentu: Smlouva\nOddělení: Právní oddělení\nStav: Schváleno\nVytvořeno: 3. 11. 2026\n…"},
- "files": [{"id": 41, "name": "smlouva.pdf", "text": "Článek 1 …\n[…]\nČlánek 7 Výpovědní lhůta činí tři měsíce …"}],
+{"task": "question", "locale": "en", "question": "What is the notice period?",
+ "history": [{"question": "Who are the contracting parties?", "answer": "Netkraj s.r.o. and Útulek Ořech z.s."}],
+ "document": {"department": "Legal Department", "type_code": "contract",
+   "data": "Name: Dry food supply agreement\nDocument type: Contract\nDepartment: Legal Department\nStatus: Approved\nCreated: 11/3/2026\n…"},
+ "files": [{"id": 41, "name": "contract.pdf", "text": "Article 1 …\n[…]\nArticle 7 The notice period is three months …"}],
  "complete": false,
  "limits": {"seconds": 60, "bytes": 65536, "deadline": 1795250460.123},
  "settings": {"…": "…"}}
 ```
 
-- `task` `summary` | `question`; `locale` jazyk uživatele (`cs`, `en`); `question` 1–500 znaků bez řídicích znaků (u
-  souhrnu `""`); `history` nejvýš 3 předchozí výměny `{question ≤ 500, answer ≤ 1 000}` z prohlížeče (nedůvěryhodné,
-  jen jako data; u souhrnu `[]`).
-- `document.department` název oddělení a `document.type_code` kód typu (pro vyloučení v `.env` modulu, které jádro
-  nevidí); `document.data` řádky „Popisek: hodnota“ v jazyce uživatele — název, typ, oddělení, stav, datum založení,
-  hodnoty polí verze typu (hodnota nejvýš 300 znaků), obchodní partneři a jen u otázky uložené Shrnutí; nejvýš polovina
-  limitu a 32 KB.
-- `files` `[{id, name, text}]` nejvýš 100 příloh po id; `text` je celý, nebo vybrané části spojené `\n[…]\n`. Údaje
-  a texty dohromady mají nejvýš `max_input_chars` uloženého nastavení modulu (2 000–100 000 znaků, neplatná hodnota =
-  12 000). Souhrn: každá příloha rovný díl, delší text začátek a konec. Otázka: začátek každé přílohy a úseky
-  (~1 000 znaků s přesahem) nejbližší slovům, číslům a datům otázky a předchozích otázek, v pořadí textu.
-- `complete` `false`, když jádro cokoli zkrátilo (údaje, texty, strop těla), extrakce text zkrátila nebo některá aktivní
-  příloha text nemá.
-- `limits.seconds` 60 (`contexico.modules.document_assistant_timeout_seconds`) — tak dlouho jádro čeká; `limits.bytes`
-  65 536 — největší odpověď, kterou přijme; `limits.deadline` absolutní termín (unixový čas v sekundách s desetinnou
-  částí, odeslání + 60 s). Modul, ke kterému dotaz dorazí po termínu (čekal ve frontě), model **nevolá** a odpoví
-  `deadline_passed`; model nechá běžet nejvýš do termínu minus rezerva (AI modul 5 s).
-- `settings` uložená nastavení modulu včetně tajných hodnot (jako `/check`). Dotaz proto jde k modulu mimo smyčku
-  a privátní sítě **vždy jen přes `https://`** (jinak 422 `insecure_remote`, nic se neodešle).
-- **Strop těla této trasy je 262 144 B** (`ModuleClient::MAX_DOCUMENT_ASSISTANT_BYTES`), ostatní dotazy dál 64 KB.
-  Jádro měří tělo zakódované (`JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE`)
-  a texty zkrátí tak, aby se vešlo; nevejde-li se ani bez textů, odpoví 422 `request_too_large`. Modul musí na
-  `/document-assistant` přijmout tělo až 262 144 B (AI modul čte tělo do největšího stropu a 413 rozhodne podle trasy).
+- `task` `summary` | `question`; `locale` the language of the user (`cs`, `en`); `question` 1–500 characters without
+  control characters (`""` for a summary); `history` at most 3 previous exchanges `{question ≤ 500, answer ≤ 1 000}`
+  from the browser (untrusted, only as data; `[]` for a summary).
+- `document.department` the name of the department and `document.type_code` the code of the type (for an exclusion in the
+  `.env` of the module, which the core does not see); `document.data` lines “Label: value” in the language of the user —
+  name, type, department, status, creation date, the values of the fields of the type version (a value of at most 300
+  characters), business partners and, only for a question, the stored Summary; at most half of the limit and 32 KB.
+- `files` `[{id, name, text}]` at most 100 attachments by id; `text` is whole, or selected parts joined by `\n[…]\n`.
+  The data and the texts together have at most `max_input_chars` from the stored module settings (2,000–100,000
+  characters, an invalid value = 12,000). Summary: every attachment gets an equal share, of a longer text the beginning
+  and the end. Question: the beginning of every attachment and the passages (~1,000 characters with an overlap) closest
+  to the words, numbers and dates of the question and of the previous questions, in the order of the text.
+- `complete` is `false` when the core shortened anything (the data, the texts, the cap of the body), the extraction
+  shortened the text or an active attachment has no text.
+- `limits.seconds` 60 (`contexico.modules.document_assistant_timeout_seconds`) — how long the core waits; `limits.bytes`
+  65,536 — the largest answer it accepts; `limits.deadline` an absolute deadline (Unix time in seconds with a decimal
+  part, sending + 60 s). A module that the request reaches after the deadline (it waited in the queue) does **not** call
+  the model and answers `deadline_passed`; it lets the model run at most until the deadline minus a reserve (the AI
+  module 5 s).
+- `settings` the stored settings of the module including secret values (as with `/check`). Outside loopback and private
+  networks the request therefore **always goes only over `https://`** (otherwise 422 `insecure_remote`, nothing is
+  sent).
+- **The body cap of this route is 262,144 B** (`ModuleClient::MAX_DOCUMENT_ASSISTANT_BYTES`), other requests stay at
+  64 KB. The core measures the encoded body (`JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE |
+  JSON_INVALID_UTF8_SUBSTITUTE`) and shortens the texts so that it fits; if it does not fit even without the texts, the
+  core answers 422 `request_too_large`. On `/document-assistant`, the module must accept a body of up to 262,144 B (the
+  AI module reads the body up to the largest cap and decides on 413 by the route).
 
-Odpověď vždy **2xx** (jiná = `module_error`, 401 = chybný podpis), nejvýš `limits.bytes`:
+The answer is always **2xx** (any other = `module_error`, 401 = wrong signature), at most `limits.bytes`:
 
 ```json
-{"status": "ok", "summary": "Smlouva o dodávce granulí pro služební psy. …", "complete": true, "leaves": "local"}
-{"status": "ok", "answer": "Výpovědní lhůta je tři měsíce.", "found": true,
- "citations": [{"file_id": 41, "quote": "Výpovědní lhůta činí tři měsíce"}, {"file_id": null, "quote": "Stav: Schváleno"}],
+{"status": "ok", "summary": "Agreement on the supply of dry food for service dogs. …", "complete": true, "leaves": "local"}
+{"status": "ok", "answer": "The notice period is three months.", "found": true,
+ "citations": [{"file_id": 41, "quote": "The notice period is three months"}, {"file_id": null, "quote": "Status: Approved"}],
  "complete": false, "leaves": "cloud"}
 {"status": "error", "error": "limit_reached", "message": "…"}
 ```
 
-- `leaves` (povinné v `ok`): `cloud` (poskytovatel v cloudu), `remote` (server mimo síť modulu), `local` (model ve
-  vaší síti), `fake` (testovací poskytovatel); stránka podle něj napíše, kdo text zpracoval. Chyba po předání textu
-  poskytovateli smí `leaves` nést také (jen pro audit).
-- `complete` (povinné v `ok`): `false`, když modul texty dál zkrátil; jádro výsledek spojí se svým `complete`.
-- Souhrn: řetězec, jádro odstraní značky a řídicí znaky a zkrátí na 600 znaků. Otázka: `answer` řetězec (jádro ho
-  vyčistí a zkrátí na 2 000 znaků), `found` boolean (`false` = v dokladu to není), `citations` `[{file_id, quote}]`.
-  Bez `status: ok`, bez platného `leaves` nebo `complete`, bez souhrnu nebo s prázdnou odpovědí a `found: true` =
-  `invalid_answer`.
-- **Citace ověřuje jádro:** použije jen prvních 5; `file_id` musí být id přílohy, jejíž text tento dotaz poslal (aktivní
-  příloha tohoto dokladu), nebo `null` pro blok údajů (ne `0`); `quote` (nejméně 3 znaky, delší jádro zkrátí na 300)
-  musí být v jejím původním celém textu po složení velikosti písmen, diakritiky a mezer. Uživatel uvidí úsek vyříznutý z původního textu, ne řetězec
-  modelu; ostatní citace jádro zahodí.
-- Kódy chyb modulu: `disabled` (přepínač vypnutý v `.env` modulu; uživatel vidí „AI u dokladu není zapnutá.“),
-  `excluded` (vyloučení z `.env` modulu; stránka panel skryje), `invalid_question` (tělo mimo meze),
-  `deadline_passed`, `limit_reached`, `not_configured`, `timeout`, `provider_error`. Jiný kód = `module_error`.
-  Uživatel vidí jen texty jádra podle kódu (`dms.documents.document_assistant.errors.*`, 422 u chyb, které opraví
-  uživatel nebo správce, jinak 502); `message` modulu jádro **nikdy nepřepošle ani nezaloguje** (může citovat doklad).
-- **Modul obsah nikdy neukládá ani neloguje:** otázku, historii, údaje, texty ani odpověď ne do databáze, logu ani
-  ladicího záznamu (AI modul ani s `AI_DEBUG_LOG_PROMPTS=1`); počítat smí jen počty volání a tokenů (Spotřeba).
-  Jádro je také neukládá; každé volání modulu zapíše do auditu `document.assistant_used` jen s klíči `task`, `module`,
-  `outcome` (`ok` nebo kód chyby), `leaves`, `sent_chars`, `complete` — vidí ho jen správce, v historii dokladu není.
-- Jádro má minutový limit 10 dotazů na uživatele (`DOCUMENT_ASSISTANT_PER_MINUTE`, souhrny a otázky dohromady; 429
-  před vším ostatním), spotřebu omezují limity modulu. AI modul je sdílí s Příchozími (`limit_reached` bez volání
-  modelu, Příchozí počkají). `bin/ai-suggest serve` vyřizuje dotazy po jednom — dlouhý dotaz zdrží ostatní dotazy
-  i webhooky; pro víc uživatelů nginx + PHP-FPM ([`administrace.md`](administrace.md#ai-u-dokladu)).
+- `leaves` (required in `ok`): `cloud` (a cloud provider), `remote` (a server outside the network of the module),
+  `local` (a model in your network), `fake` (the test provider); the page uses it to say who processed the text. An
+  error after the text was handed over to the provider may carry `leaves` too (only for the audit).
+- `complete` (required in `ok`): `false` when the module shortened the texts further; the core combines the result with
+  its own `complete`.
+- Summary: a string; the core removes tags and control characters and shortens it to 600 characters. Question: `answer`
+  a string (the core cleans it and shortens it to 2,000 characters), `found` a boolean (`false` = it is not in the
+  document), `citations` `[{file_id, quote}]`. Without `status: ok`, without a valid `leaves` or `complete`, without a
+  summary, or with an empty answer and `found: true` = `invalid_answer`.
+- **The core verifies the citations:** it uses only the first 5; `file_id` must be the id of an attachment whose text
+  was sent in this request (an active attachment of this document), or `null` for the data block (not `0`); `quote` (at
+  least 3 characters, the core shortens a longer one to 300) must be in its original full text after folding case,
+  diacritics and spaces. The user sees a passage cut out of the original text, not the model's string; the core discards
+  the other citations.
+- Error codes of the module: `disabled` (switched off in the `.env` of the module; the user sees “AI in the document
+  detail is not switched on.”), `excluded` (an exclusion from the `.env` of the module; the page hides the panel),
+  `invalid_question` (a body outside the bounds), `deadline_passed`, `limit_reached`, `not_configured`, `timeout`,
+  `provider_error`. Any other code = `module_error`.
+  The user sees only the core's texts by the code (`dms.documents.document_assistant.errors.*`, 422 for errors that the
+  user or the administrator can fix, otherwise 502); the core **never passes on or logs** the module's `message` (it may
+  quote the document).
+- **The module never stores or logs the content:** neither the question, the history, the data, the texts nor the answer
+  go to a database, a log or a debug record (in the AI module not even with `AI_DEBUG_LOG_PROMPTS=1`); it may count only
+  the numbers of calls and tokens (Usage). The core does not store them either; it records every call of the module in
+  the audit as `document.assistant_used` with only the keys `task`, `module`, `outcome` (`ok` or the error code),
+  `leaves`, `sent_chars`, `complete` — only administrators see it, it is not in the history of the document.
+- The core has a limit of 10 requests per minute per user (`DOCUMENT_ASSISTANT_PER_MINUTE`, summaries and questions
+  together; 429 before anything else); the usage is restricted by the limits of the module. The AI module shares them
+  with the Inbox (`limit_reached` without calling the model, the Inbox items wait). `bin/ai-suggest serve` handles
+  requests one at a time — a long request holds up other requests and webhooks; for more users, nginx + PHP-FPM
+  ([`administration.md`](administration.md#ai-in-the-document-detail)).
 
-AI modul (`modules/ai-suggest`) schopnost nabízí s přepínačem **Návrh slov pro typ** (`linking_words`, výchozí zapnuto
-— nic nestojí, dokud správce neklikne): poskytovatele sestaví z nastavení v dotazu doplněného `.env`, model volá
-nejvýše 25 s (o 5 s méně než jádro a o čas dotazu strávený před voláním), v cenových limitech a se záznamem spotřeby jako worker, s přísným schématem
-odpovědi. Během dotazu `bin/ai-suggest serve` nepřijímá webhooky (jádro doručení zopakuje) a jádro spuštěné v jednom
-procesu (`artisan serve` bez `PHP_CLI_SERVER_WORKERS` ≥ 2) po tu dobu nevyřizuje jiné požadavky. Laravel
-`PHP_CLI_SERVER_WORKERS` respektuje jen s `--no-reload` (`PHP_CLI_SERVER_WORKERS=2 php artisan serve --no-reload`);
-vestavěná služba `web` ze Služeb při startu (`config/contexico.php`) se od 0.19.0 spouští s `--no-reload` a se dvěma
-procesy (`SERVICES_WEB_WORKERS`).
+The AI module (`modules/ai-suggest`) offers the capability with the switch **Word proposals for a document type**
+(`linking_words`, on by default — it costs nothing until the administrator clicks): it builds the provider from the
+settings in the request, completed by `.env`, and calls the model for at most 25 s (5 s less than the core waits, and
+less the time the request spent before the call), within the cost limits and with a record of the usage like the worker,
+with a strict schema of the answer. During the request, `bin/ai-suggest serve` does not accept webhooks (the core
+repeats the delivery), and a core running in one process (`artisan serve` without `PHP_CLI_SERVER_WORKERS` ≥ 2) handles
+no other requests in the meantime. Laravel respects `PHP_CLI_SERVER_WORKERS` only with `--no-reload`
+(`PHP_CLI_SERVER_WORKERS=2 php artisan serve --no-reload`); since 0.19.0 the built-in service `web` of Services at
+startup (`config/contexico.php`) starts with `--no-reload` and with two processes (`SERVICES_WEB_WORKERS`).
 
-## Spotřeba tokenů (od 0.13.0)
+## Token usage (since 0.13.0)
 
-Modul se scope `usage:write` hlásí svou spotřebu přes `PUT /api/ext/v1/usage`: `{records: [{date, provider,
-model, requests, succeeded, failed, input_tokens, output_tokens}]}` — den v UTC (nejvýše 2 dny zpět, ne
-v budoucnu), `provider` a `model` do 80 znaků `^[A-Za-z0-9._:/-]+$`, celá nezáporná čísla, nejvýše 100 záznamů,
-žádná jiná pole. Záznam za (modul, den, poskytovatel, model) se **nahrazuje** (absolutní počty, opakované volání
-nic nezmění). Jádro počty neměří ani neověřuje, uchovává je 400 dní (`contexico:usage-prune` denně) a ukazuje
-v Administraci → Moduly → **Spotřeba** (dnes / 7 / 30 dní a řádky po dnech a modelech, „Údaje ohlašuje modul“).
-Ceny, rozpočty ani vynucování limitů jádro nemá — limity hlídá modul.
+A module with the scope `usage:write` reports its usage through `PUT /api/ext/v1/usage`: `{records: [{date, provider,
+model, requests, succeeded, failed, input_tokens, output_tokens}]}` — a day in UTC (at most 2 days back, not in the
+future), `provider` and `model` up to 80 characters `^[A-Za-z0-9._:/-]+$`, whole non-negative numbers, at most 100
+records, no other fields. The record for (module, day, provider, model) is **replaced** (absolute counts, a repeated
+call changes nothing). The core does not measure or verify the counts, keeps them for 400 days (`contexico:usage-prune`
+daily) and shows them in Administration → Modules → **Usage** (today / 7 / 30 days and rows by day and model, “Reported
+by the module”). The core has no prices, budgets or enforcement of limits — the module watches the limits.
 
-Podrobnosti: [`administrace.md`](administrace.md#ai-modul).
+Details: [`administration.md`](administration.md#ai-module).
 
-## Únik klíče nebo tokenu
+## Leak of a key or token
 
-Postup pro správce (zrušení klíče u poskytovatele, nový klíč v Nastavení, obnovení tokenu, kontrola auditu) je
-v [Příručce správce](administrace.md#únik-klíče-nebo-tokenu).
+The steps for administrators (cancelling the key at the provider, a new key in Settings, renewing the token, checking
+the audit) are in the [Administrator manual](administration.md#leak-of-a-key-or-token).
 
-## Verze API
+## API version
 
-`/api/ext/v1` se mění jen zpětně kompatibilně (nová pole a endpointy). Nekompatibilní změna = `/api/ext/v2`.
-Výjimkou je zpřísnění ochrany dat: to smí ve v1 přidat u existující trasy odpověď 403 s novým kódem chyby (od jádra
-0.34.0 `item_excluded` a `item_unclassified`, viz níže).
+`/api/ext/v1` changes only in a backward compatible way (new fields and endpoints). An incompatible change =
+`/api/ext/v2`. The exception is stricter data protection: in v1 it may add to an existing route a 403 answer with a new
+error code (since core 0.34.0 `item_excluded` and `item_unclassified`, see below).
 
-Od jádra 0.21.0 odpovídá externí API vždy ve **výchozím jazyce instance** (Administrace → Nastavení, jinak
-`APP_LOCALE`): hlášky polí v odpovědích 422 i `module.name` v `GET /me` (`name_en` jen při angličtině). Jazyk
-uživatele ani cookie prohlížeče na odpovědi externího API vliv nemají; jazyk správce dostane modul jen jako kód
-`locale` v dotazech `/options` a `/check`. Strojové zprávy a kódy chyb zůstávají anglicky.
+Since core 0.21.0 the external API always answers in the **default language of the instance** (Administration →
+Settings, otherwise `APP_LOCALE`): the field messages in 422 answers and `module.name` in `GET /me` (`name_en` only with
+English). Neither the language of the user nor the browser cookie affects the answers of the external API; the module
+gets the language of the administrator only as the code `locale` in the requests `/options` and `/check`. Machine
+messages and error codes stay in English.
 
-Od jádra 0.15.0 nepovinné `summary` (shrnutí dokladu, prostý text do 600 znaků): v těle `PUT /inbox/{id}/suggestion`
-(jádro ho uloží bez značek a řídicích znaků a předvyplní pole Shrnutí, které potvrdí člověk), v detailu dokladu
-`GET /documents/{id}`, v `POST /documents` a `PUT /documents/{id}` (`documents:create` / `documents:update`; kdo ho nepošle, shrnutí nemění) a v detailu
-příchozí položky `GET /inbox/{id}` (shrnutí, které navrhl tentýž klient). Ve výsledcích `GET /search` může být
-`matched_in[].source` = `summary`. Modul bez shrnutí funguje beze změny. Role uživatelů se na externí API
-neuplatňují.
+Since core 0.15.0 there is an optional `summary` (a summary of the document, plain text up to 600 characters): in the
+body of `PUT /inbox/{id}/suggestion` (the core stores it without tags and control characters and pre-fills the Summary
+field, which a person confirms), in the document detail `GET /documents/{id}`, in `POST /documents` and `PUT
+/documents/{id}` (`documents:create` / `documents:update`; a client that does not send it does not change the summary)
+and in the detail of an Inbox item `GET /inbox/{id}` (the summary suggested by the same client). In the results of `GET
+/search`, `matched_in[].source` may be `summary`. A module without a summary works without a change. The roles of users
+do not apply to the external API.
 
-Od jádra 0.18.0 (propojení dokladů) aditivně:
+Since core 0.18.0 (document linking), as additive changes:
 
-- `GET /catalog/document-types` — u typu nepovinné `linking` = kódy aktivních cílových typů z nastavení Propojení
-  (čísla kterých dokladů doklad tohoto typu cituje); bez nastavení prázdný seznam.
-- `GET /inbox/{id}` — v `rule_suggestion` nepovinné `references` = **počet** čísel jiných dokladů, která v textu
-  najdou štítky Propojení navrženého typu. Nikdy se nevrací čísla, názvy ani to, zda doklad s číslem existuje.
-- `PUT /inbox/{id}/suggestion` — nepovinné `references` = nejvýše 10 položek `{type_code, number, evidence}`
-  (čísla jiných dokladů, ne vlastní číslo; `type_code` jen z `linking` navrženého typu; `number` nejvýše 60 znaků).
-  Jádro každý odkaz ověří samo (evidence v textu po sloučení bílých znaků, číslo v evidence jako celé slovo se stejným
-  kanonickým tvarem, filtry čísel: datum, částka, IBAN, DIČ, IČO za štítkem) a neověřený zahodí jednotlivě —
-  odpověď je 200 a ostatní části návrhu platí; 422 jen pro chybný tvar. Nový kód do `dropped` se nezavádí. Při
-  zatřídění se odkazy aktivních modulů na cílové typy zvoleného typu zkopírují do rejstříku čísel dokladu a vazbu najde
-  stejná shoda jako u pravidel (původ „modul“, v historii aktér „Modul …“). Starší jádro `references` ignoruje.
-- Pravidla kanonického tvaru a filtrů čísel má AI modul jako kopii (`src/Suggestion/ReferenceRules.php`); při změně
-  `app/Documents/ReferenceNumbers.php` je potřeba upravit obě místa (test jádra `tests/Unit/ModuleReferenceRulesTest.php` porovná obě na stejných případech).
+- `GET /catalog/document-types` — an optional `linking` at the type = the codes of the active target types from the
+  Linking settings (the documents whose numbers a document of this type cites); without the settings an empty list.
+- `GET /inbox/{id}` — an optional `references` in `rule_suggestion` = the **count** of numbers of other documents that
+  the Linking labels of the suggested type find in the text. The numbers, the names and whether a document with the
+  number exists are never returned.
+- `PUT /inbox/{id}/suggestion` — an optional `references` = at most 10 entries `{type_code, number, evidence}` (numbers
+  of other documents, not the document's own number; `type_code` only from `linking` of the suggested type; `number` at
+  most 60 characters). The core verifies every reference itself (the evidence is in the text after collapsing white
+  space, the number is in the evidence as a whole word with the same canonical form, number filters: date, amount, IBAN,
+  VAT number (DIČ), company ID (IČO) after a label) and discards unverified ones individually — the answer is 200 and
+  the other parts of the suggestion apply; 422 only for a wrong form. No new code is introduced for `dropped`. When the
+  item is filed, the references from active modules to target types of the chosen type are copied to the index of the
+  document's numbers, and the link is found by the same matching as for rules (origin “module”, in the history the actor
+  “Module …”). An older core ignores `references`.
+- The AI module has the rules of the canonical form and the number filters as a copy
+  (`src/Suggestion/ReferenceRules.php`); when `app/Documents/ReferenceNumbers.php` changes, both places must be edited
+  (the core test `tests/Unit/ModuleReferenceRulesTest.php` compares both on the same cases).
 
-Od jádra 0.19.0 (návrhy souvislostí bez čísla) aditivně:
+Since core 0.19.0 (hints of related documents without a number), as additive changes:
 
-- `PUT /inbox/{id}/suggestion` — nepovinné `relations` = nejvýše 5 položek `{type_code, quote}`: jiné doklady, které
-  text zmiňuje **bez čísla** („k rámcové smlouvě ze dne 3. 2. 2027“, „under the framework agreement dated 10 March
-  2026“); `type_code` jen z `linking` navrženého typu, `quote` doslovný citát z textu (nejvýše
-  `EXT_SUGGESTION_EVIDENCE_MAX` znaků). Jádro každou položku ověří samo: citát je v textu položky (obojí po sloučení
-  bílých znaků, bez řídicích a bidi znaků), typ je cílem propojení navrženého typu, v citátu je aspoň jedno datum nebo
-  aspoň jedno slovo předmětu (slova citátu bez dat, slov typů, spojovacích slov „ze dne“, „dle“, „podle“, „na
-  základě“, „dated“, „under“, „of“, „on“, stop slov a slov kratších, než zná fulltext). Neověřená položka se zahodí
-  jednotlivě, odpověď je 200 a nese `data.relations = {kept, dropped}` (jen když klient `relations` poslal); 422 jen pro
-  chybný tvar nebo více než 5 položek. Nový kód do `dropped` se nezavádí. Citát se uloží očištěný.
-- **Kandidáty hledá jen jádro** a modulu je nevrací: model dostává dál jen text nové položky a katalog typů. Při
-  zatřídění se ověřené položky aktivních modulů na cílové typy zvoleného typu zkopírují k dokladu; v detailu je uvidí
-  uživatel jako blok „Možná souvisí (návrh AI)“ s citátem a kandidáty z dokladů, které smí otevřít (podle obchodního
-  partnera a data, nebo bez obchodního partnera podle data a všech slov předmětu — nikdy jen podle data; doklad, jehož
-  identifikátory ještě nejsou spočtené, jen podle data a všech slov předmětu). Vazbu vytvoří jen člověk („Propojit“ =
-  ruční vazba s důvodem „z návrhu AI“ a citátem); „Není to ono“ je trvalé. Při deaktivaci modulu se jeho návrhy
-  u dokladů smažou, přijaté vazby zůstanou.
-- Starší jádro `relations` ignoruje. AI modul je posílá jen se zapnutým přepínačem **Návrhy souvislostí**
-  (`relation_hints`, výchozí vypnuto) a jen když katalog obsahuje cíle propojení; kvůli nim model nikdy nevolá navíc
-  (položka, u které pravidla dají vše — `rules_complete` — návrhy souvislostí nedostane).
+- `PUT /inbox/{id}/suggestion` — an optional `relations` = at most 5 entries `{type_code, quote}`: other documents that
+  the text mentions **without a number** (“k rámcové smlouvě ze dne 3. 2. 2027”, Czech for “to the framework agreement
+  dated …”, or “under the framework agreement dated 10 March 2026”); `type_code` only from `linking` of the suggested
+  type, `quote` a literal quotation from the text (at most `EXT_SUGGESTION_EVIDENCE_MAX` characters). The core verifies
+  every entry itself: the quotation is in the text of the item (both after collapsing white space, without control and
+  bidi characters), the type is a linking target of the suggested type, and the quotation holds at least one date or at
+  least one word of the subject (the words of the quotation without dates, type words, the connecting words “ze dne”
+  (dated), “dle” and “podle” (according to), “na základě” (on the basis of), “dated”, “under”, “of”, “on”, stop words
+  and words shorter than the full-text index knows). An unverified entry is discarded individually; the answer is 200
+  and carries `data.relations = {kept, dropped}` (only when the client sent `relations`); 422 only for a wrong form or
+  more than 5 entries. No new code is introduced for `dropped`. The quotation is stored cleaned.
+- **Only the core looks for candidates**, and it does not return them to the module: the model still gets only the text
+  of the new item and the catalogue of types. When the item is filed, the verified entries from active modules for
+  target types of the chosen type are copied to the document; in the detail, the user sees them as the block “Possibly
+  related (AI hint)” with the quotation and candidates from the documents that they may open (by the business partner and
+  the date, or without a business partner by the date and all words of the subject — never by the date alone; a document
+  whose identifiers have not been computed yet only by the date and all words of the subject). Only a person creates the
+  link (“Link” = a manual link with the reason “from an AI hint” and the quotation); “Not this one” is permanent. When
+  the module is deactivated, its hints at documents are deleted and accepted links stay.
+- An older core ignores `relations`. The AI module sends them only with the switch **Hints of related documents** on
+  (`relation_hints`, off by default) and only when the catalogue contains linking targets; it never calls the model
+  additionally because of them (an item for which the rules supply everything — `rules_complete` — gets no hints of
+  related documents).
 
-Od jádra 0.20.0 (reporty) aditivně scope **`stats:read`** a tři souhrnné dotazy nad živými tabulkami (nikdy nad
-auditem). Vracejí jen id, počty, data, částky a stavy — žádné názvy, texty, e-maily ani přílohy; role uživatelů se
-neuplatní (celý systém). Každý příkaz do databáze má strop doby 5 s (jinak 503 `stats_timeout`; `dated-documents`
-jich pošle až pět) a dotazy mají limit 60 za minutu na token.
-Podrobnosti a příklady v [`api/ext-v1.yaml`](api/ext-v1.yaml).
+Since core 0.20.0 (reports), as additive changes, the scope **`stats:read`** and three summary requests over the live
+tables (never over the audit). They return only ids, counts, dates, amounts and statuses — no names, texts, emails or
+attachments; the roles of users do not apply (the whole system). Every database statement has a time cap of 5 s
+(otherwise 503 `stats_timeout`; `dated-documents` sends up to five of them), and the requests have a limit of 60 per
+minute per token. Details and examples in [`api/ext-v1.yaml`](api/ext-v1.yaml).
 
-- `GET /stats/documents?from&to&tz&bucket[&department_id]` — založené doklady po obdobích (`day` nejvýše 92,
-  `week` od pondělí 106, `month` 36 období) a typech: `[{period, document_type_id, count}]`; jen nenulové kombinace,
-  víc než 1 000 řádků = 422 `too_many_rows` (nic se neořízne). Hranice období počítá jádro v pásmu `tz` (IANA; jinak
-  422 `invalid_timezone`).
-- `GET /stats/decisions?from&to&tz[&department_id]` — rozhodnutí schvalovatelů (nejvýše 366 dní) podle člověka
-  a výsledku: `[{user_id, outcome, count, timed, avg_seconds, max_seconds}]`; doby `TIMESTAMPDIFF` od aktivace kroku,
-  jen kroky s časem aktivace; oddělení = oddělení schvalovacího kola.
+- `GET /stats/documents?from&to&tz&bucket[&department_id]` — documents created, by period (`day` at most 92,
+  `week` from Monday 106, `month` 36 periods) and type: `[{period, document_type_id, count}]`; only non-zero
+  combinations, more than 1,000 rows = 422 `too_many_rows` (nothing is cut off). The core computes the boundaries of the
+  periods in the time zone `tz` (IANA; otherwise 422 `invalid_timezone`).
+- `GET /stats/decisions?from&to&tz[&department_id]` — decisions of approvers (at most 366 days) by person and outcome:
+  `[{user_id, outcome, count, timed, avg_seconds, max_seconds}]`; durations `TIMESTAMPDIFF` from the activation of the
+  step, only steps with an activation time; the department = the department of the approval round.
 - `GET /stats/dated-documents?type_id&date_field&(date_before | date_from&date_to)[&status][&value_field][&limit][&cursor]`
-  — doklady typu podle data v poli (`limit` nejvýše 1 000, kurzor, řazení podle id): `{document_id, status,
-  department_id, date, value, approval}`; hodnota jen z verzí typu, kde má pole daný typ (P-11), částka jako
-  `{value: "1234.5000", currency}`, číslo s `currency: null`; na první stránce `meta.without_date` po stavech
-  (bez ohledu na období).
+  — documents of a type by the date in a field (`limit` at most 1,000, a cursor, sorted by id): `{document_id, status,
+  department_id, date, value, approval}`; the value only from type versions where the field has the given type (P-11), an
+  amount as `{value: "1234.5000", currency}`, a number with `currency: null`; on the first page `meta.without_date` by
+  status (regardless of the period).
 
-Od jádra 0.29.0 (kontrola archivu) se mění jen chybové odpovědi u souborů; nová trasa ani scope nepřibyly a nálezy
-kontroly archivu externí API nevrací:
+Since core 0.29.0 (archive check), only the error answers for files change; no new route or scope was added, and the
+external API does not return the findings of the archive check:
 
-- `GET /documents/{id}/files/{fileId}/download` — když soubor přílohy v úložišti chybí, odpoví **410**
-  `{"error": {"code": "file_missing", "message": "The stored file is missing."}}` (dřív 503). Opakování nepomůže,
-  dokud správce soubor neobnoví ze zálohy; modul má 410 brát jako konečnou chybu.
-- Výpadek úložiště souborů (nedostupný disk, nečitelný adresář) vrací na **každé** trase, i při nahrání souboru
-  `POST /documents/{id}/files`, **503**
-  `{"error": {"code": "storage_unavailable", "message": "File storage is unavailable."}}`; dřív
-  `{"message": "File storage is unavailable."}` bez obálky. Výpadek je přechodný, opakování později smysl má.
+- `GET /documents/{id}/files/{fileId}/download` — when the file of an attachment is missing from the storage, it answers
+  **410** `{"error": {"code": "file_missing", "message": "The stored file is missing."}}` (previously 503). Trying again
+  does not help until the administrator restores the file from a backup; the module should treat 410 as a final error.
+- A failure of the file storage (an unavailable disk, an unreadable directory) returns **503**
+  `{"error": {"code": "storage_unavailable", "message": "File storage is unavailable."}}` on **every** route, including
+  the upload of a file `POST /documents/{id}/files`; previously `{"message": "File storage is unavailable."}` without
+  the envelope. The failure is temporary, and trying again later makes sense.
 
-Od jádra 0.30.0 (import z e-mailu) aditivně:
+Since core 0.30.0 (import from email), as additive changes:
 
-- `GET /inbox` a `GET /inbox/{id}` — nepovinné `source` = `{kind}`, `kind` je `folder` (sledovaný adresář nebo
-  nahraný soubor) nebo `mail` (příloha zprávy z e-mailové schránky). Modul dostane **jen druh zdroje**: odesílatel,
-  předmět, datum zprávy ani schránka se externím API ani webhookem nikdy nevracejí (osobní údaje třetích osob).
-  Webhook `inbox.item_imported` se nemění. `rule_suggestion` počítají stejná pravidla jako webové rozhraní, u položky
-  z e-mailu tedy i s podmínkami na odesílatele, předmět a schránku. Klient, který `source` nezná, ho ignoruje.
+- `GET /inbox` and `GET /inbox/{id}` — an optional `source` = `{kind}`, `kind` is `folder` (the watched folder or an
+  uploaded file) or `mail` (an attachment of a message from a mailbox). The module gets **only the kind of the source**:
+  neither the external API nor a webhook ever returns the sender, the subject, the date of the message or the mailbox
+  (personal data of third parties). The webhook `inbox.item_imported` does not change. `rule_suggestion` is computed by
+  the same rules as in the web interface, so for an item from email also with conditions on the sender, the subject and
+  the mailbox. A client that does not know `source` ignores it.
 
-Od jádra 0.31.0 (hromadné změny) se externí API ani tvar webhooků nemění: žádná nová trasa, scope ani událost
-a hromadnou změnu přes externí API spustit nejde. Mění se jen množství událostí: hromadná změna oddělení nebo hodnoty
-pole pošle jednu `document.updated` za každý změněný doklad, až stovky najednou ([Katalog událostí](#katalog-událostí)).
-Z importu z e-mailu ubylo připojení schránky Microsoft 365; externí API o schránkách nic nevrací, pro moduly se tím nic
-nemění.
+Since core 0.31.0 (bulk changes), neither the external API nor the form of the webhooks changes: there is no new route,
+scope or event, and a bulk change cannot be started through the external API. Only the number of events changes: a bulk
+change of the department or of a field value sends one `document.updated` for every changed document, up to hundreds at
+once ([Catalogue of events](#catalogue-of-events)). Connecting a Microsoft 365 mailbox was removed from the import from
+email; the external API returns nothing about mailboxes, so this changes nothing for modules.
 
-Od jádra 0.34.0 (vyloučení u Příchozích) se mění odpovědi dvou existujících tras a detail odmítnuté položky; nová
-trasa, scope ani událost nepřibyly. Je to výjimka pro zpřísnění ochrany dat (výše) a týká se jen modulu, který
-deklaruje vyhrazená pole `exclude_departments` nebo `exclude_types` a správce je vyplnil ([Nastavení modulu
-v Administraci](#nastavení-modulu-v-administraci-od-0120)):
+Since core 0.34.0 (exclusions in the Inbox), the answers of two existing routes and the detail of a refused item change;
+no new route, scope or event was added. It is the exception for stricter data protection (above) and concerns only a
+module that declares the reserved fields `exclude_departments` or `exclude_types` and whose administrator has filled
+them in ([Module settings in Administration](#module-settings-in-administration-since-0120)):
 
-- `GET /inbox/{id}/text` a `PUT /inbox/{id}/suggestion` vrátí u položky, kterou modul podle vyloučení dostat nesmí,
-  **403** ve standardní obálce s kódem `item_excluded` („The item belongs to a department or type this module
-  excludes.“), nebo `item_unclassified` („The rules do not place the item; with exclusions set, its text is not given
-  out.“). Odpověď nenese text, název oddělení ani typu. Opakování nepomůže, dokud se nezmění pravidla zatřídění nebo
-  nastavení modulu; modul má položku přeskočit, ne hlásit chybu (AI modul: `excluded_by_core`, `unclassified_by_core`).
-  Jiný 403 (`scope_missing`) zůstává chybou.
-- `GET /inbox/{id}` — u takové položky `rule_suggestion.fields` = `[]` a `rule_suggestion.references` = `0` (obojí
-  se počítá z textu). Typ a oddělení zůstávají, jak je určí pravidla (u nezatříděné položky je `rule_suggestion`
-  `null`, u položky bez oddělení `department` `null`); tvar odpovědi se nemění.
-- Modul, který nové kódy nezná, dostane 403 jako jinou chybu; text ani tak nedostane. Modul bez těchto polí
-  (Reporty, ukázkové moduly) se nemění. Na čtení dokladů, hledání, příloh a statistik se vyloučení neuplatní.
+- For an item that the module may not get because of the exclusion, `GET /inbox/{id}/text` and
+  `PUT /inbox/{id}/suggestion` return **403** in the standard envelope with the code `item_excluded` (“The item belongs
+  to a department or type this module excludes.”) or `item_unclassified` (“The rules do not place the item; with
+  exclusions set, its text is not given out.”). The answer does not carry the text or the name of the department or
+  type. Trying again does not help until the classification rules or the module settings change; the module should skip
+  the item, not report an error (the AI module: `excluded_by_core`, `unclassified_by_core`). Any other 403
+  (`scope_missing`) remains an error.
+- `GET /inbox/{id}` — for such an item `rule_suggestion.fields` = `[]` and `rule_suggestion.references` = `0` (both are
+  computed from the text). The type and the department stay as the rules determine them (for an unclassified item
+  `rule_suggestion` is `null`, for an item without a department `department` is `null`); the form of the answer does not
+  change.
+- A module that does not know the new codes gets the 403 as any other error; it still does not get the text. Nothing
+  changes for a module without these fields (Reports, the example modules). The exclusion does not apply to reading
+  documents, search, attachments and statistics.

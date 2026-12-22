@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Documents\CompanyIdentifiers;
 use App\Documents\DocumentLinks;
+use App\Models\ApprovalStep;
 use App\Models\AuditEvent;
 use App\Models\ClassificationRule;
 use App\Models\Counterparty;
@@ -21,6 +22,7 @@ use App\Models\User;
 use App\Settings\AppSettings;
 use App\System\DemoData;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\Sanctum;
@@ -40,11 +42,12 @@ class DemoSeedTest extends TestCase
     }
 
     /**
+     * @param  array<string, string>  $options
      * @return array{0: int, 1: string}
      */
-    private function demoSeed(): array
+    private function demoSeed(array $options = []): array
     {
-        $code = Artisan::call('contexico:demo-seed');
+        $code = Artisan::call('contexico:demo-seed', $options);
 
         return [$code, Artisan::output()];
     }
@@ -230,6 +233,112 @@ class DemoSeedTest extends TestCase
             $suggested = array_column($result['fields'], 'value', 'key');
             foreach ($values as $key => $value) {
                 $this->assertSame($value, $suggested[$key] ?? null, $file.': '.$key);
+            }
+        }
+    }
+
+    public function test_an_english_installation_gets_the_demo_data_in_english(): void
+    {
+        config(['app.locale' => 'en']);
+
+        [$code, $output] = $this->demoSeed();
+
+        $this->assertSame(0, $code, $output);
+        $this->assertStringContainsString('(English)', $output);
+        $this->assertStringContainsString('examples/demo-files/en', $output);
+        $this->assertEqualsCanonicalizing(['Finance', 'Sales', 'IT'], Department::query()->pluck('name')->all());
+        $this->assertEqualsCanonicalizing(['invoice', 'contract', 'purchase_order'], DocumentType::query()->pluck('code')->all());
+        $this->assertSame(['Invoices' => ['Invoice'], 'Contracts' => ['Contract'], 'Purchase orders' => ['Purchase order']], DocumentGroup::query()->orderBy('sort_order')->get()
+            ->mapWithKeys(fn (DocumentGroup $group) => [$group->name => $group->types()->pluck('name')->all()])->all());
+        $clerk = Role::query()->where('name', 'Clerk')->sole();
+        $manager = Role::query()->where('name', 'Manager')->sole();
+        $this->assertSame([['Invoice'], true, 'clerk'], [$clerk->documentTypes()->pluck('name')->all(), $clerk->can_process_inbox, $clerk->name_key]);
+        $this->assertEqualsCanonicalizing(['Invoice', 'Purchase order', 'Contract'], $manager->documentTypes()->pluck('name')->all());
+        $this->assertEqualsCanonicalizing(['demo.accountant@example.test', 'demo.sales@example.test', 'demo.manager@example.test', 'demo.director@example.test'], User::query()->whereKeyNot($this->admin->id)->pluck('email')->all());
+        $this->assertSame([$clerk->id, $manager->id], [User::query()->where('email', 'demo.accountant@example.test')->value('role_id'), User::query()->where('email', 'demo.manager@example.test')->value('role_id')]);
+        $this->assertSame([3, 12], [ClassificationRule::query()->count(), FieldExtractionRule::query()->count()]);
+        $this->assertSame(['Contract' => true, 'Invoice' => true, 'Purchase order' => true], DocumentType::query()->orderBy('name')->get()
+            ->mapWithKeys(fn (DocumentType $type) => [$type->name => $type->counterparties])->all());
+        $this->assertSame(['EUR', 'EUR', 'USD'], Document::query()->whereHas('type', fn ($q) => $q->where('code', 'invoice'))->orderBy('id')->get()
+            ->map(fn (Document $document) => $document->metadata['amount_total']['currency'] ?? null)->all(), 'Two invoices in euros, one in dollars.');
+        $this->assertEqualsCanonicalizing(['Approved (demo).', 'The price quote attachment is missing (demo).'], ApprovalStep::query()->whereNotNull('comment')->pluck('comment')->all());
+
+        app(DocumentLinks::class)->refreshMany();
+        $names = Document::query()->pluck('name', 'id');
+        $pairs = DocumentLink::query()->get()->map(function (DocumentLink $link) use ($names) {
+            $pair = [$names[$link->document_a_id], $names[$link->document_b_id]];
+            sort($pair);
+
+            return implode(' – ', $pair);
+        })->sort()->values()->all();
+        $this->assertSame([
+            'Contract CT-2026-0001 (rejected) – Invoice INV-2026-0002 (awaiting approval)',
+            'Invoice INV-2026-0001 (draft) – Purchase order PO-2026-0001',
+            'Invoice INV-2026-0002 (awaiting approval) – Purchase order PO-2026-0002',
+        ], $pairs);
+        $approved = Document::query()->where('name', 'Invoice INV-2026-0003 (approved)')->sole();
+        $this->assertSame(['not_found'], array_column(app(DocumentLinks::class)->relatedFor($this->admin, $approved)['references'], 'state'), 'PO-2026-0099 is not in the archive.');
+        $supplier = Counterparty::query()->sole();
+        $this->assertSame(['Demo Supplies Ltd.', Counterparty::NAME_FROM_SYSTEM], [$supplier->name, $supplier->name_source]);
+        $this->assertSame([['ico' => DemoData::OUR_COMPANY_ICO, 'dic' => null]], app(AppSettings::class)->ourCompany());
+    }
+
+    public function test_the_demo_follows_the_default_language_set_in_administration(): void
+    {
+        app(AppSettings::class)->set(Request::create('/', 'PUT'), $this->admin, AppSettings::DEFAULT_LOCALE, 'en');
+
+        [$code, $output] = $this->demoSeed();
+
+        $this->assertSame([0, ['Contract', 'Invoice', 'Purchase order']], [$code, DocumentType::query()->orderBy('name')->pluck('name')->all()], $output);
+    }
+
+    public function test_the_locale_option_overrides_the_language_of_the_instance(): void
+    {
+        config(['app.locale' => 'en']);
+
+        [$code, $output] = $this->demoSeed(['--locale' => 'cs']);
+
+        $this->assertSame([0, ['Faktura', 'Objednávka', 'Smlouva']], [$code, DocumentType::query()->orderBy('name')->pluck('name')->all()], $output);
+        $this->assertStringContainsString('examples/demo-files ', $output);
+    }
+
+    public function test_an_unknown_locale_is_refused_untouched(): void
+    {
+        [$code, $output] = $this->demoSeed(['--locale' => 'de']);
+
+        $this->assertSame([1, 0, 0, false], [$code, Department::query()->count(), DocumentType::query()->count(), app(DemoData::class)->alreadySeeded()]);
+        $this->assertStringContainsString('cs, en', $output);
+    }
+
+    public function test_the_english_demo_rules_suggest_the_type_and_values_of_the_english_demo_files(): void
+    {
+        $this->demoSeed(['--locale' => 'en']);
+        Sanctum::actingAs($this->admin);
+        $script = str_replace('\n', "\n", (string) file_get_contents(base_path('examples/demo-files/make-demo-files.sh')));
+
+        foreach ([
+            'demo-invoice' => ["Invoice\nSupplier: Demo Supplies Ltd., Company ID: 12345678\nCustomer: Demo Customer Inc., Company ID: 87654321\nInvoice No.: INV-2026-1001\nPayment reference: 20261001\nInvoice date: 1 October 2026\nDue date: 15 October 2026\nTotal due: EUR 24,200.00\n", 'Invoices (demo)',
+                ['invoice_number' => 'INV-2026-1001', 'variable_symbol' => '20261001', 'due_date' => '2026-10-15', 'amount_total' => ['value' => 24200, 'currency' => 'EUR'], 'supplier_ico' => '12345678', 'customer_ico' => '87654321']],
+            'demo-contract' => ["Purchase Contract No. CT-2026-0042\nSeller: Demo Supplies Ltd., Company ID: 12345678\nBuyer: Demo Customer Inc., Company ID: 87654321\nSubject: supply of office furniture\nPurchase price: EUR 150,000.00\nDate of signature: 2 October 2026\nValid until: 31 December 2027\n", 'Contracts (demo)',
+                ['contract_number' => 'CT-2026-0042', 'valid_to' => '2027-12-31']],
+            'demo-invoice-two-columns' => ["Invoice No. INV-2026-1002\nSupplier:                               Customer:\nDemo Supplies Ltd.                      Demo Customer Inc.\nCompany ID: 12345678                    Company ID: 87654321\nInvoice No.: INV-2026-1002              Due date: 30 October 2026\nTotal                                   EUR 1,000.00\nTotal due                               EUR 12,100.00\n", 'Invoices (demo)',
+                ['invoice_number' => 'INV-2026-1002', 'due_date' => '2026-10-30', 'amount_total' => ['value' => 12100, 'currency' => 'EUR'], 'supplier_ico' => '12345678', 'customer_ico' => '87654321']],
+            'demo-purchase-order' => ["Purchase Order No. PO-DEMO-0101\nSupplier: Demo Supplies Ltd., Company ID: 12345678\nCustomer: Demo Customer Inc., Company ID: 87654321\nUnder the framework agreement No. AGR-DEMO-007 we order:\n20 office chairs\nOrder date: 1 October 2026\nTotal: EUR 60,500.00\n", 'Purchase orders (demo)',
+                ['order_number' => 'PO-DEMO-0101']],
+            'demo-framework-agreement' => ["Framework Agreement No. AGR-DEMO-007\nSeller: Demo Supplies Ltd., Company ID: 12345678\nBuyer: Demo Customer Inc., Company ID: 87654321\nSubject: ongoing supplies of office furniture\nDate of signature: 1 September 2026\nValid until: 31 December 2027\n", 'Contracts (demo)',
+                ['contract_number' => 'AGR-DEMO-007', 'valid_to' => '2027-12-31']],
+            'demo-invoice-for-order' => ["Invoice\nSupplier: Demo Supplies Ltd., Company ID: 12345678\nCustomer: Demo Customer Inc., Company ID: 87654321\nInvoice No.: INV-DEMO-0042\nYour PO number: PO-DEMO-0101\nUnder agreement No. AGR-DEMO-007\nDue date: 20 October 2026\nTotal due: EUR 60,500.00\n", 'Invoices (demo)',
+                ['invoice_number' => 'INV-DEMO-0042', 'order_number' => 'PO-DEMO-0101', 'contract_number' => 'AGR-DEMO-007']],
+            'demo-credit-note' => ["Credit Note No. CN-DEMO-0044\nSupplier: Demo Supplies Ltd., Company ID: 12345678\nCredit note for invoice INV-DEMO-0042\nReason: return of 2 office chairs\nTotal: EUR -6,050.00\n", 'Invoices (demo)',
+                ['invoice_number' => null, 'amount_total' => null]],
+        ] as $file => [$text, $rule, $values]) {
+            $this->assertStringContainsString($text, $script, $file.': the test text is the text of the demo file.');
+            $this->assertFileExists(base_path('examples/demo-files/en/'.$file.'.pdf'));
+            $result = $this->postJson('/api/classification/test', ['text' => $text, 'filename' => $file.'.pdf'])->assertOk()->json('data');
+            $this->assertSame($rule, $result['winner']['name'], $file);
+            $suggested = array_column($result['fields'], 'value', 'key');
+            foreach ($values as $key => $value) {
+                $this->assertEquals($value, $suggested[$key] ?? null, $file.': '.$key);
             }
         }
     }

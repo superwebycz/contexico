@@ -85,7 +85,8 @@ a `description_en` karet, pokud jsou vyplněné; jinak, a v každém dalším ja
 `label` a `help`. Platí to všude, kde jádro modul jmenuje (Moduly, aktivační dialog, Nastavení, Stav systému,
 Reporty, Propojení, Příchozí, Související doklady, historie a audit). Nové jsou `name_en`, `description_en`
 a `description_en` karty; `label_en` a `help_en` jádro přijímá od 0.12.0, ukazuje je ale až od 0.21.0. Texty se
-vypisují jen jako prostý text se stejnými limity. Volby `{value, label}` mají jen jeden jazyk. Starší jádro
+vypisují jen jako prostý text se stejnými limity. Pevné volby smějí mít od 0.34.4 `label_en` (starší jádro ho
+ignoruje); volby, které dodá sám modul (`options_from_module`), jsou v jazyce `locale` z dotazu. Starší jádro
 `name_en` a `description_en` ignoruje s varováním `unknown_field:…`, proto důležité upozornění (např. že text dokladů
 odchází poskytovateli) patří i do základního `description`. Kopie názvu u tokenu modulu (`api_clients.name`) se
 nepřekládá.
@@ -244,7 +245,8 @@ Modul si pole nastavení nese sám v manifestu; Contexico z nich vykreslí formu
 - `settings` (nepovinné, nejvýše 30 polí): `{key, label, label_en, type, required, default, min, max, help,
   help_en, options, options_from_module, show_if, group}`; `type` = `text`, `secret`, `url`, `number`, `boolean`,
   `select`; `secret` nemá výchozí hodnotu a po uložení se nikdy nevrací (jen `is_set`); `options` = pevné
-  volby `{value, label}`, `options_from_module: true` = volby dodá modul; `show_if: {key, equals}`;
+  volby `{value, label, label_en}` (`label` i nepovinné `label_en` nejvýše 80 znaků; `label_en` od 0.34.4),
+  `options_from_module: true` = volby dodá modul; `show_if: {key, equals}`;
   `group` = klíč karty.
 - **Meze čísla (od 0.33.0):** pole `number` smí mít nepovinné celé `min` a `max` (nejvýše ±999 999 999 999,
   `min` ≤ `max`, `default` uvnitř mezí; jinak `settings_invalid_range`); u jiných typů se klíče ignorují. Uložení

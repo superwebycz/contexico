@@ -24,7 +24,7 @@ echo "$out" | tail -8
 
 step "QG-5 Test count must not drop below baseline"
 count=$(echo "$out" | sed 's/\x1b\[[0-9;]*m//g' | grep -oE '[0-9]+ passed|"passed":[0-9]+' | grep -oE '[0-9]+' | head -1)
-min=4217
+min=4224
 echo "tests: ${count:-0}, baseline: $min"
 [ "${count:-0}" -ge "$min" ] || { echo "FAILED: fewer tests than baseline"; fail=1; }
 skipped=$(echo "$out" | sed 's/\x1b\[[0-9;]*m//g' | grep -oE '[0-9]+ skipped|"skipped":[0-9]+' | grep -oE '[0-9]+' | head -1)

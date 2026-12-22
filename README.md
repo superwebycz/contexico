@@ -138,7 +138,8 @@ php artisan contexico:install     # app key, migrations, first administrator
 php artisan serve                 # for a trial; queue and scheduler: see docs/administration.md
 ```
 
-Demo data on a fresh installation: `php artisan contexico:demo-seed`.
+Demo data on a fresh installation: `php artisan contexico:demo-seed` (in the default language of the instance;
+`--locale=en` or `--locale=cs` chooses another; demo files in [`examples/demo-files`](examples/demo-files/README.md)).
 
 ## Documentation
 

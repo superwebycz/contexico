@@ -46,14 +46,71 @@ class DemoData
 
     public const SUPPLIER_ICO = '12345678';
 
-    /**
-     * login => name (all ordinary users)
-     */
-    public const USERS = [
-        'demo.ucetni' => 'Účetní (ukázka)',
-        'demo.obchod' => 'Obchodník (ukázka)',
-        'demo.vedouci' => 'Vedoucí financí (ukázka)',
-        'demo.reditel' => 'Ředitel (ukázka)',
+    private const TEXTS = [
+        'cs' => [
+            'user.accountant' => 'demo.ucetni', 'user.accountant.name' => 'Účetní (ukázka)',
+            'user.sales' => 'demo.obchod', 'user.sales.name' => 'Obchodník (ukázka)',
+            'user.manager' => 'demo.vedouci', 'user.manager.name' => 'Vedoucí financí (ukázka)',
+            'user.director' => 'demo.reditel', 'user.director.name' => 'Ředitel (ukázka)',
+            'role.clerk' => 'Referent', 'role.clerk.description' => 'Zpracovává faktury (ukázka)',
+            'role.lead' => 'Vedoucí', 'role.lead.description' => 'Faktury, objednávky a smlouvy (ukázka)',
+            'department.finance' => 'Finanční', 'department.sales' => 'Obchodní', 'department.it' => 'IT',
+            'level.manager' => 'Vedoucí financí', 'level.director' => 'Ředitel',
+            'type.invoice' => 'Faktura', 'code.invoice' => 'faktura', 'group.invoice' => 'Faktury',
+            'type.contract' => 'Smlouva', 'code.contract' => 'smlouva', 'group.contract' => 'Smlouvy',
+            'type.order' => 'Objednávka', 'code.order' => 'objednavka', 'group.order' => 'Objednávky',
+            'field.invoice_number' => 'Číslo faktury', 'field.variable_symbol' => 'Variabilní symbol', 'field.due_date' => 'Datum splatnosti',
+            'field.invoice_total' => 'Celkem k úhradě', 'field.supplier_ico' => 'IČO dodavatele', 'field.customer_ico' => 'IČO odběratele',
+            'field.order_number' => 'Číslo objednávky', 'field.contract_number' => 'Číslo smlouvy', 'field.price' => 'Cena', 'field.valid_to' => 'Platnost do',
+            'field.supplier' => 'Dodavatel', 'field.order_total' => 'Celkem',
+            'rule.invoice' => 'Faktury (ukázka)', 'words.invoice' => "faktura\ndaňový doklad\ninvoice",
+            'rule.order' => 'Objednávky (ukázka)', 'words.order' => "objednávka\npurchase order",
+            'rule.contract' => 'Smlouvy (ukázka)', 'words.contract' => 'smlouva', 'filename.invoice' => 'faktura',
+            'label.invoice_number' => 'Číslo faktury', 'label.variable_symbol' => 'Variabilní symbol', 'label.due_date' => 'Datum splatnosti',
+            'label.invoice_total' => 'Celkem k úhradě', 'label.company_id' => 'IČO', 'label.supplier' => 'Dodavatel',
+            'label.invoice_order' => "Číslo objednávky\nYour PO number", 'label.invoice_contract' => 'Dle smlouvy č.',
+            'label.order_number' => "Objednávka č.\nPO Number", 'pattern.contract' => '(KS-\d{4}-\d{4})', 'label.framework' => 'Rámcová smlouva č.',
+            'label.valid_to' => 'Platnost do',
+            'number.order.1' => 'OBJ-2026-0001', 'number.order.2' => 'OBJ-2026-0002', 'number.order.missing' => 'OBJ-2026-0099',
+            'number.invoice.1' => 'FV-2026-0001', 'number.invoice.2' => 'FV-2026-0002', 'number.invoice.3' => 'FV-2026-0003', 'number.contract' => 'KS-2026-0001',
+            'doc.order' => 'Objednávka %s', 'doc.invoice.draft' => 'Faktura %s (koncept)', 'doc.invoice.waiting' => 'Faktura %s (ke schválení)',
+            'doc.invoice.approved' => 'Faktura %s (schválená)', 'doc.contract.rejected' => 'Smlouva %s (zamítnutá)',
+            'currency' => 'CZK', 'currency.other' => 'EUR',
+            'comment.approved' => 'Schváleno (ukázka).', 'comment.rejected' => 'Chybí příloha s cenovou nabídkou (ukázka).',
+            'supplier' => 'Ukázková dodávka s.r.o.', 'files' => 'examples/demo-files',
+        ],
+        'en' => [
+            'user.accountant' => 'demo.accountant', 'user.accountant.name' => 'Accountant (demo)',
+            'user.sales' => 'demo.sales', 'user.sales.name' => 'Salesperson (demo)',
+            'user.manager' => 'demo.manager', 'user.manager.name' => 'Finance manager (demo)',
+            'user.director' => 'demo.director', 'user.director.name' => 'Director (demo)',
+            'role.clerk' => 'Clerk', 'role.clerk.description' => 'Processes invoices (demo)',
+            'role.lead' => 'Manager', 'role.lead.description' => 'Invoices, purchase orders and contracts (demo)',
+            'department.finance' => 'Finance', 'department.sales' => 'Sales', 'department.it' => 'IT',
+            'level.manager' => 'Finance manager', 'level.director' => 'Director',
+            'type.invoice' => 'Invoice', 'code.invoice' => 'invoice', 'group.invoice' => 'Invoices',
+            'type.contract' => 'Contract', 'code.contract' => 'contract', 'group.contract' => 'Contracts',
+            'type.order' => 'Purchase order', 'code.order' => 'purchase_order', 'group.order' => 'Purchase orders',
+            'field.invoice_number' => 'Invoice number', 'field.variable_symbol' => 'Payment reference', 'field.due_date' => 'Due date',
+            'field.invoice_total' => 'Total due', 'field.supplier_ico' => 'Supplier company ID', 'field.customer_ico' => 'Customer company ID',
+            'field.order_number' => 'Purchase order number', 'field.contract_number' => 'Contract number', 'field.price' => 'Price', 'field.valid_to' => 'Valid until',
+            'field.supplier' => 'Supplier', 'field.order_total' => 'Total',
+            'rule.invoice' => 'Invoices (demo)', 'words.invoice' => "invoice\ncredit note",
+            'rule.order' => 'Purchase orders (demo)', 'words.order' => 'purchase order',
+            'rule.contract' => 'Contracts (demo)', 'words.contract' => "contract\nagreement", 'filename.invoice' => 'invoice',
+            'label.invoice_number' => 'Invoice No.', 'label.variable_symbol' => 'Payment reference', 'label.due_date' => 'Due date',
+            'label.invoice_total' => 'Total due', 'label.company_id' => 'Company ID', 'label.supplier' => 'Supplier',
+            'label.invoice_order' => 'Your PO number', 'label.invoice_contract' => 'Under agreement No.',
+            'label.order_number' => "Purchase Order No.\nPO Number", 'pattern.contract' => '(CT-\d{4}-\d{4})', 'label.framework' => 'Framework Agreement No.',
+            'label.valid_to' => 'Valid until',
+            'number.order.1' => 'PO-2026-0001', 'number.order.2' => 'PO-2026-0002', 'number.order.missing' => 'PO-2026-0099',
+            'number.invoice.1' => 'INV-2026-0001', 'number.invoice.2' => 'INV-2026-0002', 'number.invoice.3' => 'INV-2026-0003', 'number.contract' => 'CT-2026-0001',
+            'doc.order' => 'Purchase order %s', 'doc.invoice.draft' => 'Invoice %s (draft)', 'doc.invoice.waiting' => 'Invoice %s (awaiting approval)',
+            'doc.invoice.approved' => 'Invoice %s (approved)', 'doc.contract.rejected' => 'Contract %s (rejected)',
+            'currency' => 'EUR', 'currency.other' => 'USD',
+            'comment.approved' => 'Approved (demo).', 'comment.rejected' => 'The price quote attachment is missing (demo).',
+            'supplier' => 'Demo Supplies Ltd.', 'files' => 'examples/demo-files/en',
+        ],
     ];
 
     public function __construct(
@@ -67,6 +124,21 @@ class DemoData
         private readonly Counterparties $counterparties,
         private readonly AuditLog $audit,
     ) {}
+
+    public function defaultLocale(): string
+    {
+        return $this->settings->defaultLocale();
+    }
+
+    public static function dataLocale(string $locale): string
+    {
+        return $locale === 'cs' ? 'cs' : 'en';
+    }
+
+    public static function filesPath(string $locale): string
+    {
+        return self::TEXTS[self::dataLocale($locale)]['files'];
+    }
 
     public function alreadySeeded(): bool
     {
@@ -91,60 +163,62 @@ class DemoData
     /**
      * @return array<string, string> e-mail => password (shown once, stored only hashed)
      */
-    public function seed(): array
+    public function seed(?string $locale = null): array
     {
-        return DB::transaction(function () {
+        $t = self::TEXTS[self::dataLocale($locale ?? $this->defaultLocale())];
+
+        return DB::transaction(function () use ($t) {
             $passwords = [];
             $users = [];
-            $referent = Role::query()->create(['name' => 'Referent', 'name_key' => 'referent', 'description' => 'Zpracovává faktury (ukázka)', 'all_types' => false, 'can_process_inbox' => true]);
-            $vedouci = Role::query()->create(['name' => 'Vedoucí', 'name_key' => 'vedouci', 'description' => 'Faktury, objednávky a smlouvy (ukázka)', 'all_types' => false, 'can_process_inbox' => false]);
-            $roles = ['demo.ucetni' => $referent, 'demo.vedouci' => $vedouci];
-            foreach (self::USERS as $login => $name) {
+            $clerk = Role::query()->create(['name' => $t['role.clerk'], 'name_key' => Role::key($t['role.clerk']), 'description' => $t['role.clerk.description'], 'all_types' => false, 'can_process_inbox' => true]);
+            $lead = Role::query()->create(['name' => $t['role.lead'], 'name_key' => Role::key($t['role.lead']), 'description' => $t['role.lead.description'], 'all_types' => false, 'can_process_inbox' => false]);
+            $roles = ['accountant' => $clerk, 'manager' => $lead];
+            foreach (['accountant', 'sales', 'manager', 'director'] as $who) {
                 $password = PasswordPolicy::temporary();
-                $user = $this->accounts->createDemoUser($name, $login.'@example.test', $password, $roles[$login] ?? null);
-                $users[$login] = $user;
+                $user = $this->accounts->createDemoUser($t["user.$who.name"], $t["user.$who"].'@example.test', $password, $roles[$who] ?? null);
+                $users[$who] = $user;
                 $passwords[$user->email] = $password;
             }
 
-            $finance = Department::create(['name' => 'Finanční', 'active' => true]);
-            $sales = Department::create(['name' => 'Obchodní', 'active' => true]);
-            Department::create(['name' => 'IT', 'active' => true]);
+            $finance = Department::create(['name' => $t['department.finance'], 'active' => true]);
+            $sales = Department::create(['name' => $t['department.sales'], 'active' => true]);
+            Department::create(['name' => $t['department.it'], 'active' => true]);
 
             $request = Request::create('/', 'POST', server: ['REMOTE_ADDR' => '127.0.0.1']);
-            $this->workflowsFor($request, $users, $finance, $sales);
+            $this->workflowsFor($request, $users, $finance, $sales, $t);
 
-            $invoice = DocumentType::create(['name' => 'Faktura', 'code' => 'faktura', 'version' => 1, 'active' => true]);
+            $invoice = DocumentType::create(['name' => $t['type.invoice'], 'code' => $t['code.invoice'], 'version' => 1, 'active' => true]);
             $invoice->defineFields([
-                ['key' => 'invoice_number', 'name' => 'Číslo faktury', 'data_type' => 'text', 'required' => true, 'options' => null],
-                ['key' => 'variable_symbol', 'name' => 'Variabilní symbol', 'data_type' => 'text', 'required' => false, 'options' => null],
-                ['key' => 'due_date', 'name' => 'Datum splatnosti', 'data_type' => 'date', 'required' => false, 'options' => null],
-                ['key' => 'amount_total', 'name' => 'Celkem k úhradě', 'data_type' => 'amount', 'required' => true, 'options' => null],
-                ['key' => 'supplier_ico', 'name' => 'IČO dodavatele', 'data_type' => 'text', 'required' => false, 'options' => null],
-                ['key' => 'customer_ico', 'name' => 'IČO odběratele', 'data_type' => 'text', 'required' => false, 'options' => null],
-                ['key' => 'order_number', 'name' => 'Číslo objednávky', 'data_type' => 'text', 'required' => false, 'options' => null],
-                ['key' => 'contract_number', 'name' => 'Číslo smlouvy', 'data_type' => 'text', 'required' => false, 'options' => null],
+                ['key' => 'invoice_number', 'name' => $t['field.invoice_number'], 'data_type' => 'text', 'required' => true, 'options' => null],
+                ['key' => 'variable_symbol', 'name' => $t['field.variable_symbol'], 'data_type' => 'text', 'required' => false, 'options' => null],
+                ['key' => 'due_date', 'name' => $t['field.due_date'], 'data_type' => 'date', 'required' => false, 'options' => null],
+                ['key' => 'amount_total', 'name' => $t['field.invoice_total'], 'data_type' => 'amount', 'required' => true, 'options' => null],
+                ['key' => 'supplier_ico', 'name' => $t['field.supplier_ico'], 'data_type' => 'text', 'required' => false, 'options' => null],
+                ['key' => 'customer_ico', 'name' => $t['field.customer_ico'], 'data_type' => 'text', 'required' => false, 'options' => null],
+                ['key' => 'order_number', 'name' => $t['field.order_number'], 'data_type' => 'text', 'required' => false, 'options' => null],
+                ['key' => 'contract_number', 'name' => $t['field.contract_number'], 'data_type' => 'text', 'required' => false, 'options' => null],
             ]);
-            $contract = DocumentType::create(['name' => 'Smlouva', 'code' => 'smlouva', 'version' => 1, 'active' => true]);
+            $contract = DocumentType::create(['name' => $t['type.contract'], 'code' => $t['code.contract'], 'version' => 1, 'active' => true]);
             $contract->defineFields([
-                ['key' => 'contract_number', 'name' => 'Číslo smlouvy', 'data_type' => 'text', 'required' => true, 'options' => null],
-                ['key' => 'price', 'name' => 'Cena', 'data_type' => 'amount', 'required' => false, 'options' => null],
-                ['key' => 'valid_to', 'name' => 'Platnost do', 'data_type' => 'date', 'required' => false, 'options' => null],
+                ['key' => 'contract_number', 'name' => $t['field.contract_number'], 'data_type' => 'text', 'required' => true, 'options' => null],
+                ['key' => 'price', 'name' => $t['field.price'], 'data_type' => 'amount', 'required' => false, 'options' => null],
+                ['key' => 'valid_to', 'name' => $t['field.valid_to'], 'data_type' => 'date', 'required' => false, 'options' => null],
             ]);
 
-            $order = DocumentType::create(['name' => 'Objednávka', 'code' => 'objednavka', 'version' => 1, 'active' => true]);
+            $order = DocumentType::create(['name' => $t['type.order'], 'code' => $t['code.order'], 'version' => 1, 'active' => true]);
             $order->defineFields([
-                ['key' => 'order_number', 'name' => 'Číslo objednávky', 'data_type' => 'text', 'required' => true, 'options' => null],
-                ['key' => 'supplier', 'name' => 'Dodavatel', 'data_type' => 'text', 'required' => false, 'options' => null],
-                ['key' => 'amount_total', 'name' => 'Celkem', 'data_type' => 'amount', 'required' => false, 'options' => null],
+                ['key' => 'order_number', 'name' => $t['field.order_number'], 'data_type' => 'text', 'required' => true, 'options' => null],
+                ['key' => 'supplier', 'name' => $t['field.supplier'], 'data_type' => 'text', 'required' => false, 'options' => null],
+                ['key' => 'amount_total', 'name' => $t['field.order_total'], 'data_type' => 'amount', 'required' => false, 'options' => null],
             ]);
-            foreach (['Faktury' => $invoice, 'Smlouvy' => $contract, 'Objednávky' => $order] as $groupName => $type) {
+            foreach ([[$t['group.invoice'], $invoice], [$t['group.contract'], $contract], [$t['group.order'], $order]] as [$groupName, $type]) {
                 $group = DocumentGroup::query()->create(['name' => $groupName, 'name_key' => Role::key($groupName), 'sort_order' => DocumentGroup::query()->count() + 1]);
                 $type->forceFill(['group_id' => $group->id])->save();
             }
-            $referent->documentTypes()->sync([$invoice->id]);
-            $vedouci->documentTypes()->sync([$invoice->id, $order->id, $contract->id]);
+            $clerk->documentTypes()->sync([$invoice->id]);
+            $lead->documentTypes()->sync([$invoice->id, $order->id, $contract->id]);
 
-            $this->rules($invoice, $contract, $order, $finance, $sales);
+            $this->rules($invoice, $contract, $order, $finance, $sales, $t);
             $admin = User::query()->whereHas('role', fn ($role) => $role->where('is_admin', true))->orderBy('id')->first();
             $settingsRequest = Request::create('/', 'POST', server: ['REMOTE_ADDR' => '127.0.0.1']);
             $settingsRequest->setUserResolver(fn () => $admin);
@@ -158,9 +232,9 @@ class DemoData
                 }
             }
             $this->settings->set($settingsRequest, $admin, AppSettings::OUR_COMPANY, [['ico' => self::OUR_COMPANY_ICO, 'dic' => null]]);
-            $this->documentsInStates($request, $users, $invoice, $contract, $order, $finance, $sales);
+            $this->documentsInStates($request, $users, $invoice, $contract, $order, $finance, $sales, $t);
             $this->links->refreshMany(documentIds: array_values(array_map('intval', Document::query()->orderBy('id')->pluck('id')->all())));
-            $this->counterparties->nameByIdentifier(CompanyIdentifiers::COMPANY, self::SUPPLIER_ICO, 'Ukázková dodávka s.r.o.');
+            $this->counterparties->nameByIdentifier(CompanyIdentifiers::COMPANY, self::SUPPLIER_ICO, $t['supplier']);
 
             DB::table('settings')->insert(['key' => self::MARKER, 'value' => json_encode(Carbon::now()->toIso8601String()), 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()]);
 
@@ -188,25 +262,29 @@ class DemoData
 
     /**
      * @param  array<string, User>  $users
+     * @param  array<string, string>  $t
      */
-    private function workflowsFor(Request $request, array $users, Department $finance, Department $sales): void
+    private function workflowsFor(Request $request, array $users, Department $finance, Department $sales, array $t): void
     {
-        $request->setUserResolver(fn () => $users['demo.vedouci']);
+        $request->setUserResolver(fn () => $users['manager']);
         $this->workflows->replace($request, $finance, [
-            ['level_order' => 1, 'name' => 'Vedoucí financí', 'approvers' => [$users['demo.vedouci']->id]],
-            ['level_order' => 2, 'name' => 'Ředitel', 'approvers' => [$users['demo.reditel']->id]],
+            ['level_order' => 1, 'name' => $t['level.manager'], 'approvers' => [$users['manager']->id]],
+            ['level_order' => 2, 'name' => $t['level.director'], 'approvers' => [$users['director']->id]],
         ]);
         $this->workflows->replace($request, $sales, [
-            ['level_order' => 1, 'name' => 'Ředitel', 'approvers' => [$users['demo.reditel']->id]],
+            ['level_order' => 1, 'name' => $t['level.director'], 'approvers' => [$users['director']->id]],
         ]);
     }
 
-    private function rules(DocumentType $invoice, DocumentType $contract, DocumentType $order, Department $finance, Department $sales): void
+    /**
+     * @param  array<string, string>  $t
+     */
+    private function rules(DocumentType $invoice, DocumentType $contract, DocumentType $order, Department $finance, Department $sales, array $t): void
     {
         foreach ([
-            ['Faktury (ukázka)', 10, $invoice, $finance, [['text', 'contains_any', "faktura\ndaňový doklad\ninvoice"]]],
-            ['Objednávky (ukázka)', 15, $order, $sales, [['text', 'contains_any', "objednávka\npurchase order"]]],
-            ['Smlouvy (ukázka)', 20, $contract, $sales, [['text', 'contains_any', 'smlouva'], ['filename', 'contains_any', 'faktura', true]]],
+            [$t['rule.invoice'], 10, $invoice, $finance, [['text', 'contains_any', $t['words.invoice']]]],
+            [$t['rule.order'], 15, $order, $sales, [['text', 'contains_any', $t['words.order']]]],
+            [$t['rule.contract'], 20, $contract, $sales, [['text', 'contains_any', $t['words.contract']], ['filename', 'contains_any', $t['filename.invoice'], true]]],
         ] as [$name, $priority, $type, $department, $conditions]) {
             $rule = (new ClassificationRule)->forceFill(['name' => $name, 'priority' => $priority, 'enabled' => true, 'document_type_id' => $type->id, 'department_id' => $department->id]);
             $rule->save();
@@ -216,19 +294,19 @@ class DemoData
         }
 
         foreach ([
-            [$invoice, 'invoice_number', ['method' => 'anchor', 'labels' => ['Číslo faktury'], 'read' => 'token']],
-            [$invoice, 'variable_symbol', ['method' => 'anchor', 'labels' => ['Variabilní symbol'], 'read' => 'token']],
-            [$invoice, 'due_date', ['method' => 'anchor', 'labels' => ['Datum splatnosti'], 'read' => 'line']],
-            [$invoice, 'amount_total', ['method' => 'anchor', 'labels' => ['Celkem k úhradě'], 'read' => 'line']],
+            [$invoice, 'invoice_number', ['method' => 'anchor', 'labels' => [$t['label.invoice_number']], 'read' => 'token']],
+            [$invoice, 'variable_symbol', ['method' => 'anchor', 'labels' => [$t['label.variable_symbol']], 'read' => 'token']],
+            [$invoice, 'due_date', ['method' => 'anchor', 'labels' => [$t['label.due_date']], 'read' => 'line']],
+            [$invoice, 'amount_total', ['method' => 'anchor', 'labels' => [$t['label.invoice_total']], 'read' => 'line']],
             // occurrence and scope: the first IČO after "Dodavatel" is the supplier's, the second IČO is the customer's
-            [$invoice, 'supplier_ico', ['method' => 'anchor', 'labels' => ['IČO'], 'read' => 'token', 'scope_after' => ['Dodavatel']]],
-            [$invoice, 'customer_ico', ['method' => 'anchor', 'labels' => ['IČO'], 'read' => 'token', 'occurrence' => 2]],
-            [$invoice, 'order_number', ['method' => 'anchor', 'labels' => ['Číslo objednávky', 'Your PO number'], 'read' => 'token']],
-            [$invoice, 'contract_number', ['method' => 'anchor', 'labels' => ['Dle smlouvy č.'], 'read' => 'token']],
-            [$order, 'order_number', ['method' => 'anchor', 'labels' => ['Objednávka č.', 'PO Number'], 'read' => 'token']],
-            [$contract, 'contract_number', ['method' => 'regex', 'pattern' => '(KS-\d{4}-\d{4})']],
-            [$contract, 'contract_number', ['method' => 'anchor', 'labels' => ['Rámcová smlouva č.'], 'read' => 'token', 'priority' => 2]],
-            [$contract, 'valid_to', ['method' => 'anchor', 'labels' => ['Platnost do'], 'read' => 'line']],
+            [$invoice, 'supplier_ico', ['method' => 'anchor', 'labels' => [$t['label.company_id']], 'read' => 'token', 'scope_after' => [$t['label.supplier']]]],
+            [$invoice, 'customer_ico', ['method' => 'anchor', 'labels' => [$t['label.company_id']], 'read' => 'token', 'occurrence' => 2]],
+            [$invoice, 'order_number', ['method' => 'anchor', 'labels' => explode("\n", $t['label.invoice_order']), 'read' => 'token']],
+            [$invoice, 'contract_number', ['method' => 'anchor', 'labels' => [$t['label.invoice_contract']], 'read' => 'token']],
+            [$order, 'order_number', ['method' => 'anchor', 'labels' => explode("\n", $t['label.order_number']), 'read' => 'token']],
+            [$contract, 'contract_number', ['method' => 'regex', 'pattern' => $t['pattern.contract']]],
+            [$contract, 'contract_number', ['method' => 'anchor', 'labels' => [$t['label.framework']], 'read' => 'token', 'priority' => 2]],
+            [$contract, 'valid_to', ['method' => 'anchor', 'labels' => [$t['label.valid_to']], 'read' => 'line']],
         ] as [$type, $key, $definition]) {
             (new FieldExtractionRule)->forceFill(['document_type_id' => $type->id, 'field_key' => $key, 'priority' => 1, 'occurrence' => 1, ...$definition])->save();
         }
@@ -236,47 +314,48 @@ class DemoData
 
     /**
      * @param  array<string, User>  $users
+     * @param  array<string, string>  $t
      */
-    private function documentsInStates(Request $request, array $users, DocumentType $invoice, DocumentType $contract, DocumentType $order, Department $finance, Department $sales): void
+    private function documentsInStates(Request $request, array $users, DocumentType $invoice, DocumentType $contract, DocumentType $order, Department $finance, Department $sales, array $t): void
     {
         $as = function (User $user) use ($request): Request {
             $request->setUserResolver(fn () => $user);
 
             return $request;
         };
-        $accountant = $users['demo.ucetni'];
-        $seller = $users['demo.obchod'];
+        $accountant = $users['accountant'];
+        $seller = $users['sales'];
 
-        foreach (['OBJ-2026-0001' => 1210, 'OBJ-2026-0002' => 24200] as $number => $total) {
-            $this->documents->create($as($seller), $seller, $order, $sales->id, 'Objednávka '.$number, [
-                'order_number' => $number, 'supplier' => 'Ukázková dodávka s.r.o.', 'amount_total' => ['value' => $total, 'currency' => 'CZK'],
+        foreach ([[$t['number.order.1'], 1210], [$t['number.order.2'], 24200]] as [$number, $total]) {
+            $this->documents->create($as($seller), $seller, $order, $sales->id, sprintf($t['doc.order'], $number), [
+                'order_number' => $number, 'supplier' => $t['supplier'], 'amount_total' => ['value' => $total, 'currency' => $t['currency']],
             ]);
         }
 
-        $this->documents->create($as($accountant), $accountant, $invoice, $finance->id, 'Faktura FV-2026-0001 (koncept)', [
-            'invoice_number' => 'FV-2026-0001', 'due_date' => '2026-11-15', 'amount_total' => ['value' => 1210, 'currency' => 'CZK'], 'order_number' => 'OBJ-2026-0001',
+        $this->documents->create($as($accountant), $accountant, $invoice, $finance->id, sprintf($t['doc.invoice.draft'], $t['number.invoice.1']), [
+            'invoice_number' => $t['number.invoice.1'], 'due_date' => '2026-11-15', 'amount_total' => ['value' => 1210, 'currency' => $t['currency']], 'order_number' => $t['number.order.1'],
             'supplier_ico' => self::SUPPLIER_ICO, 'customer_ico' => self::OUR_COMPANY_ICO,
         ]);
 
-        $waiting = $this->documents->create($as($accountant), $accountant, $invoice, $finance->id, 'Faktura FV-2026-0002 (ke schválení)', [
-            'invoice_number' => 'FV-2026-0002', 'variable_symbol' => '20260002', 'amount_total' => ['value' => 24200, 'currency' => 'CZK'],
-            'order_number' => 'OBJ-2026-0002', 'contract_number' => 'KS-2026-0001', 'supplier_ico' => self::SUPPLIER_ICO, 'customer_ico' => self::OUR_COMPANY_ICO,
+        $waiting = $this->documents->create($as($accountant), $accountant, $invoice, $finance->id, sprintf($t['doc.invoice.waiting'], $t['number.invoice.2']), [
+            'invoice_number' => $t['number.invoice.2'], 'variable_symbol' => '20260002', 'amount_total' => ['value' => 24200, 'currency' => $t['currency']],
+            'order_number' => $t['number.order.2'], 'contract_number' => $t['number.contract'], 'supplier_ico' => self::SUPPLIER_ICO, 'customer_ico' => self::OUR_COMPANY_ICO,
         ]);
         $this->approvals->submit($as($accountant), $waiting, $accountant);
 
-        $approved = $this->documents->create($as($accountant), $accountant, $invoice, $finance->id, 'Faktura FV-2026-0003 (schválená)', [
-            'invoice_number' => 'FV-2026-0003', 'amount_total' => ['value' => 3630, 'currency' => 'EUR'], 'order_number' => 'OBJ-2026-0099',
+        $approved = $this->documents->create($as($accountant), $accountant, $invoice, $finance->id, sprintf($t['doc.invoice.approved'], $t['number.invoice.3']), [
+            'invoice_number' => $t['number.invoice.3'], 'amount_total' => ['value' => 3630, 'currency' => $t['currency.other']], 'order_number' => $t['number.order.missing'],
             'supplier_ico' => self::SUPPLIER_ICO, 'customer_ico' => self::OUR_COMPANY_ICO,
         ]);
         $this->approvals->submit($as($accountant), $approved, $accountant);
-        $this->decide($as($users['demo.vedouci']), $approved, $users['demo.vedouci'], true, null);
-        $this->decide($as($users['demo.reditel']), $approved, $users['demo.reditel'], true, 'Schváleno (ukázka).');
+        $this->decide($as($users['manager']), $approved, $users['manager'], true, null);
+        $this->decide($as($users['director']), $approved, $users['director'], true, $t['comment.approved']);
 
-        $rejected = $this->documents->create($as($seller), $seller, $contract, $sales->id, 'Smlouva KS-2026-0001 (zamítnutá)', [
-            'contract_number' => 'KS-2026-0001', 'price' => ['value' => 150000, 'currency' => 'CZK'], 'valid_to' => '2027-12-31',
+        $rejected = $this->documents->create($as($seller), $seller, $contract, $sales->id, sprintf($t['doc.contract.rejected'], $t['number.contract']), [
+            'contract_number' => $t['number.contract'], 'price' => ['value' => 150000, 'currency' => $t['currency']], 'valid_to' => '2027-12-31',
         ]);
         $this->approvals->submit($as($seller), $rejected, $seller);
-        $this->decide($as($users['demo.reditel']), $rejected, $users['demo.reditel'], false, 'Chybí příloha s cenovou nabídkou (ukázka).');
+        $this->decide($as($users['director']), $rejected, $users['director'], false, $t['comment.rejected']);
     }
 
     private function decide(Request $request, Document $document, User $user, bool $approve, ?string $comment): void

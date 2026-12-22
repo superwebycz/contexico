@@ -2,6 +2,33 @@
 
 English · [Česky](CHANGELOG.cs.md)
 
+## [0.34.4] - 2026-12-22
+
+### Added
+- **English demo files:** `examples/demo-files/en` contains an English set of seven PDFs (invoices, a purchase order, a
+  contract, a framework agreement and a credit note). The English demo rules classify them and link them the same way as
+  the Czech set ([`examples/demo-files`](examples/demo-files/README.md)).
+- **Options of module settings in English:** the fixed options of a select setting in `manifest.json` may have
+  `label_en`, which Contexico shows in the English interface ([`docs/modules.md`](docs/modules.md)). The AI module has
+  English options in the field Use connector (“OpenAI and compatible servers”, “Ollama (local)”).
+
+### Changed
+- **Demo data in the language of the instance:** `php artisan contexico:demo-seed` creates the demo data in the default
+  language of the instance (Administration → Settings → Default language, otherwise `APP_LOCALE`). An English instance
+  gets English departments, document types, menu groups, roles, users, rules, documents and the business partner “Demo
+  Supplies Ltd.”; a Czech instance gets the same Czech data as before. The option `--locale=cs` or `--locale=en` chooses
+  the language explicitly.
+- The manuals no longer say that the demo data and the options of module settings stay in Czech.
+- `league/commonmark` 2.11.1 (the Markdown library required by Laravel): a security fix of 1 advisory published on 22
+  December (crafted Markdown of about 32 KB could exhaust the memory limit). Contexico does not render Markdown itself.
+
+### After updating
+- No migration, no new variable in `.env` and no new package; `composer install` from the update procedure installs
+  `league/commonmark` 2.11.1. The usual update procedure is enough.
+- AI module: Contexico takes over the new `manifest.json` within 5 minutes or after Refresh list in Administration →
+  Modules; with your own copy of the module directory, copy the new `manifest.json` into it ([Updating to
+  0.34.4](docs/administration.md#updating-to-0344)).
+
 ## [0.34.3] - 2026-12-21
 
 ### Changed

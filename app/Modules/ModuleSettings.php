@@ -229,7 +229,8 @@ class ModuleSettings
      */
     private static function presentField(array $field): array
     {
-        return [...$field, 'label' => Module::textVariant($field, 'label') ?? $field['label'], 'help' => Module::textVariant($field, 'help') ?? $field['help']];
+        return [...$field, 'label' => Module::textVariant($field, 'label') ?? $field['label'], 'help' => Module::textVariant($field, 'help') ?? $field['help'],
+            'options' => array_map(fn (array $option) => [...$option, 'label' => Module::textVariant($option, 'label') ?? $option['label']], $field['options'])];
     }
 
     /**

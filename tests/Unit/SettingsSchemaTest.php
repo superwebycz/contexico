@@ -15,7 +15,7 @@ class SettingsSchemaTest extends TestCase
     private static function aiSettings(): array
     {
         return [
-            ['key' => 'provider', 'label' => 'Poskytovatel', 'type' => 'select', 'required' => true, 'default' => 'ollama', 'options' => [['value' => 'anthropic', 'label' => 'Anthropic (cloud)'], ['value' => 'ollama', 'label' => 'Ollama (lokálně)']]],
+            ['key' => 'provider', 'label' => 'Poskytovatel', 'type' => 'select', 'required' => true, 'default' => 'ollama', 'options' => [['value' => 'anthropic', 'label' => 'Anthropic (cloud)'], ['value' => 'ollama', 'label' => 'Ollama (lokálně)', 'label_en' => ' Ollama (local) ']]],
             ['key' => 'api_key', 'label' => 'API klíč', 'label_en' => 'API key', 'type' => 'secret', 'default' => 'ignored', 'show_if' => ['key' => 'provider', 'equals' => 'anthropic']],
             ['key' => 'model', 'label' => 'Model', 'type' => 'select', 'options_from_module' => true, 'help' => 'Načte se od modulu.'],
             ['key' => 'cloud_ack', 'label' => 'Rozumím, že text odchází poskytovateli', 'type' => 'boolean', 'show_if' => ['key' => 'provider', 'equals' => 'anthropic']],
@@ -35,6 +35,7 @@ class SettingsSchemaTest extends TestCase
         $this->assertSame(['key' => 'provider', 'equals' => 'anthropic'], $fields[1]['show_if']);
         $this->assertSame([true, false, true], [$fields[0]['required'], $fields[1]['required'], $fields[2]['options_from_module']]);
         $this->assertSame('API key', $fields[1]['label_en']);
+        $this->assertSame([['value' => 'anthropic', 'label' => 'Anthropic (cloud)', 'label_en' => null], ['value' => 'ollama', 'label' => 'Ollama (lokálně)', 'label_en' => 'Ollama (local)']], $fields[0]['options'], 'An option may have an English variant.');
     }
 
     /**
@@ -54,6 +55,8 @@ class SettingsSchemaTest extends TestCase
             'long help' => [[[...$field, 'help' => str_repeat('x', 301)]], 'settings_invalid_text'],
             'select without options' => [[[...$field, 'type' => 'select']], 'settings_invalid_options'],
             'bad option' => [[[...$field, 'type' => 'select', 'options' => [['value' => '', 'label' => 'x']]]], 'settings_invalid_options'],
+            'long English option' => [[[...$field, 'type' => 'select', 'options' => [['value' => 'x', 'label' => 'x', 'label_en' => str_repeat('x', 81)]]]], 'settings_invalid_options'],
+            'English option not a text' => [[[...$field, 'type' => 'select', 'options' => [['value' => 'x', 'label' => 'x', 'label_en' => ['x']]]]], 'settings_invalid_options'],
             'array default' => [[[...$field, 'default' => ['x']]], 'settings_invalid_default'],
             'show_if unknown' => [[[...$field, 'show_if' => ['key' => 'provider', 'equals' => 'x']]], 'settings_invalid_show_if'],
             'show_if itself' => [[[...$field, 'show_if' => ['key' => 'model', 'equals' => 'x']]], 'settings_invalid_show_if'],

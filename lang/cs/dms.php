@@ -1663,9 +1663,10 @@ return [
             'users' => 'Databáze obsahuje další uživatele kromě prvního správce — ukázková data se do skutečných dat nepřidávají.',
         ],
         'how' => 'Pro vyzkoušení použijte čistou databázi: php artisan migrate:fresh, php artisan contexico:install, php artisan contexico:demo-seed.',
-        'done' => 'Ukázková data jsou vytvořená: oddělení Finanční, Obchodní a IT, typy Faktura, Smlouva a Objednávka s pravidly, workflow a doklady v různých stavech.',
+        'done' => 'Ukázková data jsou vytvořená (:language): oddělení, typy dokumentů s pravidly, workflow a doklady v různých stavech.',
         'passwords' => 'Ukázkoví uživatelé (hesla se zobrazují jen teď a ukládají se jen jako otisk):',
-        'files' => 'Ukázkové soubory pro příchozí jsou v examples/demo-files (návod v README.md).',
+        'files' => 'Ukázkové soubory pro příchozí jsou v :path (návod v examples/demo-files/README.cs.md).',
+        'locale' => 'Jazyk ukázkových dat musí být jeden z: :codes.',
     ],
     'install' => [
         'aborted' => 'Instalace se přerušila; opravte uvedené problémy a spusťte příkaz znovu (php artisan contexico:doctor ukáže všechny kontroly).',

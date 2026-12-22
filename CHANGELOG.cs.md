@@ -2,6 +2,33 @@
 
 [English](CHANGELOG.md) · Česky
 
+## [0.34.4] - 2026-12-22
+
+### Přidáno
+- **Anglické ukázkové soubory:** `examples/demo-files/en` obsahuje anglickou sadu sedmi PDF (faktury, objednávka,
+  smlouva, rámcová smlouva a dobropis). Anglická ukázková pravidla je zatřídí a propojí stejně jako českou sadu
+  ([`examples/demo-files`](examples/demo-files/README.cs.md)).
+- **Volby nastavení modulů v angličtině:** pevné volby výběru v `manifest.json` smějí mít `label_en`, které Contexico
+  ukáže v anglickém rozhraní ([`docs/modules.cs.md`](docs/modules.cs.md)). AI modul má anglické volby u pole Používat
+  konektor („OpenAI and compatible servers“, „Ollama (local)“).
+
+### Změněno
+- **Ukázková data v jazyce instance:** `php artisan contexico:demo-seed` vytvoří ukázková data ve výchozím jazyce
+  instance (Administrace → Nastavení → Výchozí jazyk, jinak `APP_LOCALE`). Anglická instance dostane anglická oddělení,
+  typy dokumentů, skupiny v menu, role, uživatele, pravidla, doklady a obchodního partnera „Demo Supplies Ltd.“; česká
+  instance stejná česká data jako dřív. Volba `--locale=cs` nebo `--locale=en` jazyk zvolí výslovně.
+- Příručky už neuvádějí, že ukázková data a volby nastavení modulů zůstávají česky.
+- `league/commonmark` 2.11.1 (knihovna pro Markdown, kterou vyžaduje Laravel): bezpečnostní oprava 1 hlášení
+  zveřejněného 22. prosince (podvržený Markdown o velikosti asi 32 KB mohl vyčerpat limit paměti). Contexico samo
+  Markdown nevykresluje.
+
+### Po aktualizaci
+- Žádná migrace, nová proměnná v `.env` ani balík; `composer install` z postupu aktualizace nainstaluje
+  `league/commonmark` 2.11.1. Stačí obvyklý postup aktualizace.
+- AI modul: nový `manifest.json` Contexico převezme do 5 minut nebo po Obnovit seznam v Administraci → Moduly; kdo má
+  vlastní kopii adresáře modulu, zkopíruje do ní nový `manifest.json` ([Aktualizace na
+  0.34.4](docs/administrace.md#aktualizace-na-0344)).
+
 ## [0.34.3] - 2026-12-21
 
 ### Změněno

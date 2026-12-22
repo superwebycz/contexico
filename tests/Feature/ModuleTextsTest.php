@@ -97,6 +97,7 @@ class ModuleTextsTest extends TestCase
             'settings' => [
                 ['key' => 'api_key', 'label' => 'API klíč', 'label_en' => 'API key', 'type' => 'secret', 'help' => 'Uloží se šifrovaně.', 'help_en' => 'Stored encrypted.', 'group' => 'cloud'],
                 ['key' => 'model', 'label' => 'Model', 'type' => 'text', 'help' => 'Název modelu.', 'group' => 'local'],
+                ['key' => 'provider', 'label' => 'Konektor', 'label_en' => 'Connector', 'type' => 'select', 'default' => 'local', 'options' => [['value' => 'local', 'label' => 'Lokálně', 'label_en' => 'Local'], ['value' => 'cloud', 'label' => 'Cloud (Anthropic)']]],
                 ['key' => 'limit', 'label' => 'Limit dotazů', 'label_en' => 'Request limit', 'type' => 'number', 'help_en' => 'Requests per hour.'],
             ],
         ];
@@ -181,6 +182,7 @@ class ModuleTextsTest extends TestCase
         $this->assertSame(['API key', 'Stored encrypted.', 'API key', 'Stored encrypted.'], [$fields['api_key']['label'], $fields['api_key']['help'], $fields['api_key']['label_en'], $fields['api_key']['help_en']]);
         $this->assertSame(['Model', 'Název modelu.'], [$fields['model']['label'], $fields['model']['help']]);
         $this->assertSame(['Request limit', 'Requests per hour.'], [$fields['limit']['label'], $fields['limit']['help']], 'An English help without a base help.');
+        $this->assertSame([['value' => 'local', 'label' => 'Local', 'label_en' => 'Local'], ['value' => 'cloud', 'label' => 'Cloud (Anthropic)', 'label_en' => null]], $fields['provider']['options'], 'An option in English, one without a variant keeps its base text.');
         $this->assertSame(self::NAME_EN, $settings['target']['name']);
         $this->putJson('/api/admin/modules/navrhy/settings', ['values' => ['api_key' => 'sk-novy-klic']])->assertUnprocessable()
             ->assertJsonPath('errors.acknowledge.0', trans('dms.modules.secret_acknowledge_required', ['name' => self::NAME_EN, 'host' => '127.0.0.1:9311'], 'en'));
@@ -192,6 +194,7 @@ class ModuleTextsTest extends TestCase
         $this->assertSame(['Cloudový model', 'Text odchází poskytovateli.', 'Cloud model', 'Text goes to the provider.'], [$groups['cloud']['label'], $groups['cloud']['description'], $groups['cloud']['label_en'], $groups['cloud']['description_en']], 'The variants stay in the answer.');
         $this->assertSame(['API klíč', 'Uloží se šifrovaně.', 'API key', 'Stored encrypted.'], [$fields['api_key']['label'], $fields['api_key']['help'], $fields['api_key']['label_en'], $fields['api_key']['help_en']]);
         $this->assertSame(['Limit dotazů', null], [$fields['limit']['label'], $fields['limit']['help']]);
+        $this->assertSame(['Lokálně', 'Local'], [$fields['provider']['options'][0]['label'], $fields['provider']['options'][0]['label_en']], 'The variant of an option stays in the answer.');
         $this->assertSame(self::NAME, $settings['target']['name']);
     }
 

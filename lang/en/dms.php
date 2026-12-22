@@ -1663,9 +1663,10 @@ return [
             'users' => 'The database contains users other than the first administrator — demo data is never mixed with real data.',
         ],
         'how' => 'Use a clean database to try it out: php artisan migrate:fresh, php artisan contexico:install, php artisan contexico:demo-seed.',
-        'done' => 'Demo data created: departments, document types with rules, approval workflows and documents in various statuses.',
+        'done' => 'Demo data created (:language): departments, document types with rules, approval workflows and documents in various statuses.',
         'passwords' => 'Demo users (passwords are shown only now and stored only hashed):',
-        'files' => 'Demo files for the Inbox are in examples/demo-files (see its README.md).',
+        'files' => 'Demo files for the Inbox are in :path (see examples/demo-files/README.md).',
+        'locale' => 'The language of the demo data must be one of: :codes.',
     ],
     'install' => [
         'aborted' => 'The installation stopped; fix the problems above and run the command again (php artisan contexico:doctor shows all checks).',

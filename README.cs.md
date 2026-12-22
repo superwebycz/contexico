@@ -125,7 +125,8 @@ php artisan contexico:install     # klíč aplikace, migrace, první správce
 php artisan serve                 # pro vyzkoušení; fronta a plánovač viz docs/administrace.md
 ```
 
-Ukázková data na čisté instalaci: `php artisan contexico:demo-seed`.
+Ukázková data na čisté instalaci: `php artisan contexico:demo-seed` (ve výchozím jazyce instance; jiný jazyk
+zvolí `--locale=cs` nebo `--locale=en`; ukázkové soubory v [`examples/demo-files`](examples/demo-files/README.cs.md)).
 
 ## Dokumentace
 

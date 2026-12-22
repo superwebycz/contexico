@@ -61,7 +61,8 @@ final class ModuleRulesTest extends TestCase
             $english[] = $field['label_en'];
             $english[] = $field['help_en'] ?? '';
             foreach ($field['options'] ?? [] as $option) {
-                $this->assertSame(['value', 'label'], array_keys($option), 'Choices {value, label} stay in one language.');
+                $this->assertSame(['value', 'label', 'label_en'], array_keys($option), 'Every choice has its English variant.');
+                $english[] = $option['label_en'];
             }
         }
         foreach ($english as $text) {
@@ -168,6 +169,10 @@ final class ModuleRulesTest extends TestCase
             $this->assertLessThanOrEqual(80, mb_strlen($field['label_en']), $field['key']);
             $this->assertLessThanOrEqual(300, mb_strlen($field['help'] ?? ''), $field['key'].': SettingsSchema refuses the whole manifest otherwise.');
             $this->assertLessThanOrEqual(300, mb_strlen($field['help_en'] ?? ''), $field['key']);
+            foreach ($field['options'] ?? [] as $option) {
+                $this->assertLessThanOrEqual(80, mb_strlen($option['label']), $field['key'].': SettingsSchema refuses the whole manifest otherwise.');
+                $this->assertLessThanOrEqual(80, mb_strlen($option['label_en']), $field['key']);
+            }
         }
     }
 

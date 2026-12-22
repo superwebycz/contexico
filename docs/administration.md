@@ -32,7 +32,8 @@ authors is [`modules.md`](modules.md) and releasing a new version is covered by 
   updating to 0.32.3 (the night of the spring clock change, times as DATETIME), updating to 0.33 (Microsoft 365
   mailboxes, the card on the Dashboard, `APP_URL` and https, restarting the worker of the AI module), updating to 0.34
   (excluding the AI module in the Inbox as well, restarting the worker of the AI module), updating to 0.34.1 (fixes of
-  the Symfony, Guzzle and phpdotenv libraries), a failed migration, version policy
+  the Symfony, Guzzle and phpdotenv libraries), updating to 0.34.4 (demo data in the language of the instance, English
+  options of the AI module, the `league/commonmark` fix), a failed migration, version policy
 - [Working in Administration](#working-in-administration) — users, **roles and groups in the menu**, departments and
   workflow, document types, rules (precedence over the AI module, a wrong value from a field rule), Inbox (where
   a suggested value comes from), settings (Our company, remembered names of business partners), appearance, **language**,
@@ -240,12 +241,18 @@ php artisan contexico:install
 php artisan contexico:demo-seed
 ```
 
-It creates fictitious departments, the types Faktura, Smlouva and Objednávka (Invoice, Contract and Order) with
-classification and field rules, groups in the menu (Faktury, Smlouvy, Objednávky — Invoices, Contracts, Orders), the roles
-Referent and Vedoucí (Clerk and Manager), a workflow, documents in various states and demo users `@example.test` (their
-passwords are printed only once). Since 0.19.0 it also fills in [Our company](#application-settings) as the demo customer
-(company ID (IČO) 87654321), so that the linking demo also shows the business partner check. Demo files for the Inbox are
-in [`examples/demo-files`](../examples/demo-files/README.md).
+It creates fictitious departments (Finance, Sales, IT), the types Invoice, Contract and Purchase order with
+classification and field rules, groups in the menu (Invoices, Contracts, Purchase orders), the roles Clerk and Manager, a
+workflow, documents in various states and demo users `@example.test` (their passwords are printed only once). Since
+0.19.0 it also fills in [Our company](#application-settings) as the demo customer (company ID 87654321), so that the
+linking demo also shows the business partner check.
+
+Since 0.34.4 the demo data are in the default language of the instance (Administration → Settings → Default language;
+without it `APP_LOCALE`, which the installation script sets with `--locale`). A Czech instance gets Czech names (the
+types Faktura, Smlouva and Objednávka, the roles Referent and Vedoucí). Another language is chosen with
+`php artisan contexico:demo-seed --locale=en` or `--locale=cs`. Demo files for the Inbox are in
+[`examples/demo-files`](../examples/demo-files/README.md): the Czech set directly in the folder, the English set in
+`examples/demo-files/en`.
 
 ## Running the server
 
@@ -2680,6 +2687,23 @@ Debian and Ubuntu](#installation-script-for-debian-and-ubuntu)). Existing instal
   enough; `composer install` installs the fixed libraries.
 - The external API, the webhooks and the modules do not change.
 
+### Updating to 0.34.4
+
+Version 0.34.4 creates the demo data in the language of the instance and shows the options of the AI module
+settings in English. Existing data do not change.
+
+- No migration, no new variable in `.env` and no new package. `composer install` from the general update procedure
+  installs `league/commonmark` 2.11.1 (a security fix of the Markdown library required by Laravel; Contexico does not
+  render Markdown itself). The general update procedure with `queue:restart` is enough.
+- **AI module:** Contexico takes over the new `manifest.json` (English options of the field Use connector) within 5
+  minutes or after **Refresh list** in Administration → Modules. It adds no permissions or events, so it needs no new
+  approval. If you keep the module as your own copy of the directory, copy the new `manifest.json` into it.
+- **Demo data** (`contexico:demo-seed`, only on a clean installation) are created in the default language of the
+  instance ([Trying it with demo data](#trying-it-with-demo-data)); the English demo files are in
+  `examples/demo-files/en`.
+- The external API and the webhooks do not change. A module may now give the options of a select setting an English
+  variant `label_en` ([`modules.md`](modules.md)).
+
 ### When a migration fails
 
 - Do not run the application against a half-migrated database; you find the error in the output of the command and in
@@ -3171,15 +3195,14 @@ comma between thousands and a decimal point (`12,345.5`). Dates and amounts in t
 **What is not translated**
 
 - Data entered by people: the names of document types, fields, departments, menu groups and custom roles, documents and
-  their values. Demo data (`contexico:demo-seed`) is not translated — the names of types, departments and roles are in
-  Czech.
+  their values. Demo data (`contexico:demo-seed`) are created in the default language of the instance and are not
+  translated afterwards ([Trying it with demo data](#trying-it-with-demo-data)).
 - Role names stored in audit events (e.g. when a user's role changes) and the stored copy of the module name at its
   token (`api_clients.name`). The rest of the audit text is put together only when it is read, so everyone reads the
   same event in their own language.
 - The AI module: the reason for a suggestion is always in Czech, the summary in the language of the document.
-- The options of a select setting of a module — e.g. in the field Use connector of the AI module, “OpenAI a kompatibilní
-  servery” (OpenAI and compatible servers) and “Ollama (lokálně)” (Ollama, local) stay in Czech in English too — and
-  module texts without an English variant ([Module texts in English](#module-texts-in-english)).
+- Module texts without an English variant, including the options of a select setting without `label_en` ([Module texts
+  in English](#module-texts-in-english)).
 - Machine messages of the API and the error page of a non-existent address (“Not Found”) are always in English.
 
 **The cookie `contexico_locale`**
@@ -4444,8 +4467,8 @@ metadata, the version, the status and the modification date stay the same.
   partners may have the same name.
 - **Rename** for a name given by a person is only for administrators. The naming form reminds the others: “Once a
   business partner has a name, only an administrator can change it.”
-- The demo data (`contexico:demo-seed`) name a business partner “Ukázková dodávka s.r.o.”; this name counts as a name
-  given by a person.
+- The demo data (`contexico:demo-seed`) name a business partner “Demo Supplies Ltd.” (in a Czech instance “Ukázková
+  dodávka s.r.o.”); this name counts as a name given by a person.
 
 ### Other names
 
@@ -4660,9 +4683,9 @@ Those who have the interface in English ([Language](#language)) see the English 
 Settings of the module and the English name and description of the module everywhere Contexico shows them: Modules, the
 activation dialog, Settings of the module, System status, Reports, Linking, the Inbox, Related documents, the history of
 a document and the audit. If an English text is missing, the basic one is shown (`name`, `description`, `label`,
-`help`), for the built-in modules the Czech one. Options of a selection have only one language: in the field Use
-connector of the AI module, “OpenAI a kompatibilní servery” (“OpenAI and compatible servers”) and “Ollama (lokálně)”
-(“Ollama (local)”) stay in Czech even in the English interface.
+`help`), for the built-in modules the Czech one. Since 0.34.4 the options of a selection may also have `label_en`; the AI
+module has them in the field Use connector (“OpenAI and compatible servers”, “Ollama (local)”). An older copy of its
+manifest shows the Czech options until it is replaced ([Updating to 0.34.4](#updating-to-0344)).
 
 - **Load** (options of a field) and **Check settings** send the module the language of the administrator who asks — only
   the language code (`locale`), nothing about the user. The built-in modules (the AI module and the reports) answer in
@@ -5740,7 +5763,7 @@ fields). The change is made by the administrator; neither Contexico nor the modu
 | A document cannot be submitted for approval | the department has no workflow, or no approver remains after the four-eyes rule — [Departments and approval workflow](#departments-and-approval-workflow) |
 | Modules or mailboxes do not work after restoring a backup | the original `APP_KEY` is missing — [Restoring from a backup](#restoring-from-a-backup) |
 | The sign-in page or a user's interface is in a language other than expected | the language is taken from the account's own choice, then from the browser cookie, then from the default language of the instance; on a shared computer the cookie was written by the last signed-in user with their own choice — the user chooses the language in the top bar (it is saved with the account), the sign-in page is switched by the link below the form ([Language](#language)) |
-| A module has a Czech name or captions in English | the copy of `manifest.json` in `MODULES_PATH` is older than 0.21, or the module has no English texts — [Module texts in English](#module-texts-in-english) |
+| A module has a Czech name or captions in English | the copy of `manifest.json` in `MODULES_PATH` is older than 0.21 (for the options of the AI module older than 0.34.4), or the module has no English texts — [Module texts in English](#module-texts-in-english) |
 | The CSV of the reports has separators other than Excel expects | the separators follow the default language of the instance — Administration → Settings → Default language ([CSV export](#csv-export)) |
 | Reports is missing in the menu | you are not an administrator, `MODULES_ENABLED` is off, the reports module is not active or has the switch Reports off — [Switching on the reports](#switching-on-the-reports) |
 | “The reports module is not responding…” | the serve service of the module is not running ([Services of the reports module](#services-of-the-reports-module)), the port in `webhook_url` of the manifest does not match, or `MODULES_ALLOW_PRIVATE_NETWORK=true` is missing (then “The module address is in a private network…”) |

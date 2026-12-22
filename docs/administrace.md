@@ -29,8 +29,9 @@ vývojové prostředí popisuje [`CONTRIBUTING.cs.md`](../CONTRIBUTING.cs.md), t
   odebrané schránky Microsoft 365, `queue:restart`), aktualizace na 0.32 (nahrávání příloh přetažením), aktualizace
   na 0.32.3 (noc jarního přechodu, časy jako DATETIME), aktualizace na 0.33 (schránky Microsoft 365, karta na
   Přehledu, `APP_URL` a https, restart workeru AI modulu), aktualizace na 0.34 (vyloučení AI modulu i u Příchozích,
-  restart workeru AI modulu), aktualizace na 0.34.1 (opravy knihoven Symfony, Guzzle a phpdotenv), selhání migrace,
-  politika verzí
+  restart workeru AI modulu), aktualizace na 0.34.1 (opravy knihoven Symfony, Guzzle a phpdotenv), aktualizace
+  na 0.34.4 (ukázková data v jazyce instance, anglické volby AI modulu, oprava `league/commonmark`), selhání
+  migrace, politika verzí
 - [Práce v Administraci](#práce-v-administraci) — uživatelé, **role a skupiny v menu**, oddělení a workflow, typy
   dokumentů, pravidla (přednost před AI modulem, špatná hodnota z pravidla pole), příchozí (odkud je navržená
   hodnota), nastavení (Naše firma, zapamatovaná jména obchodních partnerů), vzhled, **jazyk**, audit, stav systému
@@ -230,11 +231,17 @@ php artisan contexico:install
 php artisan contexico:demo-seed
 ```
 
-Vytvoří smyšlená oddělení, typy Faktura, Smlouva a Objednávka s pravidly zatřídění a pro pole, skupiny v menu (Faktury,
-Smlouvy, Objednávky), role Referent a Vedoucí, workflow, doklady v různých stavech a ukázkové uživatele `@example.test`
-(hesla vypíše jen jednou). Od 0.19.0 vyplní i [Naši firmu](#nastavení-aplikace) ukázkového odběratele (IČO 87654321),
-aby ukázka propojení předvedla i kontrolu obchodního partnera. Ukázkové soubory pro příchozí jsou
-v [`examples/demo-files`](../examples/demo-files/README.cs.md).
+Vytvoří smyšlená oddělení (Finanční, Obchodní, IT), typy Faktura, Smlouva a Objednávka s pravidly zatřídění a pro
+pole, skupiny v menu (Faktury, Smlouvy, Objednávky), role Referent a Vedoucí, workflow, doklady v různých stavech
+a ukázkové uživatele `@example.test` (hesla vypíše jen jednou). Od 0.19.0 vyplní i [Naši firmu](#nastavení-aplikace)
+ukázkového odběratele (IČO 87654321), aby ukázka propojení předvedla i kontrolu obchodního partnera.
+
+Od 0.34.4 jsou ukázková data ve výchozím jazyce instance (Administrace → Nastavení → Výchozí jazyk; bez něj
+`APP_LOCALE`, který instalační skript nastaví volbou `--locale`). Anglická instance dostane anglické názvy (typy
+Invoice, Contract a Purchase order, role Clerk a Manager). Jiný jazyk zvolí
+`php artisan contexico:demo-seed --locale=cs` nebo `--locale=en`. Ukázkové soubory pro příchozí jsou
+v [`examples/demo-files`](../examples/demo-files/README.cs.md): česká sada přímo ve složce, anglická
+v `examples/demo-files/en`.
 
 ## Provoz serveru
 
@@ -2518,6 +2525,23 @@ a dva nové způsoby instalace ([Instalace v Dockeru](#instalace-v-dockeru),
   `composer install` nainstaluje opravené knihovny.
 - Externí API, webhooky a moduly se nemění.
 
+### Aktualizace na 0.34.4
+
+Verze 0.34.4 vytváří ukázková data v jazyce instance a ukazuje volby nastavení AI modulu anglicky. Stávající
+data se nemění.
+
+- Žádná migrace, nová proměnná v `.env` ani balík. `composer install` z obecného postupu aktualizace nainstaluje
+  `league/commonmark` 2.11.1 (bezpečnostní oprava knihovny pro Markdown, kterou vyžaduje Laravel; Contexico samo
+  Markdown nevykresluje). Stačí obecný postup aktualizace s `queue:restart`.
+- **AI modul:** nový `manifest.json` (anglické volby pole Používat konektor) Contexico převezme do 5 minut nebo po
+  **Obnovit seznam** v Administraci → Moduly. Oprávnění ani události nepřidává, nové schválení proto nepotřebuje. Kdo
+  má modul jako vlastní kopii adresáře, zkopíruje do ní nový `manifest.json`.
+- **Ukázková data** (`contexico:demo-seed`, jen na čisté instalaci) vzniknou ve výchozím jazyce instance
+  ([Vyzkoušení s ukázkovými daty](#vyzkoušení-s-ukázkovými-daty)); anglické ukázkové soubory jsou
+  v `examples/demo-files/en`.
+- Externí API a webhooky se nemění. Modul nově smí volbám výběru v nastavení dát anglickou variantu `label_en`
+  ([`modules.cs.md`](modules.cs.md)).
+
 ### Když selže migrace
 
 - Aplikaci nespouštějte proti napůl migrované databázi; chybu najdete ve výstupu příkazu a v `storage/logs`.
@@ -2958,12 +2982,12 @@ a desetinnou tečkou (`12,345.5`). Stejný formát mají data a částky v histo
 **Co se nepřekládá**
 
 - Data, která zadali lidé: názvy typů dokumentů, polí, oddělení, skupin v menu a vlastních rolí, doklady a jejich
-  hodnoty. Ukázková data (`contexico:demo-seed`) se nepřekládají — názvy typů, oddělení a rolí jsou česky.
+  hodnoty. Ukázková data (`contexico:demo-seed`) vzniknou ve výchozím jazyce instance a potom se už nepřekládají
+  ([Vyzkoušení s ukázkovými daty](#vyzkoušení-s-ukázkovými-daty)).
 - Názvy rolí uložené v událostech auditu (např. u změny role uživatele) a uložená kopie názvu modulu u jeho tokenu
   (`api_clients.name`). Ostatní text auditu se skládá až při čtení, takže stejnou událost čte každý ve svém jazyce.
 - AI modul: zdůvodnění návrhu je vždy česky, shrnutí v jazyce dokladu.
-- Volby výběru v nastavení modulů — např. u pole Používat konektor AI modulu zůstávají „OpenAI a kompatibilní
-  servery“ a „Ollama (lokálně)“ i v angličtině — a texty modulu bez anglické varianty ([Texty modulů
+- Texty modulu bez anglické varianty, včetně voleb výběru v nastavení bez `label_en` ([Texty modulů
   v angličtině](#texty-modulů-v-angličtině)).
 - Strojové zprávy API a chybová stránka neexistující adresy („Not Found“) jsou vždy anglicky.
 
@@ -4088,8 +4112,8 @@ zůstávají.
   stejné jméno.
 - **Přejmenovat** jméno od člověka smí jen správce. Ostatním to připomene formulář pro pojmenování: „Jméno
   pojmenovaného obchodního partnera může změnit už jen správce.“
-- Ukázková data (`contexico:demo-seed`) pojmenují obchodního partnera „Ukázková dodávka s.r.o.“; toto jméno platí
-  jako jméno od člověka.
+- Ukázková data (`contexico:demo-seed`) pojmenují obchodního partnera „Ukázková dodávka s.r.o.“ (v anglické instanci
+  „Demo Supplies Ltd.“); toto jméno platí jako jméno od člověka.
 
 ### Jiné názvy
 
@@ -4279,9 +4303,9 @@ a nápovědu polí `help_en` manifest smí mít už od 0.12.0, Contexico je ale 
 anglicky ([Jazyk](#jazyk)), uvidí anglické texty karet a polí v Nastavení modulu a anglický název a popis modulu
 všude, kde je Contexico ukazuje: Moduly, aktivační dialog, Nastavení modulu, Stav systému, Reporty, Propojení,
 Příchozí, Související doklady, historie dokladu a audit. Chybí-li anglický
-text, ukáže se základní (`name`, `description`, `label`, `help`), u vestavěných modulů český. Volby výběru mají jen
-jeden jazyk: u pole Používat konektor AI modulu zůstávají „OpenAI a kompatibilní servery“ a „Ollama (lokálně)“
-i v angličtině.
+text, ukáže se základní (`name`, `description`, `label`, `help`), u vestavěných modulů český. Od 0.34.4 smějí mít
+`label_en` i volby výběru; AI modul je má u pole Používat konektor („OpenAI and compatible servers“, „Ollama (local)“).
+Starší kopie jeho manifestu ukazuje české volby, dokud ji nenahradíte ([Aktualizace na 0.34.4](#aktualizace-na-0344)).
 
 - **Načíst** (volby pole) a **Ověřit nastavení** posílají modulu jazyk správce, který se ptá — jen kód jazyka
   (`locale`), nic o uživateli. Vestavěné moduly (AI modul a reporty) odpoví česky nebo anglicky. Modul, který
@@ -5270,7 +5294,7 @@ typ samy nemění.
 | Doklad nejde odeslat ke schválení | oddělení nemá workflow nebo po pravidle čtyř očí nezbude schvalovatel — [Oddělení a workflow schvalování](#oddělení-a-workflow-schvalování) |
 | Po obnově zálohy nefungují moduly nebo e-mailové schránky | chybí původní `APP_KEY` — [Obnova ze zálohy](#obnova-ze-zálohy) |
 | Přihlašovací stránka nebo rozhraní uživatele je v jiném jazyce, než čeká | jazyk se bere z vlastní volby účtu, pak z cookie prohlížeče, pak z výchozího jazyka instance; na sdíleném počítači cookie zapsal poslední přihlášený uživatel s vlastní volbou — uživatel si jazyk zvolí v horní liště (uloží se k účtu), přihlašovací stránku přepne odkaz pod formulářem ([Jazyk](#jazyk)) |
-| Modul má v angličtině český název nebo popisky | kopie `manifest.json` v `MODULES_PATH` je starší než 0.21, nebo modul anglické texty nemá — [Texty modulů v angličtině](#texty-modulů-v-angličtině) |
+| Modul má v angličtině český název nebo popisky | kopie `manifest.json` v `MODULES_PATH` je starší než 0.21 (u voleb AI modulu starší než 0.34.4), nebo modul anglické texty nemá — [Texty modulů v angličtině](#texty-modulů-v-angličtině) |
 | CSV reportů má jiné oddělovače, než Excel čeká | oddělovače se řídí výchozím jazykem instance — Administrace → Nastavení → Výchozí jazyk ([Export CSV](#export-csv)) |
 | V menu chybí Reporty | nejste správce, `MODULES_ENABLED` je vypnuté, modul reportů není aktivní nebo má vypnutý přepínač Reporty — [Zapnutí reportů](#zapnutí-reportů) |
 | „Modul reportů neodpovídá…“ | neběží služba serve modulu ([Služby modulu reportů](#služby-modulu-reportů)), port v `webhook_url` manifestu nesedí, nebo chybí `MODULES_ALLOW_PRIVATE_NETWORK=true` (pak „Adresa modulu je v privátní síti…“) |

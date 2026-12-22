@@ -22,3 +22,17 @@ for name in demo-faktura demo-smlouva demo-faktura-dvasloupce demo-objednavka de
     soffice --headless --convert-to pdf --outdir "$work" "$work/$name.txt" >/dev/null
     cp "$work/$name.pdf" "$name.pdf"
 done
+
+mkdir -p "$work/en" en
+printf 'Invoice\nSupplier: Demo Supplies Ltd., Company ID: 12345678\nCustomer: Demo Customer Inc., Company ID: 87654321\nInvoice No.: INV-2026-1001\nPayment reference: 20261001\nInvoice date: 1 October 2026\nDue date: 15 October 2026\nTotal due: EUR 24,200.00\n' > "$work/en/demo-invoice.txt"
+printf 'Purchase Contract No. CT-2026-0042\nSeller: Demo Supplies Ltd., Company ID: 12345678\nBuyer: Demo Customer Inc., Company ID: 87654321\nSubject: supply of office furniture\nPurchase price: EUR 150,000.00\nDate of signature: 2 October 2026\nValid until: 31 December 2027\n' > "$work/en/demo-contract.txt"
+printf 'Invoice No. INV-2026-1002\nSupplier:                               Customer:\nDemo Supplies Ltd.                      Demo Customer Inc.\nCompany ID: 12345678                    Company ID: 87654321\nInvoice No.: INV-2026-1002              Due date: 30 October 2026\nTotal                                   EUR 1,000.00\nTotal due                               EUR 12,100.00\n' > "$work/en/demo-invoice-two-columns.txt"
+printf 'Purchase Order No. PO-DEMO-0101\nSupplier: Demo Supplies Ltd., Company ID: 12345678\nCustomer: Demo Customer Inc., Company ID: 87654321\nUnder the framework agreement No. AGR-DEMO-007 we order:\n20 office chairs\nOrder date: 1 October 2026\nTotal: EUR 60,500.00\n' > "$work/en/demo-purchase-order.txt"
+printf 'Framework Agreement No. AGR-DEMO-007\nSeller: Demo Supplies Ltd., Company ID: 12345678\nBuyer: Demo Customer Inc., Company ID: 87654321\nSubject: ongoing supplies of office furniture\nDate of signature: 1 September 2026\nValid until: 31 December 2027\n' > "$work/en/demo-framework-agreement.txt"
+printf 'Invoice\nSupplier: Demo Supplies Ltd., Company ID: 12345678\nCustomer: Demo Customer Inc., Company ID: 87654321\nInvoice No.: INV-DEMO-0042\nYour PO number: PO-DEMO-0101\nUnder agreement No. AGR-DEMO-007\nDue date: 20 October 2026\nTotal due: EUR 60,500.00\n' > "$work/en/demo-invoice-for-order.txt"
+printf 'Credit Note No. CN-DEMO-0044\nSupplier: Demo Supplies Ltd., Company ID: 12345678\nCredit note for invoice INV-DEMO-0042\nReason: return of 2 office chairs\nTotal: EUR -6,050.00\n' > "$work/en/demo-credit-note.txt"
+
+for name in demo-invoice demo-contract demo-invoice-two-columns demo-purchase-order demo-framework-agreement demo-invoice-for-order demo-credit-note; do
+    soffice --headless --convert-to pdf --outdir "$work/en" "$work/en/$name.txt" >/dev/null
+    cp "$work/en/$name.pdf" "en/$name.pdf"
+done

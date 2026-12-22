@@ -108,15 +108,18 @@
       "options": [
         {
           "value": "anthropic",
-          "label": "Anthropic (Claude)"
+          "label": "Anthropic (Claude)",
+          "label_en": "Anthropic (Claude)"
         },
         {
           "value": "openai",
-          "label": "OpenAI a kompatibilní servery"
+          "label": "OpenAI a kompatibilní servery",
+          "label_en": "OpenAI and compatible servers"
         },
         {
           "value": "ollama",
-          "label": "Ollama (lokálně)"
+          "label": "Ollama (lokálně)",
+          "label_en": "Ollama (local)"
         }
       ]
     },

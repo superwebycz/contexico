@@ -91,10 +91,11 @@ in every other language, the basic `name`, `description`, `label` and `help`. Th
 module (Modules, the activation dialog, Settings, System status, Reports, Linking, the Inbox, Related documents, the
 history and the audit). The new ones are `name_en`, `description_en` and `description_en` of a card; the core has accepted
 `label_en` and `help_en` since 0.12.0 but shows them only since 0.21.0. The texts are printed only as plain text, with
-the same limits. Options `{value, label}` have only one language. An older core ignores `name_en` and `description_en`
-with the warning `unknown_field:…`, so an important notice (for example that the text of documents leaves for the
-provider) belongs in the basic `description` too. The copy of the name at the token of the module (`api_clients.name`)
-is not translated.
+the same limits. Fixed options may have `label_en` since 0.34.4 (an older core ignores it); the options that the module
+supplies itself (`options_from_module`) are in the language of `locale` in the request. An older core ignores `name_en`
+and `description_en` with the warning `unknown_field:…`, so an important notice (for example that the text of documents
+leaves for the provider) belongs in the basic `description` too. The copy of the name at the token of the module
+(`api_clients.name`) is not translated.
 
 ## Catalogue of scopes
 
@@ -259,7 +260,8 @@ modules).
 - `settings` (optional, at most 30 fields): `{key, label, label_en, type, required, default, min, max, help,
   help_en, options, options_from_module, show_if, group}`; `type` = `text`, `secret`, `url`, `number`, `boolean`,
   `select`; `secret` has no default value and is never returned after it is saved (only `is_set`); `options` = fixed
-  options `{value, label}`, `options_from_module: true` = the module supplies the options; `show_if: {key, equals}`;
+  options `{value, label, label_en}` (`label` and the optional `label_en` up to 80 characters; `label_en` since
+  0.34.4), `options_from_module: true` = the module supplies the options; `show_if: {key, equals}`;
   `group` = the key of a card.
 - **Bounds of a number (since 0.33.0):** a `number` field may have an optional whole `min` and `max` (at most
   ±999,999,999,999, `min` ≤ `max`, `default` within the bounds; otherwise `settings_invalid_range`); for other types the

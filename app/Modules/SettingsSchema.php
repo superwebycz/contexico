@@ -6,7 +6,7 @@ namespace App\Modules;
  * The optional "settings" of a module manifest (milestone 12): the fields the administrator fills in under
  * Administration → Modules. The module defines them; the core only renders, validates and stores the values.
  *
- * @phpstan-type Option array{value: string, label: string}
+ * @phpstan-type Option array{value: string, label: string, label_en: string|null}
  * @phpstan-type Field array{key: string, label: string, label_en: string|null, type: string, required: bool, default: string|int|bool|null, min: int|null, max: int|null, help: string|null, help_en: string|null, options: list<Option>, options_from_module: bool, show_if: array{key: string, equals: string|bool}|null, group: string|null}
  * @phpstan-type Group array{key: string, label: string, label_en: string|null, description: string|null, description_en: string|null, icon: string|null, connection: bool}
  *
@@ -103,10 +103,10 @@ class SettingsSchema
 
             $options = [];
             foreach (is_array($field['options'] ?? null) ? $field['options'] : [] as $option) {
-                if (! is_array($option) || ! self::text($option['value'] ?? null, 1, 200) || ! self::text($option['label'] ?? null, 1, 80)) {
+                if (! is_array($option) || ! self::text($option['value'] ?? null, 1, 200) || ! self::text($option['label'] ?? null, 1, 80) || ! self::optionalText($option['label_en'] ?? null, 80)) {
                     return $fail('settings_invalid_options');
                 }
-                $options[] = ['value' => (string) $option['value'], 'label' => (string) $option['label']];
+                $options[] = ['value' => (string) $option['value'], 'label' => (string) $option['label'], 'label_en' => isset($option['label_en']) ? trim((string) $option['label_en']) : null];
             }
             $fromModule = ($field['options_from_module'] ?? false) === true;
             if ($field['type'] === 'select' && $options === [] && ! $fromModule) {

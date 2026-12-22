@@ -33,7 +33,8 @@ authors is [`modules.md`](modules.md) and releasing a new version is covered by 
   mailboxes, the card on the Dashboard, `APP_URL` and https, restarting the worker of the AI module), updating to 0.34
   (excluding the AI module in the Inbox as well, restarting the worker of the AI module), updating to 0.34.1 (fixes of
   the Symfony, Guzzle and phpdotenv libraries), updating to 0.34.4 (demo data in the language of the instance, English
-  options of the AI module, the `league/commonmark` fix), a failed migration, version policy
+  options of the AI module, the `league/commonmark` fix), updating to 0.34.5 (new installations in English), a failed
+  migration, version policy
 - [Working in Administration](#working-in-administration) — users, **roles and groups in the menu**, departments and
   workflow, document types, rules (precedence over the AI module, a wrong value from a field rule), Inbox (where
   a suggested value comes from), settings (Our company, remembered names of business partners), appearance, **language**,
@@ -95,6 +96,9 @@ migrations. `contexico:install` asks for the first administrator. Contexico then
   `CONTEXICO_PORT` is the port on the host. `docker compose up -d` applies the change.
 - **Other settings** from `.env.example` (inbox directory, modules, limits) belong in the file `contexico.env` next to
   `docker-compose.yml`. `docker compose up -d` applies them.
+- **Language:** a new installation is in English. For Czech, put the line `APP_LOCALE=cs` into `contexico.env` before
+  the first `docker compose up -d`; the first start already creates the system roles in the language of the installation
+  ([Language](#language)).
 - **Services:** `web` (nginx), `app` (PHP-FPM), `queue` (the worker for light jobs), `extraction` (the attachment
   worker), `scheduler` (the scheduler) and `db` (MariaDB 10.11). The one-off services `setup` and `migrate` run at every
   `up` before the others. Do not switch on [Services at startup](#services-at-startup) in Docker. In the Job queue row,
@@ -148,9 +152,9 @@ The script:
 - **Address:** `--url` is the address at which users open Contexico. The default is `http://<server IP>`. The host from
   the address is the `server_name` in nginx. Add HTTPS with `sudo certbot --nginx -d dms.example.org`. With an `https://`
   address the script also sets `SESSION_SECURE_COOKIE=true`.
-- **Other options:** `--locale=en`, `--db-name`, `--db-user`, `--db-password-file` (the password of an existing database
-  user). Without questions about the administrator: `--admin-name`, `--admin-email`, `--admin-password-file`. Overview:
-  `bash scripts/install.sh --help`.
+- **Other options:** `--locale=cs` (Czech; without it the installation is in English), `--db-name`, `--db-user`,
+  `--db-password-file` (the password of an existing database user). Without questions about the administrator:
+  `--admin-name`, `--admin-email`, `--admin-password-file`. Overview: `bash scripts/install.sh --help`.
 - **Attachment workers:** the script starts one. In Settings → [Services at startup](#services-at-startup), set
   Attachments processed at the same time to **1**; add more workers as described in
   [Queue and scheduler](#queue-and-scheduler).
@@ -194,7 +198,7 @@ sudo apt install php8.3-cli php8.3-fpm php8.3-mysql php8.3-mbstring php8.3-xml p
 
 3. **Configuration:** `cp .env.example .env` and in `.env` set at least `APP_URL` (the address at which users open
    Contexico), `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`; for production also `APP_ENV=production` and
-   `APP_DEBUG=false`. Leave `APP_KEY` empty — the installation creates it. `APP_LOCALE` (`cs` or `en`, default `cs`) is
+   `APP_DEBUG=false`. Leave `APP_KEY` empty — the installation creates it. `APP_LOCALE` (`en` or `cs`, default `en`) is
    the language of the installation: it determines the stored names of the system roles (so set it before installing) and
    the default language until the administrator changes it in Administration (see [Language](#language)).
 
@@ -2704,6 +2708,22 @@ settings in English. Existing data do not change.
 - The external API and the webhooks do not change. A module may now give the options of a select setting an English
   variant `label_en` ([`modules.md`](modules.md)).
 
+### Updating to 0.34.5
+
+Version 0.34.5 installs Contexico in English unless another language is chosen. Existing installations keep their
+language.
+
+- No migration, no new variable in `.env` and no new package. The general update procedure with `queue:restart` is
+  enough.
+- **Language of an existing installation:** it is `APP_LOCALE` in its `.env`, and the update does not change `.env`.
+  Only an installation whose `.env` has no `APP_LOCALE` at all switches from Czech to English (without the variable
+  the language is now `en`); add `APP_LOCALE=cs` to keep Czech. Docker keeps its `/config/.env`, which already
+  contains `APP_LOCALE=cs`. A default language saved in Administration → Settings and the names of the system roles do
+  not change.
+- **New installations** are in English: `.env.example`, the installation script (`--locale=cs` for Czech) and Docker
+  (`APP_LOCALE=cs` in `contexico.env` before the first start). See [Language](#language).
+- The external API, the webhooks and the modules do not change.
+
 ### When a migration fails
 
 - Do not run the application against a half-migrated database; you find the error in the output of the command and in
@@ -3137,7 +3157,7 @@ language cookie.
 - the separators in the CSV files of reports ([CSV export](#csv-export));
 - the responses of the external API to modules ([Module texts in English](#module-texts-in-english)).
 
-**`APP_LOCALE`** (in `.env`, `cs` or `en`, `cs` by default) is the language of the installation:
+**`APP_LOCALE`** (in `.env`, `en` or `cs`, `en` by default; before 0.34.5 `cs`) is the language of the installation:
 
 - It is the **initial value of the default language**. It applies until the administrator saves something in Settings,
   or when they choose As installed. A saved choice of Čeština or English also applies after a later change of

@@ -104,6 +104,7 @@ mazání a retenci dokladů, oprávnění podle oddělení, MFA ani LDAP. Uživa
 
 ```bash
 git clone https://github.com/superwebycz/contexico contexico && cd contexico
+echo APP_LOCALE=cs > contexico.env
 docker compose up -d
 docker compose exec app php artisan contexico:install
 ```
@@ -112,7 +113,7 @@ docker compose exec app php artisan contexico:install
 
 ```bash
 sudo git clone https://github.com/superwebycz/contexico /var/www/contexico
-sudo bash /var/www/contexico/scripts/install.sh --url=http://dms.example.org
+sudo bash /var/www/contexico/scripts/install.sh --url=http://dms.example.org --locale=cs
 ```
 
 **Ručně** na stroji s PHP 8.3, Composerem a MariaDB (podrobně v [`docs/administrace.md`](docs/administrace.md#instalace)):
@@ -120,10 +121,13 @@ sudo bash /var/www/contexico/scripts/install.sh --url=http://dms.example.org
 ```bash
 git clone https://github.com/superwebycz/contexico contexico && cd contexico
 composer install --no-dev
-cp .env.example .env              # nastavte APP_URL a připojení k databázi
+cp .env.example .env              # nastavte APP_URL, APP_LOCALE=cs a připojení k databázi
 php artisan contexico:install     # klíč aplikace, migrace, první správce
 php artisan serve                 # pro vyzkoušení; fronta a plánovač viz docs/administrace.md
 ```
+
+Příkazy výše instalují česky. Bez `--locale=cs` u skriptu a bez `APP_LOCALE=cs` v `contexico.env` (Docker, před
+prvním `docker compose up -d`) nebo v `.env` (ručně) je nová instalace anglicky.
 
 Ukázková data na čisté instalaci: `php artisan contexico:demo-seed` (ve výchozím jazyce instance; jiný jazyk
 zvolí `--locale=cs` nebo `--locale=en`; ukázkové soubory v [`examples/demo-files`](examples/demo-files/README.cs.md)).

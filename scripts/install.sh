@@ -9,7 +9,7 @@
 #
 # Options:
 #   --url=URL                  address users open (APP_URL); default http://<first IP address of this server>
-#   --locale=cs|en             language of the installation (APP_LOCALE), default cs
+#   --locale=en|cs             language of the installation (APP_LOCALE), default en
 #   --admin-name=NAME --admin-email=EMAIL --admin-password-file=FILE
 #                              first administrator without questions (the password is never an option)
 #   --db-name=NAME             database, default contexico
@@ -20,7 +20,7 @@ export LC_ALL=C DEBIAN_FRONTEND=noninteractive
 
 app_dir=$(cd "$(dirname "$0")/.." && pwd)
 web_user=www-data
-url='' url_given='' locale=cs admin_name='' admin_email='' admin_password_file='' db_name=contexico db_user=contexico db_password_file=''
+url='' url_given='' locale=en admin_name='' admin_email='' admin_password_file='' db_name=contexico db_user=contexico db_password_file=''
 
 say() { printf '%s\n' "$*"; }
 step() { printf '\n==> %s\n' "$*"; }
@@ -44,7 +44,7 @@ done
 [ "$(id -u)" = 0 ] || fail "run as root: sudo bash scripts/install.sh"
 [ -f "$app_dir/artisan" ] && [ -f "$app_dir/.env.example" ] || fail "$app_dir is not a Contexico checkout"
 grep -qE '^(ID|ID_LIKE)=.*(debian|ubuntu)' /etc/os-release 2>/dev/null || fail "this script supports Debian and Ubuntu only"
-case "$locale" in cs | en) ;; *) fail "--locale must be cs or en" ;; esac
+case "$locale" in en | cs) ;; *) fail "--locale must be en or cs" ;; esac
 [[ "$db_name" =~ ^[A-Za-z0-9_]{1,64}$ ]] || fail "--db-name may contain only letters, digits and _"
 [[ "$db_user" =~ ^[A-Za-z0-9_]{1,64}$ ]] || fail "--db-user may contain only letters, digits and _"
 for file in "$admin_password_file" "$db_password_file"; do

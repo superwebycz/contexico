@@ -138,6 +138,9 @@ php artisan contexico:install     # app key, migrations, first administrator
 php artisan serve                 # for a trial; queue and scheduler: see docs/administration.md
 ```
 
+A new installation is in English. For Czech, choose it before installing: `--locale=cs` for the script,
+`APP_LOCALE=cs` in `contexico.env` before the first `docker compose up -d`, or in `.env` for a manual installation.
+
 Demo data on a fresh installation: `php artisan contexico:demo-seed` (in the default language of the instance;
 `--locale=en` or `--locale=cs` chooses another; demo files in [`examples/demo-files`](examples/demo-files/README.md)).
 

@@ -2,6 +2,19 @@
 
 [English](CHANGELOG.md) · Česky
 
+## [0.34.5] - 2026-12-22
+
+### Změněno
+- **Nové instalace jsou anglicky:** `.env.example` má `APP_LOCALE=en`, instalační skript bez `--locale` instaluje
+  anglicky (pro češtinu `--locale=cs`) a Docker bere jazyk z `.env.example` (pro češtinu `APP_LOCALE=cs`
+  v `contexico.env` před prvním startem). Bez `APP_LOCALE` v `.env` je jazyk angličtina; dřív to byla čeština.
+- README popisuje, jak zvolit češtinu; příkazy v českém README instalují česky.
+
+### Po aktualizaci
+- Žádná migrace, nová proměnná v `.env` ani balík. Stávající instalace si ponechají jazyk z `APP_LOCALE` ve svém
+  `.env`; kdo `APP_LOCALE` v `.env` nemá, doplní pro češtinu `APP_LOCALE=cs` ([Aktualizace na
+  0.34.5](docs/administrace.md#aktualizace-na-0345)).
+
 ## [0.34.4] - 2026-12-22
 
 ### Přidáno

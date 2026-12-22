@@ -2154,6 +2154,17 @@ class ProjectRulesTest extends TestCase
         $this->assertMatchesRegularExpression('/^\.env$/m', (string) file_get_contents(base_path('.gitignore')));
     }
 
+    public function test_p12_a_new_installation_is_in_english_unless_another_language_is_chosen(): void
+    {
+        $this->assertMatchesRegularExpression('/^APP_LOCALE=en$/m', (string) file_get_contents(base_path('.env.example')), 'Manual installation and Docker copy .env.example.');
+        $this->assertStringContainsString("env('APP_LOCALE', 'en')", (string) file_get_contents(config_path('app.php')), 'Without APP_LOCALE in .env the installation is in English.');
+
+        $script = (string) file_get_contents(base_path('scripts/install.sh'));
+        $this->assertMatchesRegularExpression('/^url=\'\' url_given=\'\' locale=en /m', $script, 'The installation script installs in English without --locale.');
+        $this->assertStringContainsString('(APP_LOCALE), default en', $script);
+        $this->assertStringContainsString('set_env .env.install APP_LOCALE "$locale"', $script, 'The script writes the chosen language into the new .env.');
+    }
+
     public function test_p7_env_example_has_all_database_variables(): void
     {
         $example = (string) file_get_contents(base_path('.env.example'));

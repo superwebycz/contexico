@@ -30,8 +30,8 @@ vývojové prostředí popisuje [`CONTRIBUTING.cs.md`](../CONTRIBUTING.cs.md), t
   na 0.32.3 (noc jarního přechodu, časy jako DATETIME), aktualizace na 0.33 (schránky Microsoft 365, karta na
   Přehledu, `APP_URL` a https, restart workeru AI modulu), aktualizace na 0.34 (vyloučení AI modulu i u Příchozích,
   restart workeru AI modulu), aktualizace na 0.34.1 (opravy knihoven Symfony, Guzzle a phpdotenv), aktualizace
-  na 0.34.4 (ukázková data v jazyce instance, anglické volby AI modulu, oprava `league/commonmark`), selhání
-  migrace, politika verzí
+  na 0.34.4 (ukázková data v jazyce instance, anglické volby AI modulu, oprava `league/commonmark`), aktualizace
+  na 0.34.5 (nové instalace anglicky), selhání migrace, politika verzí
 - [Práce v Administraci](#práce-v-administraci) — uživatelé, **role a skupiny v menu**, oddělení a workflow, typy
   dokumentů, pravidla (přednost před AI modulem, špatná hodnota z pravidla pole), příchozí (odkud je navržená
   hodnota), nastavení (Naše firma, zapamatovaná jména obchodních partnerů), vzhled, **jazyk**, audit, stav systému
@@ -89,6 +89,8 @@ zeptá na prvního správce. Contexico pak běží na `http://localhost:8080`.
   `CONTEXICO_PORT` je port na hostiteli. Změnu použije `docker compose up -d`.
 - **Další nastavení** z `.env.example` (adresář příchozích, moduly, limity) patří do souboru `contexico.env` vedle
   `docker-compose.yml`. Použije je `docker compose up -d`.
+- **Jazyk:** nová instalace je anglicky. Pro češtinu dejte do `contexico.env` řádek `APP_LOCALE=cs` ještě před prvním
+  `docker compose up -d`; už první start vytvoří systémové role v jazyce instalace ([Jazyk](#jazyk)).
 - **Služby:** `web` (nginx), `app` (PHP-FPM), `queue` (worker lehkých úloh), `extraction` (worker příloh), `scheduler`
   (plánovač) a `db` (MariaDB 10.11). Jednorázové služby `setup` a `migrate` běží při každém `up` před ostatními.
   [Služby při startu](#služby-při-startu) v Dockeru nezapínejte. V řádku Fronta úloh zvolte Souběžně zpracovávané
@@ -139,9 +141,9 @@ Skript:
 - **Adresa:** `--url` je adresa, na které uživatelé Contexico otevírají. Výchozí je `http://<IP serveru>`. Host
   z adresy je `server_name` v nginx. HTTPS doplní `sudo certbot --nginx -d dms.example.org`. S adresou `https://`
   skript nastaví i `SESSION_SECURE_COOKIE=true`.
-- **Další volby:** `--locale=en`, `--db-name`, `--db-user`, `--db-password-file` (heslo existujícího uživatele
-  databáze). Bez dotazů na správce: `--admin-name`, `--admin-email`, `--admin-password-file`. Přehled:
-  `bash scripts/install.sh --help`.
+- **Další volby:** `--locale=cs` (čeština; bez ní je instalace anglicky), `--db-name`, `--db-user`, `--db-password-file`
+  (heslo existujícího uživatele databáze). Bez dotazů na správce: `--admin-name`, `--admin-email`,
+  `--admin-password-file`. Přehled: `bash scripts/install.sh --help`.
 - **Workery příloh:** skript spustí jeden. V Nastavení → [Služby při startu](#služby-při-startu) zvolte Souběžně
   zpracovávané přílohy **1**, další workery přidáte podle [Fronty a plánovače](#fronta-a-plánovač).
 - Debian 12 má PHP 8.2. Skript na něm skončí s radou. Použijte Docker nebo PHP 8.3 z jiného zdroje.
@@ -184,7 +186,7 @@ sudo apt install php8.3-cli php8.3-fpm php8.3-mysql php8.3-mbstring php8.3-xml p
 
 3. **Konfigurace:** `cp .env.example .env` a v `.env` nastavte aspoň `APP_URL` (adresa, na které uživatelé
    Contexico otevírají), `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`; pro provoz `APP_ENV=production` a
-   `APP_DEBUG=false`. `APP_KEY` nechte prázdný — vytvoří ho instalace. `APP_LOCALE` (`cs` nebo `en`, výchozí `cs`)
+   `APP_DEBUG=false`. `APP_KEY` nechte prázdný — vytvoří ho instalace. `APP_LOCALE` (`en` nebo `cs`, výchozí `en`)
    je jazyk instalace: určí uložené názvy systémových rolí (proto ho nastavte před instalací) a výchozí jazyk, dokud
    ho správce nezmění v Administraci (viz [Jazyk](#jazyk)).
 
@@ -2542,6 +2544,19 @@ data se nemění.
 - Externí API a webhooky se nemění. Modul nově smí volbám výběru v nastavení dát anglickou variantu `label_en`
   ([`modules.cs.md`](modules.cs.md)).
 
+### Aktualizace na 0.34.5
+
+Verze 0.34.5 instaluje Contexico anglicky, pokud se nezvolí jiný jazyk. Stávající instalace si svůj jazyk ponechají.
+
+- Žádná migrace, nová proměnná v `.env` ani balík. Stačí obecný postup aktualizace s `queue:restart`.
+- **Jazyk stávající instalace:** je to `APP_LOCALE` v jejím `.env` a aktualizace `.env` nemění. Z češtiny na
+  angličtinu přejde jen instalace, jejíž `.env` `APP_LOCALE` vůbec nemá (bez proměnné je teď jazyk `en`); pro češtinu
+  doplňte `APP_LOCALE=cs`. Docker si ponechá svůj `/config/.env`, který `APP_LOCALE=cs` už obsahuje. Výchozí jazyk
+  uložený v Administraci → Nastavení ani názvy systémových rolí se nemění.
+- **Nové instalace** jsou anglicky: `.env.example`, instalační skript (pro češtinu `--locale=cs`) i Docker
+  (`APP_LOCALE=cs` v `contexico.env` před prvním startem). Viz [Jazyk](#jazyk).
+- Externí API, webhooky a moduly se nemění.
+
 ### Když selže migrace
 
 - Aplikaci nespouštějte proti napůl migrované databázi; chybu najdete ve výstupu příkazu a v `storage/logs`.
@@ -2927,7 +2942,7 @@ jazyka projeví jen u uživatelů bez vlastní volby a v prohlížečích bez co
 - oddělovače v CSV reportů ([Export CSV](#export-csv));
 - odpovědi externího API modulům ([Texty modulů v angličtině](#texty-modulů-v-angličtině)).
 
-**`APP_LOCALE`** (v `.env`, `cs` nebo `en`, výchozí `cs`) je jazyk instalace:
+**`APP_LOCALE`** (v `.env`, `en` nebo `cs`, výchozí `en`; před 0.34.5 `cs`) je jazyk instalace:
 
 - Je **počáteční hodnotou výchozího jazyka**. Platí, dokud správce v Nastavení nic neuloží, nebo když zvolí Podle
   instalace. Uložená volba Čeština nebo English platí i po pozdější změně `APP_LOCALE`; Podle instalace se změně

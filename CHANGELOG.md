@@ -2,6 +2,20 @@
 
 English · [Česky](CHANGELOG.cs.md)
 
+## [0.34.5] - 2026-12-22
+
+### Changed
+- **New installations are in English:** `.env.example` has `APP_LOCALE=en`, the installation script installs in English
+  without `--locale` (`--locale=cs` for Czech) and Docker takes the language from `.env.example` (for Czech,
+  `APP_LOCALE=cs` in `contexico.env` before the first start). Without `APP_LOCALE` in `.env` the language is English;
+  before, it was Czech.
+- The README says how to choose Czech; the commands in the Czech README install in Czech.
+
+### After updating
+- No migration, no new variable in `.env` and no new package. Existing installations keep the language from
+  `APP_LOCALE` in their `.env`; if your `.env` has no `APP_LOCALE`, add `APP_LOCALE=cs` to keep Czech ([Updating to
+  0.34.5](docs/administration.md#updating-to-0345)).
+
 ## [0.34.4] - 2026-12-22
 
 ### Added

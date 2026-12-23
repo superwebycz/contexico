@@ -13,7 +13,7 @@ server) is a separate decision.
    ```bash
    CONTEXICO_REQUIRE_BINARIES=1 composer quality   # style, PHPStan, tests, coverage, dependency audit
    composer user-tests                             # e2e and visible scenarios
-   composer install-check                          # clean installation in a temporary database + smoke test
+   composer install-check                          # clean installation in English and in Czech, temporary database + smoke test
    bash scripts/release-check.sh                   # secrets, personal data, files that do not belong, placeholder texts
    bash scripts/licenses.sh                        # refreshes THIRD-PARTY-LICENSES.md, docs/licenses.md and docs/licenses.cs.md
    composer validate --strict

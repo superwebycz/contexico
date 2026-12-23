@@ -13,7 +13,7 @@ je samostatné rozhodnutí.
    ```bash
    CONTEXICO_REQUIRE_BINARIES=1 composer quality   # styl, PHPStan, testy, pokrytí, audit závislostí
    composer user-tests                             # e2e a viditelné scénáře
-   composer install-check                          # čistá instalace v dočasné databázi + kouřový test
+   composer install-check                          # čistá instalace anglicky a česky, dočasná databáze + kouřový test
    bash scripts/release-check.sh                   # tajemství, osobní data, nepatřičné soubory, zástupné texty
    bash scripts/licenses.sh                        # obnoví THIRD-PARTY-LICENSES.md, docs/licenses.md a docs/licenses.cs.md
    composer validate --strict

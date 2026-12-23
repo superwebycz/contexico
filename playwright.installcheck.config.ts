@@ -12,7 +12,7 @@ export default defineConfig({
     reporter: [['list'], ['json', { outputFile: process.env.INSTALL_CHECK_JSON_REPORT ?? './storage/e2e/install-check-report.json' }]],
     use: {
         baseURL: process.env.INSTALL_CHECK_URL,
-        locale: 'cs-CZ',
+        locale: process.env.INSTALL_CHECK_LOCALE === 'cs' ? 'cs-CZ' : 'en-US',
         timezoneId: 'Europe/Prague',
         screenshot: 'only-on-failure',
         trace: 'retain-on-failure',

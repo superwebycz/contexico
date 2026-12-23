@@ -2,6 +2,13 @@
 
 English · [Česky](CHANGELOG.cs.md)
 
+## [Unreleased]
+
+### Changed
+- **The installation check in both languages:** `composer install-check` installs Contexico twice, in English with the
+  language from `.env.example` and in Czech, and checks the language of the pages, the system roles and the demo data.
+  `bash scripts/install-check.sh --locale=en` (or `cs`) runs one language.
+
 ## [0.34.5] - 2026-12-22
 
 ### Changed

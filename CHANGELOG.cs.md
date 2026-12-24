@@ -9,6 +9,12 @@
   z `.env.example` a česky, a zkontroluje jazyk stránek, systémové role a ukázková data.
   `bash scripts/install-check.sh --locale=en` (nebo `cs`) spustí jen jeden jazyk.
 
+### Opraveno
+- **Instalace v příručce správce:** příkaz s balíčky funguje na Ubuntu 24.04 i Debianu 13 a nainstaluje i git,
+  Composer, unzip, nginx a ImageMagick; adresář pro kód se zakládá se `sudo`; ruční postup obsahuje webový server
+  a oprávnění; s ukázkovou konfigurací se nginx spustí i bez certifikátu a HTTPS doplní certbot. Příručka také říká, pod
+  kterým uživatelem na serveru spouštět příkazy `php artisan`.
+
 ## [0.34.5] - 2026-12-22
 
 ### Změněno

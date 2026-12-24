@@ -139,8 +139,14 @@ Skript:
   konfiguraci nginx nepřepíše a nic nemaže. Kdyby instalace balíčků nějaký balíček odebrala, skript skončí dřív, než
   cokoli změní.
 - **Adresa:** `--url` je adresa, na které uživatelé Contexico otevírají. Výchozí je `http://<IP serveru>`. Host
-  z adresy je `server_name` v nginx. HTTPS doplní `sudo certbot --nginx -d dms.example.org`. S adresou `https://`
-  skript nastaví i `SESSION_SECURE_COOKIE=true`.
+  z adresy je `server_name` v nginx. S adresou `https://` skript nastaví i `SESSION_SECURE_COOKIE=true`.
+- **HTTPS:** `sudo apt install certbot python3-certbot-nginx`, potom `sudo certbot --nginx -d dms.example.org`. Pokud
+  jste instalovali s adresou `http://`, nastavte v `.env` `APP_URL=https://dms.example.org` a
+  `SESSION_SECURE_COOKIE=true` a spusťte `sudo -u www-data php artisan config:cache` a
+  `sudo -u www-data php artisan queue:restart`.
+- **Příkazy na serveru:** kód patří uživateli root a data uživateli `www-data`. Příkazy `php artisan …` z této příručky
+  spouštějte v `/var/www/contexico` jako `sudo -u www-data php artisan …`, `git` a `composer`
+  z [postupu aktualizace](#postup-aktualizace) se `sudo`.
 - **Další volby:** `--locale=cs` (čeština; bez ní je instalace anglicky), `--db-name`, `--db-user`, `--db-password-file`
   (heslo existujícího uživatele databáze). Bez dotazů na správce: `--admin-name`, `--admin-email`,
   `--admin-password-file`. Přehled: `bash scripts/install.sh --help`.
@@ -153,30 +159,36 @@ Skript:
 | Co | Verze / balíček | Poznámka |
 |---|---|---|
 | PHP | 8.3 nebo novější | rozšíření `ctype`, `curl`, `dom`, `fileinfo`, `mbstring`, `openssl`, `pdo_mysql`, `tokenizer`, `xml` |
-| Rozšíření PHP pro text Office | `zip` (php8.3-zip), `xmlreader` (php8.3-xml) | text dokumentů Office a LibreOffice (DOCX, XLSX, PPTX, ODT, ODS, ODP) a rozpoznání souborů, které se poznají jen nahlédnutím do balíku; potřebuje je PHP příkazové řádky (fronta) i webového serveru. Bez nich doklady fungují, text Office se nečte a Stav systému varuje |
+| Rozšíření PHP pro text Office | `zip` (php-zip), `xmlreader` (php-xml) | text dokumentů Office a LibreOffice (DOCX, XLSX, PPTX, ODT, ODS, ODP) a rozpoznání souborů, které se poznají jen nahlédnutím do balíku; potřebuje je PHP příkazové řádky (fronta) i webového serveru. Bez nich doklady fungují, text Office se nečte a Stav systému varuje |
 | Composer | 2 | |
 | MariaDB | 10.11 | `utf8mb4_unicode_ci`, InnoDB s FULLTEXT, `innodb_ft_min_token_size=3` |
 | poppler-utils | `pdftotext`, `pdftoppm` | extrakce textu z PDF (bez nich doklady fungují, text se nehledá) |
 | tesseract-ocr | s jazyky `ces` a `eng` | OCR skenů a obrázků |
+| imagemagick | `convert` | miniatury obrázků (bez něj se ukáže ikona typu souboru) |
 
-Na Debianu/Ubuntu:
+Na Ubuntu 24.04 nebo Debianu 13:
 
 ```bash
-sudo apt install php8.3-cli php8.3-fpm php8.3-mysql php8.3-mbstring php8.3-xml php8.3-curl php8.3-zip \
-    mariadb-server poppler-utils tesseract-ocr tesseract-ocr-ces tesseract-ocr-eng
+sudo apt install git composer unzip nginx mariadb-server \
+    php-cli php-fpm php-mysql php-mbstring php-xml php-curl php-zip \
+    poppler-utils tesseract-ocr tesseract-ocr-ces tesseract-ocr-eng imagemagick
 ```
+
+Balíčky `php-…` nainstalují verzi PHP ze systému: 8.3 na Ubuntu 24.04, 8.4 na Debianu 13. Kde tato příručka uvádí
+balíček, službu nebo cestu s `php8.3`, použijte na Debianu 13 `php8.4`.
 
 ### Postup instalace
 
 1. **Kód** (do adresáře, který bude obsluhovat webový server, např. `/var/www/contexico`):
 
    ```bash
+   sudo install -d -o "$USER" /var/www/contexico
    git clone https://github.com/superwebycz/contexico /var/www/contexico
    cd /var/www/contexico
    composer install --no-dev --optimize-autoloader
    ```
 
-2. **Databáze** (jako správce MariaDB):
+2. **Databáze** (jako správce MariaDB, `sudo mariadb`):
 
    ```sql
    CREATE DATABASE contexico CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -202,16 +214,20 @@ sudo apt install php8.3-cli php8.3-fpm php8.3-mysql php8.3-mbstring php8.3-xml p
    Výchozí instalace **neobsahuje žádné předdefinované přihlašovací údaje**. Opakované spuštění je bezpečné:
    když už v databázi jsou uživatelé, správce se nevytváří.
 
-5. **Fronta a plánovač** musí běžet trvale — viz [Fronta a plánovač](#fronta-a-plánovač). Bez nich se nic
+5. **Webový server a oprávnění:** nastavte [webový server](#webový-server-nginx-a-php-fpm) a
+   [oprávnění adresářů](#oprávnění-adresářů). Od tohoto kroku spouštějte `php artisan` pod uživatelem webového serveru:
+   `sudo -u www-data php artisan …`.
+
+6. **Fronta a plánovač** musí běžet trvale — viz [Fronta a plánovač](#fronta-a-plánovač). Bez nich se nic
    neskenuje, neextrahuje ani nedoručuje. Fronta má od 0.28 dva druhy workerů: **jeden worker lehkých úloh**
    (návrhy, Propojení, sken, webhooky) a **jeden až čtyři workery příloh** (text, OCR, náhledy). Vestavěné
    [Služby při startu](#služby-při-startu) je spustí samy; pod systemd nebo supervisorem nastavte obojí podle příkladů
    v [Frontě a plánovači](#fronta-a-plánovač).
 
-6. **Kontrola:**
+7. **Kontrola:**
 
    ```bash
-   php artisan contexico:doctor
+   sudo -u www-data php artisan contexico:doctor
    ```
 
    Vypíše stav PHP, databáze, úložiště, nástrojů OCR, fronty a plánovače, konfigurace a adresářů s radou,
@@ -323,10 +339,11 @@ php artisan config:cache && php artisan route:cache && php artisan view:cache &&
 ### Webový server (nginx a PHP-FPM)
 
 Kořen webu je adresář `public/`; vše ostatní (`.env`, `storage`, `vendor`) musí zůstat mimo dosah webu.
+Konfiguraci webu uložte do souboru `/etc/nginx/sites-available/contexico`:
 
 ```nginx
 server {
-    listen 443 ssl http2;
+    listen 80;
     server_name dms.example.org;
     root /var/www/contexico/public;
     index index.php;
@@ -339,7 +356,7 @@ server {
     location ~ \.php$ {
         include fastcgi_params;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
-        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;   # Debian 13: php8.4-fpm.sock
         fastcgi_read_timeout 120;
     }
 
@@ -349,8 +366,22 @@ server {
 }
 ```
 
+Web zapněte a certifikát i port 443 nechte doplnit nástrojem certbot:
+
+```bash
+sudo ln -s /etc/nginx/sites-available/contexico /etc/nginx/sites-enabled/contexico
+sudo nginx -t && sudo systemctl reload nginx
+sudo apt install certbot python3-certbot-nginx
+sudo certbot --nginx -d dms.example.org
+```
+
+S vlastním certifikátem certbot vynechte a do konfigurace webu doplňte `listen 443 ssl;`, `ssl_certificate` a
+`ssl_certificate_key`.
+
 V `php.ini` (FPM) nastavte `upload_max_filesize` aspoň na `DOCUMENTS_MAX_FILE_SIZE_KB` (výchozí `20M`),
-`post_max_size` o něco výš (`21M`) a `memory_limit` aspoň `128M`.
+`post_max_size` o něco výš (`21M`) a `memory_limit` aspoň `128M`. Na Ubuntu 24.04 je dejte například do
+`/etc/php/8.3/fpm/conf.d/90-contexico.ini` a spusťte `sudo systemctl reload php8.3-fpm`; na Debianu 13 použijte
+`/etc/php/8.4/fpm/conf.d/90-contexico.ini` a `php8.4-fpm`.
 
 ### Oprávnění adresářů
 
@@ -359,9 +390,18 @@ Uživatel webového serveru, fronty a plánovače (např. `www-data`) musí zapi
 příchozích včetně archivů. Ostatní soubory mu stačí číst.
 
 ```bash
-sudo chown -R www-data:www-data storage bootstrap/cache
-sudo find storage bootstrap/cache -type d -exec chmod 775 {} +
+cd /var/www/contexico
+sudo chown -R www-data:www-data storage
+sudo chown -R "$USER":www-data bootstrap/cache
+sudo chmod -R ug+rwX storage bootstrap/cache
+sudo chown "$USER":www-data .env
+sudo chmod 660 .env
 ```
+
+`$USER` zastupuje vlastníka kódu, který spouští `git` a `composer` (Composer zapisuje i do `bootstrap/cache`): po ruční
+instalaci je to váš uživatel, po instalačním skriptu místo něj napište `root`. V `.env` jsou hesla, proto ho nesmějí číst
+ostatní uživatelé serveru. Příkazy `php artisan …` z této příručky spouštějte pod uživatelem webového serveru:
+`sudo -u www-data php artisan …`.
 
 ### Fronta a plánovač
 
@@ -519,7 +559,8 @@ autorestart=true
 supervisorctl update`. `stopasgroup` nechte vypnuté (výchozí stav): jinak by signál při zastavení dostal i `tesseract`
 a rozpracované OCR by se přerušilo.
 
-Místo `schedule:work` lze použít cron: `* * * * * cd /var/www/contexico && php artisan schedule:run >> /dev/null 2>&1`.
+Místo `schedule:work` lze použít cron, v crontabu uživatele webového serveru (`sudo crontab -u www-data -e`):
+`* * * * * cd /var/www/contexico && php artisan schedule:run >> /dev/null 2>&1`.
 
 Neúspěšné úlohy fronty jsou v Administrace → Stav systému (typ, čas, krátký kód chyby) a tlačítko
 „Zopakovat neúspěšné úlohy“ je znovu zařadí (nejvýše 500 najednou). Úlohy textu, OCR a náhledů vrátí vždy do fronty
@@ -625,7 +666,7 @@ v libovolném adresáři. Chybný soubor se nepoužije a Nastavení ukáže dův
 Potřebné systémové balíky (Debian/Ubuntu, viz [Požadavky](#požadavky)):
 
 ```bash
-sudo apt install poppler-utils tesseract-ocr tesseract-ocr-ces tesseract-ocr-eng php8.3-zip
+sudo apt install poppler-utils tesseract-ocr tesseract-ocr-ces tesseract-ocr-eng php-zip
 ```
 
 Konfigurace v `.env` (vše má bezpečnou výchozí hodnotu): `EXTRACTION_ENABLED`, `OCR_ENABLED`, `PDFTOTEXT_BIN`,
@@ -4774,7 +4815,7 @@ Modul je samostatná aplikace v [`modules/ai-suggest`](../modules/ai-suggest/REA
 jádro Contexica o něm nic neví a komunikuje s ním jen přes externí API a webhooky ([`modules.cs.md`](modules.cs.md)).
 
 **Požadavek:** PHP rozšíření `pdo_sqlite`. Fronta úloh modulu je soubor SQLite v `AI_DATA_DIR` (oddělený od
-databáze Contexica, aby modul neměl přístup k datům jádra). Instalace: `sudo apt install php8.3-sqlite3`
+databáze Contexica, aby modul neměl přístup k datům jádra). Instalace: `sudo apt install php-sqlite3`
 (Debian/Ubuntu), `sudo dnf install php-pdo` (Fedora/RHEL), jinde zapnout `extension=pdo_sqlite` v `php.ini`.
 `bin/ai-suggest check` chybějící rozšíření ohlásí. `contexico:doctor` ho nekontroluje — modul je samostatná
 aplikace a jádro o jeho požadavcích neví.

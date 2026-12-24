@@ -149,7 +149,7 @@ tělo nejvýš 256 KB; ostatní trasy dál 64 KB).
 ## Instalace
 
 Požadavky: PHP 8.3 s rozšířeními `curl`, `json`, `mbstring` a **`pdo_sqlite`** (fronta úloh je soubor SQLite
-v `AI_DATA_DIR`). Chybí-li `pdo_sqlite`: `sudo apt install php8.3-sqlite3` (Debian/Ubuntu), `sudo dnf install
+v `AI_DATA_DIR`). Chybí-li `pdo_sqlite`: `sudo apt install php-sqlite3` (Debian/Ubuntu), `sudo dnf install
 php-pdo` (Fedora/RHEL), jinde `extension=pdo_sqlite` v `php.ini`; `bin/ai-suggest check` to ohlásí.
 
 ```bash

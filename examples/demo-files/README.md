@@ -38,6 +38,7 @@ the English set in `en/` for an English instance, the Czech set directly in this
 ## How to try them
 
 1. Switch on the import in `.env`: `INBOX_ENABLED=true` and `INBOX_PATH=/absolute/path/to/inbox`.
+   On a server then run `sudo -u www-data php artisan config:cache` and `sudo -u www-data php artisan queue:restart`.
 2. Copy the PDFs of one set to the inbox directory: `cp examples/demo-files/en/*.pdf /absolute/path/to/inbox/` (English)
    or `cp examples/demo-files/*.pdf /absolute/path/to/inbox/` (Czech).
 3. If the queue and the scheduler are running, the files appear in the **Inbox** within a minute, with a suggested type and

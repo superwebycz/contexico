@@ -171,7 +171,7 @@ answers the signed request `POST /document-assistant` (`src/Settings/DocumentAss
 ## Installation
 
 Requirements: PHP 8.3 with the extensions `curl`, `json`, `mbstring` and **`pdo_sqlite`** (the job queue is an SQLite
-file in `AI_DATA_DIR`). If `pdo_sqlite` is missing: `sudo apt install php8.3-sqlite3` (Debian/Ubuntu),
+file in `AI_DATA_DIR`). If `pdo_sqlite` is missing: `sudo apt install php-sqlite3` (Debian/Ubuntu),
 `sudo dnf install php-pdo` (Fedora/RHEL), elsewhere `extension=pdo_sqlite` in `php.ini`; `bin/ai-suggest check` reports
 it.
 

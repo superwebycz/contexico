@@ -9,6 +9,12 @@ English · [Česky](CHANGELOG.cs.md)
   language from `.env.example` and in Czech, and checks the language of the pages, the system roles and the demo data.
   `bash scripts/install-check.sh --locale=en` (or `cs`) runs one language.
 
+### Fixed
+- **Installation in the administrator manual:** the package command works on Ubuntu 24.04 and Debian 13 and also installs
+  git, Composer, unzip, nginx and ImageMagick; the code directory is created with `sudo`; the manual steps include the web
+  server and permissions; nginx starts with the example even without a certificate and certbot adds HTTPS. The manual also
+  says as which user to run the `php artisan` commands on a server.
+
 ## [0.34.5] - 2026-12-22
 
 ### Changed

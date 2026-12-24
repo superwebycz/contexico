@@ -150,8 +150,14 @@ The script:
   units or nginx configuration, and it deletes nothing. If installing the packages would remove any package, the script
   stops before it changes anything.
 - **Address:** `--url` is the address at which users open Contexico. The default is `http://<server IP>`. The host from
-  the address is the `server_name` in nginx. Add HTTPS with `sudo certbot --nginx -d dms.example.org`. With an `https://`
-  address the script also sets `SESSION_SECURE_COOKIE=true`.
+  the address is the `server_name` in nginx. With an `https://` address the script also sets
+  `SESSION_SECURE_COOKIE=true`.
+- **HTTPS:** `sudo apt install certbot python3-certbot-nginx`, then `sudo certbot --nginx -d dms.example.org`. If you
+  installed with an `http://` address, set `APP_URL=https://dms.example.org` and `SESSION_SECURE_COOKIE=true` in `.env`
+  and run `sudo -u www-data php artisan config:cache` and `sudo -u www-data php artisan queue:restart`.
+- **Commands on the server:** the code belongs to root and the data to the user `www-data`. Run the `php artisan …`
+  commands from this manual in `/var/www/contexico` as `sudo -u www-data php artisan …`, and `git` and `composer` from
+  the [update procedure](#update-procedure) with `sudo`.
 - **Other options:** `--locale=cs` (Czech; without it the installation is in English), `--db-name`, `--db-user`,
   `--db-password-file` (the password of an existing database user). Without questions about the administrator:
   `--admin-name`, `--admin-email`, `--admin-password-file`. Overview: `bash scripts/install.sh --help`.
@@ -165,30 +171,36 @@ The script:
 | What | Version / package | Note |
 |---|---|---|
 | PHP | 8.3 or newer | extensions `ctype`, `curl`, `dom`, `fileinfo`, `mbstring`, `openssl`, `pdo_mysql`, `tokenizer`, `xml` |
-| PHP extensions for Office text | `zip` (php8.3-zip), `xmlreader` (php8.3-xml) | the text of Office and LibreOffice documents (DOCX, XLSX, PPTX, ODT, ODS, ODP) and recognising files that can only be recognised by looking into the package; both the command-line PHP (queue) and the PHP of the web server need them. Without them documents work, Office text is not read and System status shows a warning |
+| PHP extensions for Office text | `zip` (php-zip), `xmlreader` (php-xml) | the text of Office and LibreOffice documents (DOCX, XLSX, PPTX, ODT, ODS, ODP) and recognising files that can only be recognised by looking into the package; both the command-line PHP (queue) and the PHP of the web server need them. Without them documents work, Office text is not read and System status shows a warning |
 | Composer | 2 | |
 | MariaDB | 10.11 | `utf8mb4_unicode_ci`, InnoDB with FULLTEXT, `innodb_ft_min_token_size=3` |
 | poppler-utils | `pdftotext`, `pdftoppm` | text extraction from PDF (without them documents work, but the text is not searched) |
 | tesseract-ocr | with the languages `ces` and `eng` | OCR of scans and images |
+| imagemagick | `convert` | thumbnails of images (without it a file type icon is shown) |
 
-On Debian/Ubuntu:
+On Ubuntu 24.04 or Debian 13:
 
 ```bash
-sudo apt install php8.3-cli php8.3-fpm php8.3-mysql php8.3-mbstring php8.3-xml php8.3-curl php8.3-zip \
-    mariadb-server poppler-utils tesseract-ocr tesseract-ocr-ces tesseract-ocr-eng
+sudo apt install git composer unzip nginx mariadb-server \
+    php-cli php-fpm php-mysql php-mbstring php-xml php-curl php-zip \
+    poppler-utils tesseract-ocr tesseract-ocr-ces tesseract-ocr-eng imagemagick
 ```
+
+The `php-…` packages install the PHP version of the system: 8.3 on Ubuntu 24.04, 8.4 on Debian 13. Where this manual
+names a package, a service or a path with `php8.3`, use `php8.4` on Debian 13.
 
 ### Installation steps
 
 1. **Code** (into the directory that the web server will serve, e.g. `/var/www/contexico`):
 
    ```bash
+   sudo install -d -o "$USER" /var/www/contexico
    git clone https://github.com/superwebycz/contexico /var/www/contexico
    cd /var/www/contexico
    composer install --no-dev --optimize-autoloader
    ```
 
-2. **Database** (as the MariaDB administrator):
+2. **Database** (as the MariaDB administrator, `sudo mariadb`):
 
    ```sql
    CREATE DATABASE contexico CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -214,16 +226,20 @@ sudo apt install php8.3-cli php8.3-fpm php8.3-mysql php8.3-mbstring php8.3-xml p
    given on the command line. The default installation **contains no predefined credentials**. Running it again is
    safe: when the database already contains users, no administrator is created.
 
-5. **The queue and the scheduler** must run permanently — see [Queue and scheduler](#queue-and-scheduler). Without them
+5. **The web server and permissions:** set up the [web server](#web-server-nginx-and-php-fpm) and the
+   [directory permissions](#directory-permissions). From this step on, run `php artisan` as the user of the web server:
+   `sudo -u www-data php artisan …`.
+
+6. **The queue and the scheduler** must run permanently — see [Queue and scheduler](#queue-and-scheduler). Without them
    nothing is scanned, extracted or delivered. Since 0.28 the queue has two kinds of workers: **one worker for light
    jobs** (suggestions, Linking, scan, webhooks) and **one to four attachment workers** (text, OCR, thumbnails). The
    built-in [Services at startup](#services-at-startup) start them on their own; under systemd or supervisor, set up both
    following the examples in [Queue and scheduler](#queue-and-scheduler).
 
-6. **Check:**
+7. **Check:**
 
    ```bash
-   php artisan contexico:doctor
+   sudo -u www-data php artisan contexico:doctor
    ```
 
    It prints the state of PHP, the database, storage, the OCR tools, the queue and scheduler, the configuration and the
@@ -344,10 +360,11 @@ php artisan config:cache && php artisan route:cache && php artisan view:cache &&
 ### Web server (nginx and PHP-FPM)
 
 The web root is the `public/` directory; everything else (`.env`, `storage`, `vendor`) must stay out of reach of the web.
+Save the site configuration as `/etc/nginx/sites-available/contexico`:
 
 ```nginx
 server {
-    listen 443 ssl http2;
+    listen 80;
     server_name dms.example.org;
     root /var/www/contexico/public;
     index index.php;
@@ -360,7 +377,7 @@ server {
     location ~ \.php$ {
         include fastcgi_params;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
-        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;   # Debian 13: php8.4-fpm.sock
         fastcgi_read_timeout 120;
     }
 
@@ -370,8 +387,22 @@ server {
 }
 ```
 
+Switch the site on and let certbot add the certificate and port 443:
+
+```bash
+sudo ln -s /etc/nginx/sites-available/contexico /etc/nginx/sites-enabled/contexico
+sudo nginx -t && sudo systemctl reload nginx
+sudo apt install certbot python3-certbot-nginx
+sudo certbot --nginx -d dms.example.org
+```
+
+With your own certificate, skip certbot and add `listen 443 ssl;`, `ssl_certificate` and `ssl_certificate_key` to the
+site.
+
 In `php.ini` (FPM), set `upload_max_filesize` to at least `DOCUMENTS_MAX_FILE_SIZE_KB` (default `20M`), `post_max_size`
-a little higher (`21M`) and `memory_limit` to at least `128M`.
+a little higher (`21M`) and `memory_limit` to at least `128M`. On Ubuntu 24.04, put them for example into
+`/etc/php/8.3/fpm/conf.d/90-contexico.ini` and run `sudo systemctl reload php8.3-fpm`; on Debian 13, use
+`/etc/php/8.4/fpm/conf.d/90-contexico.ini` and `php8.4-fpm`.
 
 ### Directory permissions
 
@@ -380,9 +411,18 @@ The user of the web server, the queue and the scheduler (e.g. `www-data`) must b
 directory including its archives. For all other files, read access is enough.
 
 ```bash
-sudo chown -R www-data:www-data storage bootstrap/cache
-sudo find storage bootstrap/cache -type d -exec chmod 775 {} +
+cd /var/www/contexico
+sudo chown -R www-data:www-data storage
+sudo chown -R "$USER":www-data bootstrap/cache
+sudo chmod -R ug+rwX storage bootstrap/cache
+sudo chown "$USER":www-data .env
+sudo chmod 660 .env
 ```
+
+`$USER` stands for the owner of the code, who runs `git` and `composer` (Composer also writes to `bootstrap/cache`): after
+the manual steps your own user; after the installation script write `root` instead. `.env` contains passwords, so other
+users of the server must not read it. Run the `php artisan …` commands from this manual as the user of the web server:
+`sudo -u www-data php artisan …`.
 
 ### Queue and scheduler
 
@@ -547,7 +587,8 @@ autorestart=true
 `sudo supervisorctl reread` and `sudo supervisorctl update`. Leave `stopasgroup` switched off (the default): otherwise
 `tesseract` would also get the signal on stopping and the OCR in progress would be interrupted.
 
-Instead of `schedule:work` you can use cron: `* * * * * cd /var/www/contexico && php artisan schedule:run >> /dev/null 2>&1`.
+Instead of `schedule:work` you can use cron, in the crontab of the user of the web server
+(`sudo crontab -u www-data -e`): `* * * * * cd /var/www/contexico && php artisan schedule:run >> /dev/null 2>&1`.
 
 Failed queue jobs are listed in Administration → System status (type, time, a short error code), and the
 “Retry failed jobs” button queues them again (at most 500 at once). It always returns text, OCR and thumbnail jobs to the
@@ -666,7 +707,7 @@ not used and Settings shows the reason. An example for the AI module is in the
 The system packages needed (Debian/Ubuntu, see [Requirements](#requirements)):
 
 ```bash
-sudo apt install poppler-utils tesseract-ocr tesseract-ocr-ces tesseract-ocr-eng php8.3-zip
+sudo apt install poppler-utils tesseract-ocr tesseract-ocr-ces tesseract-ocr-eng php-zip
 ```
 
 Configuration in `.env` (everything has a safe default): `EXTRACTION_ENABLED`, `OCR_ENABLED`, `PDFTOTEXT_BIN`,
@@ -5218,7 +5259,7 @@ the Contexico core knows nothing about it and communicates with it only through 
 
 **Requirement:** the PHP extension `pdo_sqlite`. The module's job queue is an SQLite file in `AI_DATA_DIR` (separate
 from the Contexico database, so that the module has no access to the data of the core). Installation:
-`sudo apt install php8.3-sqlite3` (Debian/Ubuntu), `sudo dnf install php-pdo` (Fedora/RHEL), elsewhere enable
+`sudo apt install php-sqlite3` (Debian/Ubuntu), `sudo dnf install php-pdo` (Fedora/RHEL), elsewhere enable
 `extension=pdo_sqlite` in `php.ini`. `bin/ai-suggest check` reports a missing extension. `contexico:doctor` does not
 check it — the module is a separate application and the core does not know its requirements.
 

@@ -37,6 +37,7 @@ Pro každý jazyk ukázkových dat je jedna sada ([Vyzkoušení s ukázkovými d
 ## Jak je vyzkoušet
 
 1. V `.env` zapněte import: `INBOX_ENABLED=true` a `INBOX_PATH=/absolutni/cesta/k/prichozim`.
+   Na serveru pak spusťte `sudo -u www-data php artisan config:cache` a `sudo -u www-data php artisan queue:restart`.
 2. Zkopírujte PDF jedné sady do adresáře příchozích: `cp examples/demo-files/*.pdf /absolutni/cesta/k/prichozim/`
    (česká) nebo `cp examples/demo-files/en/*.pdf /absolutni/cesta/k/prichozim/` (anglická).
 3. Běží-li fronta a plánovač, do minuty se soubory objeví v **Příchozí** s návrhem typu a hodnot

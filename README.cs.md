@@ -112,6 +112,7 @@ docker compose exec app php artisan contexico:install
 **Debian nebo Ubuntu** instalačním skriptem ([podrobně](docs/administrace.md#instalační-skript-pro-debian-a-ubuntu)):
 
 ```bash
+sudo apt install git
 sudo git clone https://github.com/superwebycz/contexico /var/www/contexico
 sudo bash /var/www/contexico/scripts/install.sh --url=http://dms.example.org --locale=cs
 ```

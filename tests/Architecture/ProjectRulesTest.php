@@ -49,6 +49,7 @@ use App\Http\Requests\Api\ReorderDocumentFiltersRequest;
 use App\Http\Requests\Api\ReorderDocumentGroupsRequest;
 use App\Http\Requests\Api\RoleRequest;
 use App\Http\Requests\Api\SearchRequest;
+use App\Http\Requests\Api\SetupRequest;
 use App\Http\Requests\Api\ShowDocumentTypeRequest;
 use App\Http\Requests\Api\StoreDocumentRequest;
 use App\Http\Requests\Api\StoreRelatedDocumentRequest;
@@ -396,6 +397,7 @@ class ProjectRulesTest extends TestCase
                 'POST api/inbox/{inboxItem}/retry',
                 'POST api/login',
                 'POST api/logout',
+                'POST api/setup',
                 'PUT api/departments/{department}',
                 'PUT api/classification-rules/{classificationRule}',
                 'PUT api/departments/{department}/workflow',
@@ -411,13 +413,14 @@ class ProjectRulesTest extends TestCase
     {
         $uris = collect($this->routes('', false))->map(fn (LaravelRoute $r) => $r->uri())->sort()->values()->all();
 
-        $this->assertSame(['/', 'approvals', 'audit', 'classification-rules', 'counterparties', 'counterparties/{counterpartyId}', 'dashboard', 'departments', 'document-types', 'document-types/create', 'document-types/{documentType}/edit', 'documents', 'documents/create', 'documents/{documentId}', 'documents/{documentId}/edit', 'inbox', 'inbox/import', 'inbox/import/microsoft', 'inbox/{itemId}', 'indexing', 'login', 'logout', 'modules', 'password', 'reports', 'roles', 'search', 'settings', 'system', 'users'], $uris);
+        $this->assertSame(['/', 'approvals', 'audit', 'classification-rules', 'counterparties', 'counterparties/{counterpartyId}', 'dashboard', 'departments', 'document-types', 'document-types/create', 'document-types/{documentType}/edit', 'documents', 'documents/create', 'documents/{documentId}', 'documents/{documentId}/edit', 'inbox', 'inbox/import', 'inbox/import/microsoft', 'inbox/{itemId}', 'indexing', 'login', 'logout', 'modules', 'password', 'reports', 'roles', 'search', 'settings', 'setup', 'system', 'users'], $uris);
     }
 
-    public function test_p3_only_login_and_health_are_public_api_routes(): void
+    public function test_p3_only_login_the_first_setup_and_health_are_public_api_routes(): void
     {
+        $this->assertContains('first-setup', $this->routes('api', true)['POST api/setup']->gatherMiddleware(), 'The first setup closes with the first account.');
         foreach ($this->routes('api', true) as $route) {
-            if (in_array($route->uri(), ['api/login', 'api/health'], true)) {
+            if (in_array($route->uri(), ['api/login', 'api/setup', 'api/health'], true)) {
                 continue;
             }
             $this->assertContains('auth:sanctum', $route->gatherMiddleware(), $route->uri().' must be protected');
@@ -448,7 +451,7 @@ class ProjectRulesTest extends TestCase
     public function test_authenticated_api_routes_except_session_and_currencies_are_throttled(): void
     {
         foreach ($this->routes('api', true) as $route) {
-            if (in_array($route->uri(), ['api/login', 'api/health', 'api/logout', 'api/me', 'api/currencies'], true)) {
+            if (in_array($route->uri(), ['api/login', 'api/setup', 'api/health', 'api/logout', 'api/me', 'api/currencies'], true)) {
                 continue;
             }
             if ($route->uri() === 'api/me/password') {
@@ -535,6 +538,7 @@ class ProjectRulesTest extends TestCase
         $login = $this->routes('api', true)['POST api/login'];
 
         $this->assertContains('throttle:login', $login->gatherMiddleware());
+        $this->assertContains('throttle:login', $this->routes('api', true)['POST api/setup']->gatherMiddleware());
     }
 
     public function test_p9_dashboard_is_protected_by_server_side_auth_middleware(): void
@@ -544,11 +548,12 @@ class ProjectRulesTest extends TestCase
         $this->assertContains('auth', $dashboard->gatherMiddleware(), 'Access control must be enforced on the server (P-9).');
     }
 
-    public function test_p9_only_login_logout_and_the_return_from_microsoft_are_public_web_routes(): void
+    public function test_p9_only_login_the_first_setup_logout_and_the_return_from_microsoft_are_public_web_routes(): void
     {
+        $this->assertContains('first-setup', $this->routes('', false)['GET|HEAD setup']->gatherMiddleware(), 'The first setup closes with the first account.');
         $this->assertSame(['web'], $this->routes('', false)['GET|HEAD inbox/import/microsoft']->gatherMiddleware(), 'The return from Microsoft 365 is outside auth, so an expired session shows its message instead of the sign-in page (milestone 33, T9).');
         foreach ($this->routes('', false) as $route) {
-            if (in_array($route->uri(), ['login', 'logout', '/', 'inbox/import/microsoft'], true)) {
+            if (in_array($route->uri(), ['login', 'setup', 'logout', '/', 'inbox/import/microsoft'], true)) {
                 continue;
             }
             $this->assertContains('auth', $route->gatherMiddleware(), $route->uri().' must require authentication (P-9).');
@@ -1815,6 +1820,7 @@ class ProjectRulesTest extends TestCase
 
         $requests = [
             'LoginRequest' => new LoginRequest,
+            'SetupRequest' => new SetupRequest,
             'ActiveFilterRequest' => new ActiveFilterRequest,
             'DepartmentRequest' => new DepartmentRequest,
             'DocumentTypeRequest' => new DocumentTypeRequest,
@@ -1965,7 +1971,7 @@ class ProjectRulesTest extends TestCase
         }
         sort($writing);
         $this->assertSame(['resources/views/layouts/base.blade.php'], $touching, 'Only the helpers of window.dms touch document.cookie (milestone 21).');
-        $this->assertSame(['resources/views/layouts/app.blade.php', 'resources/views/layouts/base.blade.php', 'resources/views/login.blade.php'], $writing, 'The cookie is written only after a choice in the top bar or on the sign-in page and after a sign-in, never when a page loads (milestone 21).');
+        $this->assertSame(['resources/views/layouts/app.blade.php', 'resources/views/layouts/base.blade.php', 'resources/views/login.blade.php', 'resources/views/setup.blade.php'], $writing, 'The cookie is written only after a choice in the top bar, on the sign-in page or in the first setup and after a sign-in, never when a page loads (milestone 21).');
 
         foreach ([...$this->files('app', 'php'), ...$this->files('routes', 'php'), ...$this->files('config', 'php'), base_path('bootstrap/app.php')] as $file) {
             $code = (string) file_get_contents($file);
@@ -2584,7 +2590,7 @@ class ProjectRulesTest extends TestCase
                 $this->assertStringNotContainsString('temporary_password', $code, "$name: only the creating responses return a temporary password (P-21).");
             }
 
-            if (! in_array($name, ['UserAccounts.php', 'PasswordPolicy.php', 'User.php', 'AuthController.php', 'ChangePasswordRequest.php', 'StoreUserRequest.php', 'LoginRequest.php', 'UserAdminController.php', 'ImapEngineClient.php'], true)) {
+            if (! in_array($name, ['UserAccounts.php', 'PasswordPolicy.php', 'User.php', 'AuthController.php', 'ChangePasswordRequest.php', 'StoreUserRequest.php', 'LoginRequest.php', 'SetupRequest.php', 'UserAdminController.php', 'ImapEngineClient.php'], true)) {
                 $this->assertDoesNotMatchRegularExpression('/[\'"]password[\'"]\s*=>/', $code, "$name must not set or return passwords (P-21).");
             }
         }

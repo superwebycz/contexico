@@ -100,14 +100,15 @@ mazání a retenci dokladů, oprávnění podle oddělení, MFA ani LDAP. Uživa
 
 ## Rychlý start
 
-**Docker** ([podrobně](docs/administrace.md#instalace-v-dockeru)), Contexico pak běží na `http://localhost:8080`:
+**Docker** s Compose ([balíky a podrobnosti](docs/administrace.md#instalace-v-dockeru)):
 
 ```bash
-git clone https://github.com/superwebycz/contexico contexico && cd contexico
-echo APP_LOCALE=cs > contexico.env
-docker compose up -d
-docker compose exec app php artisan contexico:install
+git clone https://github.com/superwebycz/contexico
+cd contexico
+sudo docker compose up -d
 ```
+
+Pak otevřete `http://localhost:8080`, zvolte jazyk a založte správce.
 
 **Debian nebo Ubuntu** instalačním skriptem ([podrobně](docs/administrace.md#instalační-skript-pro-debian-a-ubuntu)):
 
@@ -127,8 +128,8 @@ php artisan contexico:install     # klíč aplikace, migrace, první správce
 php artisan serve                 # pro vyzkoušení; fronta a plánovač viz docs/administrace.md
 ```
 
-Příkazy výše instalují česky. Bez `--locale=cs` u skriptu a bez `APP_LOCALE=cs` v `contexico.env` (Docker, před
-prvním `docker compose up -d`) nebo v `.env` (ručně) je nová instalace anglicky.
+V Dockeru se jazyk volí na první stránce. Skript s `--locale=cs` a ruční postup s `APP_LOCALE=cs` instalují česky, bez
+nich je nová instalace anglicky.
 
 Ukázková data na čisté instalaci: `php artisan contexico:demo-seed` (ve výchozím jazyce instance; jiný jazyk
 zvolí `--locale=cs` nebo `--locale=en`; ukázkové soubory v [`examples/demo-files`](examples/demo-files/README.cs.md)).

@@ -113,13 +113,15 @@ created in Administration.
 
 ## Quick start
 
-**Docker** ([details](docs/administration.md#installation-in-docker)); Contexico then runs at `http://localhost:8080`:
+**Docker** with Compose ([packages and details](docs/administration.md#installation-in-docker)):
 
 ```bash
-git clone https://github.com/superwebycz/contexico contexico && cd contexico
-docker compose up -d
-docker compose exec app php artisan contexico:install
+git clone https://github.com/superwebycz/contexico
+cd contexico
+sudo docker compose up -d
 ```
+
+Then open `http://localhost:8080`, choose a language and create the administrator.
 
 **Debian or Ubuntu** with the installation script ([details](docs/administration.md#installation-script-for-debian-and-ubuntu)):
 
@@ -139,8 +141,8 @@ php artisan contexico:install     # app key, migrations, first administrator
 php artisan serve                 # for a trial; queue and scheduler: see docs/administration.md
 ```
 
-A new installation is in English. For Czech, choose it before installing: `--locale=cs` for the script,
-`APP_LOCALE=cs` in `contexico.env` before the first `docker compose up -d`, or in `.env` for a manual installation.
+In Docker the language is chosen on the first page. The other two installations are in English; for Czech, use
+`--locale=cs` for the script or `APP_LOCALE=cs` in `.env` for a manual installation.
 
 Demo data on a fresh installation: `php artisan contexico:demo-seed` (in the default language of the instance;
 `--locale=en` or `--locale=cs` chooses another; demo files in [`examples/demo-files`](examples/demo-files/README.md)).

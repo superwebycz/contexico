@@ -106,6 +106,7 @@ class LocaleResolutionTest extends TestCase
 
     public function test_the_cookie_is_read_unencrypted_and_an_encrypted_value_is_ignored(): void
     {
+        User::factory()->create();
         $this->withUnencryptedCookie(Locales::COOKIE, 'en')->get('/login')->assertOk()->assertSee('<html lang="en"', false);
 
         $this->unencryptedCookies = [];

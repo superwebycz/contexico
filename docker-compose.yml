@@ -1,19 +1,20 @@
 # Contexico in Docker: web (nginx), app (PHP-FPM), queue workers, scheduler and MariaDB.
 #   docker compose up -d
-#   docker compose exec app php artisan contexico:install
-# Address and port: CONTEXICO_URL and CONTEXICO_PORT (environment or .env next to this file).
+# Then open http://localhost:8080 (or the address of the server with :8080) and create the administrator there.
+# The images are downloaded from GitHub; docker compose up -d --build builds them from this directory instead.
+# Another port: CONTEXICO_PORT (environment or .env next to this file); address behind a proxy: CONTEXICO_URL.
 # Other settings of .env.example: contexico.env next to this file. Details: docs/administration.md, Installation in Docker.
 name: contexico
 
 x-app: &app
-  image: contexico-app:local
+  image: ghcr.io/superwebycz/contexico:0.34.6
   init: true
   restart: unless-stopped
   env_file:
     - path: contexico.env
       required: false
   environment:
-    APP_URL: ${CONTEXICO_URL:-http://localhost:8080}
+    APP_URL: ${CONTEXICO_URL:-http://localhost:${CONTEXICO_PORT:-8080}}
   volumes:
     - config:/config
     - storage:/var/www/contexico/storage
@@ -65,6 +66,11 @@ services:
       context: .
       target: app
     command: php-fpm
+    healthcheck:
+      test: ["CMD", "bash", "-c", ": </dev/tcp/127.0.0.1/9000"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
     depends_on: *ready
 
   queue:
@@ -88,12 +94,13 @@ services:
     build:
       context: .
       target: web
-    image: contexico-web:local
+    image: ghcr.io/superwebycz/contexico-web:0.34.6
     restart: unless-stopped
     ports:
       - "${CONTEXICO_PORT:-8080}:80"
     depends_on:
-      - app
+      app:
+        condition: service_healthy
 
 volumes:
   config:

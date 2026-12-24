@@ -20,6 +20,36 @@ class ReleaseReadinessTest extends TestCase
         $this->assertStringContainsString('self-test: PASS', $process->getOutput());
     }
 
+    public function test_the_release_check_never_writes_to_the_repository_whose_hook_runs_it(): void
+    {
+        $repository = sys_get_temp_dir().'/contexico-hook-'.uniqid();
+        $process = new Process(['bash', base_path('scripts/release-check.sh'), '--self-test'], null, ['GIT_DIR' => $repository, 'GIT_INDEX_FILE' => $repository.'-index']);
+        $process->setTimeout(120)->run();
+
+        $this->assertStringContainsString('self-test: PASS', $process->getOutput(), $process->getErrorOutput());
+        $this->assertFileDoesNotExist($repository);
+        $this->assertFileDoesNotExist($repository.'-index');
+    }
+
+    public function test_docker_downloads_the_images_of_the_released_version(): void
+    {
+        $compose = (string) file_get_contents(base_path('docker-compose.yml'));
+        $workflow = (string) file_get_contents(base_path('.github/workflows/docker.yml'));
+        $version = (string) config('contexico.version');
+
+        preg_match_all('#^\s*image: (ghcr\.io/\S+)$#m', $compose, $images);
+        $this->assertSame(["ghcr.io/superwebycz/contexico:$version", "ghcr.io/superwebycz/contexico-web:$version"], $images[1], 'The version in config/contexico.php and docker-compose.yml changes together (docs/releasing.md).');
+        $this->assertStringContainsString('IMAGES: ghcr.io/superwebycz/contexico ghcr.io/superwebycz/contexico-web', $workflow);
+        $this->assertDoesNotMatchRegularExpression('/pull_request/', $workflow, 'Foreign code never runs with the right to publish images.');
+        preg_match_all('/uses: (\S+)/', $workflow, $actions);
+        foreach ($actions[1] as $action) {
+            $this->assertMatchesRegularExpression('/@[0-9a-f]{40}$/', $action, 'Actions are pinned to a commit.');
+        }
+        foreach (['LICENSE', 'THIRD-PARTY-LICENSES.md'] as $file) {
+            $this->assertStringContainsString("!$file", (string) file_get_contents(base_path('.dockerignore')), 'The published images carry the licences.');
+        }
+    }
+
     public function test_ignored_local_files_are_not_versioned(): void
     {
         $process = new Process(['git', 'ls-files'], base_path());

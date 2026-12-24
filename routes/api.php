@@ -38,6 +38,7 @@ use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\SettingsController;
+use App\Http\Controllers\Api\SetupController;
 use App\Http\Controllers\Api\StartupServiceController;
 use App\Http\Controllers\Api\StuckApprovalController;
 use App\Http\Controllers\Api\SystemStatusController;
@@ -63,6 +64,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/health', HealthController::class)->withoutMiddleware(SetRequestLocale::class);
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+Route::post('/setup', [SetupController::class, 'store'])->middleware(['throttle:login', 'first-setup']);
 
 Route::middleware(['auth:sanctum', 'account'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);

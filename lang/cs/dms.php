@@ -35,6 +35,18 @@ return [
         'deactivated' => 'Účet je deaktivován. Obraťte se na správce.',
         'password_change_required' => 'Nejdřív si změňte dočasné heslo.',
     ],
+    'setup' => [
+        'title' => 'První nastavení',
+        'intro' => 'Vítejte. Zvolte jazyk a založte účet správce. Potom už se tato stránka neukáže.',
+        'language_hint' => 'Vybraný jazyk uvidí i ostatní uživatelé. Každý si ho může změnit.',
+        'name' => 'Vaše jméno',
+        'name_attribute' => 'jméno',
+        'email_hint' => 'E-mailem se budete přihlašovat.',
+        'password_again' => 'Heslo znovu',
+        'submit' => 'Dokončit nastavení',
+        'done' => 'Contexico už má správce. Přihlaste se.',
+        'browser_only' => 'První nastavení jde dokončit jen v prohlížeči na stránce tohoto Contexica.',
+    ],
     'nav' => [
         'dashboard' => 'Dashboard',
         'documents' => 'Dokumenty',
@@ -1658,6 +1670,7 @@ return [
     'demo' => [
         'already' => 'Ukázková data už jsou v databázi; nic se nemění.',
         'refused' => [
+            'no_administrator' => 'Nejdřív založte správce: otevřete Contexico v prohlížeči, nebo spusťte php artisan contexico:install.',
             'documents' => 'Databáze už obsahuje doklady — ukázková data se do skutečných dat nepřidávají.',
             'document_types' => 'Databáze už obsahuje typy dokumentů — ukázková data se do skutečných dat nepřidávají.',
             'users' => 'Databáze obsahuje další uživatele kromě prvního správce — ukázková data se do skutečných dat nepřidávají.',

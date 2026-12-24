@@ -12,6 +12,11 @@ class PageController extends Controller
         return view('login');
     }
 
+    public function setup(): View
+    {
+        return view('setup');
+    }
+
     public function logout(): View
     {
         return view('logout');

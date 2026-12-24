@@ -209,7 +209,7 @@ class DefaultLocaleSettingTest extends TestCase
         foreach ($pages as $label => $page) {
             DB::flushQueryLog();
             $page();
-            $this->assertSame([], self::queriesOtherThanTheme(), "$label: pages get data through the API only (P-1).");
+            $this->assertSame(str_starts_with($label, 'guest') ? ['select exists(select * from `users`) as `exists`'] : [], array_column(self::queriesOtherThanTheme(), 'query'), "$label: pages get data through the API only (P-1); the sign-in page only asks whether anybody has an account.");
             $this->assertSame(1, self::themeQueryCount(), "$label: one query for the theme and the default language.");
         }
     }

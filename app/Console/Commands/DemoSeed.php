@@ -31,7 +31,9 @@ class DemoSeed extends Command
         $refusal = $demo->refusal();
         if ($refusal !== null) {
             $this->error(__('dms.demo.refused.'.$refusal));
-            $this->line(__('dms.demo.how'));
+            if ($refusal !== 'no_administrator') {
+                $this->line(__('dms.demo.how'));
+            }
 
             return self::FAILURE;
         }

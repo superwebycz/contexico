@@ -4,12 +4,22 @@
 
 ## [Nevydáno]
 
+### Přidáno
+- **Hotové obrazy pro Docker:** `docker compose up -d` stáhne Contexico z GitHubu (amd64 a arm64), místo aby ho
+  sestavoval na vašem počítači.
+- **První nastavení v prohlížeči:** nová instalace otevře stránku, kde zvolíte jazyk a založíte správce.
+  `contexico:install` v terminálu funguje dál.
+
 ### Změněno
-- **Kontrola instalace v obou jazycích:** `composer install-check` nainstaluje Contexico dvakrát, anglicky s jazykem
-  z `.env.example` a česky, a zkontroluje jazyk stránek, systémové role a ukázková data.
-  `bash scripts/install-check.sh --locale=en` (nebo `cs`) spustí jen jeden jazyk.
+- **Libovolná adresa:** přihlásit se jde na každé adrese, která vede na server, například z jiného počítače v síti, bez
+  předchozího nastavení `APP_URL`. Adresy omezí `SANCTUM_STATEFUL_DOMAINS`.
+- **Kontrola instalace v obou jazycích:** `composer install-check` nainstaluje Contexico anglicky s jazykem
+  z `.env.example`, česky a s prvním nastavením v prohlížeči a zkontroluje jazyk stránek, systémové role a ukázková
+  data. `bash scripts/install-check.sh --locale=en` (nebo `--locale=cs`, `--browser`) spustí jen jednu z nich.
 
 ### Opraveno
+- **Ukázková data bez správce:** `contexico:demo-seed` se zastaví a požádá, abyste nejdřív založili správce. Dřív
+  ukázkoví uživatelé obsadili místo prvního účtu a instanci neměl kdo spravovat.
 - **Instalace v příručce správce:** příkaz s balíčky funguje na Ubuntu 24.04 i Debianu 13 a nainstaluje i git,
   Composer, unzip, nginx a ImageMagick; adresář pro kód se zakládá se `sudo`; ruční postup obsahuje webový server
   a oprávnění; s ukázkovou konfigurací se nginx spustí i bez certifikátu a HTTPS doplní certbot. Příručka také říká, pod

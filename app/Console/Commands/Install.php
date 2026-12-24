@@ -10,6 +10,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class Install extends Command
 {
@@ -76,6 +77,11 @@ class Install extends Command
             }
 
             return self::FAILURE;
+        } catch (ConflictHttpException) {
+            $this->warn(__('dms.install.users_exist'));
+            $this->nextSteps();
+
+            return self::SUCCESS;
         }
         $this->info(__('dms.install.admin_created', ['email' => $user->email]));
         $this->nextSteps();

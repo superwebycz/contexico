@@ -31,7 +31,8 @@ vývojové prostředí popisuje [`CONTRIBUTING.cs.md`](../CONTRIBUTING.cs.md), t
   Přehledu, `APP_URL` a https, restart workeru AI modulu), aktualizace na 0.34 (vyloučení AI modulu i u Příchozích,
   restart workeru AI modulu), aktualizace na 0.34.1 (opravy knihoven Symfony, Guzzle a phpdotenv), aktualizace
   na 0.34.4 (ukázková data v jazyce instance, anglické volby AI modulu, oprava `league/commonmark`), aktualizace
-  na 0.34.5 (nové instalace anglicky), selhání migrace, politika verzí
+  na 0.34.5 (nové instalace anglicky), aktualizace na 0.34.6 (hotové obrazy pro Docker, první nastavení v prohlížeči),
+  selhání migrace, politika verzí
 - [Práce v Administraci](#práce-v-administraci) — uživatelé, **role a skupiny v menu**, oddělení a workflow, typy
   dokumentů, pravidla (přednost před AI modulem, špatná hodnota z pravidla pole), příchozí (odkud je navržená
   hodnota), nastavení (Naše firma, zapamatovaná jména obchodních partnerů), vzhled, **jazyk**, audit, stav systému
@@ -67,30 +68,49 @@ Postup pro správce, který Contexico zprovozňuje poprvé. Contexico jde nainst
 
 ### Instalace v Dockeru
 
-Potřebujete Docker s Compose 2.24 nebo novějším.
+Potřebujete Docker s Compose 2.24 nebo novějším. Na Ubuntu 24.04 a Linux Mint 22:
 
 ```bash
-git clone https://github.com/superwebycz/contexico contexico && cd contexico
-docker compose up -d
-docker compose exec app php artisan contexico:install
+sudo apt install git docker.io docker-compose-v2 docker-buildx
 ```
 
-První `up` sestaví obrazy. Pak vytvoří `.env` s `APP_KEY` a hesly databáze a provede migrace. `contexico:install` se
-zeptá na prvního správce. Contexico pak běží na `http://localhost:8080`.
+Na Debianu 13:
 
-- **Adresa a port:** nastavte v souboru `.env` vedle `docker-compose.yml`, například:
+```bash
+sudo apt install git docker.io docker-cli docker-compose docker-buildx
+```
+
+U Dockeru z docker.com se balík s Compose jmenuje `docker-compose-plugin`. Potom:
+
+```bash
+git clone https://github.com/superwebycz/contexico
+cd contexico
+sudo docker compose up -d
+```
+
+První start stáhne hotové obrazy a vytvoří konfiguraci s náhodnými hesly. Až příkaz doběhne, otevřete
+`http://localhost:8080`, z jiného počítače `http://<adresa serveru>:8080`. Na první stránce zvolíte jazyk a založíte
+správce; pak jste rovnou přihlášeni.
+
+**První nastavení dokončete hned.** Dokud správce neexistuje, může ho založit každý, kdo adresu otevře. Potom se
+stránka natrvalo zavře.
+
+- **Bez prohlížeče:** `sudo docker compose exec app php artisan contexico:install` se na správce zeptá v terminálu.
+- **`sudo`** nepotřebuje uživatel ve skupině `docker`. Příkazy níže jsou psané bez něj.
+- **Port:** když je 8080 obsazený, zvolte jiný v souboru `.env` vedle `docker-compose.yml` a spusťte znovu
+  `docker compose up -d`:
 
   ```dotenv
-  CONTEXICO_URL=http://192.168.1.20:8080
-  CONTEXICO_PORT=8080
+  CONTEXICO_PORT=8090
   ```
 
-  `CONTEXICO_URL` je adresa, na které uživatelé Contexico otevírají (`APP_URL`). Rozhraní funguje jen na ní.
-  `CONTEXICO_PORT` je port na hostiteli. Změnu použije `docker compose up -d`.
+- **Adresa:** Contexico funguje na každé adrese serveru. Když má stálou adresu, nastavte ve stejném souboru
+  `CONTEXICO_URL=https://dms.example.org`: Contexico ji používá pro moduly a pro přihlášení ke
+  [schránkám Microsoft 365](#adresa-contexica-a-https).
 - **Další nastavení** z `.env.example` (adresář příchozích, moduly, limity) patří do souboru `contexico.env` vedle
   `docker-compose.yml`. Použije je `docker compose up -d`.
-- **Jazyk:** nová instalace je anglicky. Pro češtinu dejte do `contexico.env` řádek `APP_LOCALE=cs` ještě před prvním
-  `docker compose up -d`; už první start vytvoří systémové role v jazyce instalace ([Jazyk](#jazyk)).
+- **Jazyk:** volí se v prvním nastavení a stane se [výchozím jazykem](#jazyk) instance. Příkazy v terminálu jsou
+  anglicky; pro češtinu dejte do `contexico.env` řádek `APP_LOCALE=cs`.
 - **Služby:** `web` (nginx), `app` (PHP-FPM), `queue` (worker lehkých úloh), `extraction` (worker příloh), `scheduler`
   (plánovač) a `db` (MariaDB 10.11). Jednorázové služby `setup` a `migrate` běží při každém `up` před ostatními.
   [Služby při startu](#služby-při-startu) v Dockeru nezapínejte. V řádku Fronta úloh zvolte Souběžně zpracovávané
@@ -106,9 +126,13 @@ zeptá na prvního správce. Contexico pak běží na `http://localhost:8080`.
   docker compose exec -T app tar -czf - -C /var/www/contexico storage /config > contexico-soubory.tar.gz
   ```
 
-- **Ukázková data** (jen na čisté instalaci): `docker compose exec app php artisan contexico:demo-seed`.
+- **Ukázková data** (jen na čisté instalaci, po prvním nastavení): `docker compose exec app php artisan contexico:demo-seed`.
 - **Kontrola:** `docker compose exec app php artisan contexico:doctor`.
-- **Aktualizace:** po záloze `git pull` a `docker compose up -d --build`. Migrace provede služba `migrate`.
+- **Aktualizace:** po záloze `git pull` a `docker compose up -d`. Docker stáhne obrazy nové verze a migrace provede
+  služba `migrate`.
+- **Obrazy:** `ghcr.io/superwebycz/contexico` a `ghcr.io/superwebycz/contexico-web` pro amd64 a arm64, pro každé vydání
+  jedna verze. Místo toho je sestavíte z vlastní kopie kódu příkazem `docker compose up -d --build`, a to i po každém
+  `git pull`. Když obrazy nejdou stáhnout, `docker compose up -d` je také sestaví, jen to trvá déle.
 - **HTTPS:** reverzní proxy před portem `CONTEXICO_PORT`. Do `CONTEXICO_URL` dejte adresu `https://…` a do
   `contexico.env` `SESSION_SECURE_COOKIE=true` a `TRUSTED_PROXIES` s adresou, ze které proxy přichází do kontejneru
   `web`. U proxy na stejném stroji je to brána sítě Dockeru, například `172.16.0.0/12`.
@@ -212,7 +236,8 @@ balíček, službu nebo cestu s `php8.3`, použijte na Debianu 13 `php8.4`.
    jméno, e-mail a heslo **prvního správce** (heslo aspoň 10 znaků, písmena i číslice). Bez terminálu:
    `--name=… --email=… --password-file=<soubor s heslem>` — heslo se nikdy nezadává na příkazové řádce.
    Výchozí instalace **neobsahuje žádné předdefinované přihlašovací údaje**. Opakované spuštění je bezpečné:
-   když už v databázi jsou uživatelé, správce se nevytváří.
+   když už v databázi jsou uživatelé, správce se nevytváří. Dokud tam není žádný uživatel, nabídne Contexico místo
+   přihlášení [první nastavení v prohlížeči](#první-přihlášení).
 
 5. **Webový server a oprávnění:** nastavte [webový server](#webový-server-nginx-a-php-fpm) a
    [oprávnění adresářů](#oprávnění-adresářů). Od tohoto kroku spouštějte `php artisan` pod uživatelem webového serveru:
@@ -238,6 +263,11 @@ balíček, službu nebo cestu s `php8.3`, použijte na Debianu 13 `php8.4`.
 Otevřete `APP_URL`, přihlaste se e-mailem a heslem správce z kroku 4 a pokračujte v Administraci v tomto pořadí:
 oddělení a jejich workflow schvalování, typy dokumentů, skupiny v menu, role, uživatelé (viz
 [Práce v Administraci](#práce-v-administraci)).
+
+**První nastavení v prohlížeči:** dokud nikdo nemá účet (nová instalace v Dockeru), otevře Contexico místo přihlášení
+stránku První nastavení. Zeptá se na jazyk a na jméno, e-mail a heslo prvního správce a rovnou ho přihlásí. Jazyk se
+stane [výchozím jazykem](#jazyk) instance a systémové role v něm dostanou názvy. Jakmile existuje první účet, i
+deaktivovaný, vede stránka jen na přihlášení. Audit zapíše nový účet a jazyk s IP adresou.
 
 ### Vyzkoušení s ukázkovými daty
 
@@ -320,7 +350,8 @@ php artisan config:cache && php artisan route:cache && php artisan view:cache &&
   schránku Microsoft 365 ([Adresa Contexica a https](#adresa-contexica-a-https)). `TRUSTED_PROXIES=*`
   nepoužívejte — klient by mohl podvrhnout hlavičky `X-Forwarded-*`.
 - **Cookie relace** jsou `HttpOnly` a `SameSite=Lax`; se `SESSION_SECURE_COOKIE=true` se posílají jen přes HTTPS.
-  Web musí běžet na hostu z `APP_URL` (nebo `SANCTUM_STATEFUL_DOMAINS`), jinak rozhraní nedostane cookie relace.
+  Rozhraní funguje na každé adrese, která vede na server. `SANCTUM_STATEFUL_DOMAINS` v `.env` ho omezí na vyjmenované
+  hosty.
 - **Přihlašování** je omezeno na `LOGIN_PER_MINUTE` pokusů za minutu na e-mail a IP (výchozí 5), API na
   `API_PER_MINUTE` požadavků za minutu na uživatele (výchozí 300); vytváření tokenů a hesel, ukládání nastavení
   modulů s klíči a ověřování konektorů na `USER_SECRETS_PER_MINUTE` za minutu na správce (výchozí 10).
@@ -2598,6 +2629,18 @@ Verze 0.34.5 instaluje Contexico anglicky, pokud se nezvolí jiný jazyk. Stáva
   (`APP_LOCALE=cs` v `contexico.env` před prvním startem). Viz [Jazyk](#jazyk).
 - Externí API, webhooky a moduly se nemění.
 
+### Aktualizace na 0.34.6
+
+Verze 0.34.6 přináší hotové obrazy pro Docker a první nastavení v prohlížeči. Stávající instalace se nemění.
+
+- Žádná migrace, nová proměnná v `.env` ani balík. Stačí obecný postup aktualizace s `queue:restart`.
+- **Docker:** spusťte `git pull` a `docker compose up -d`, nově bez `--build`. Obrazy se stáhnou z GitHubu;
+  konfigurace, databáze a přílohy zůstanou ve svých svazcích. Staré obrazy `contexico-app:local`
+  a `contexico-web:local` už nejsou potřeba: `docker image rm contexico-app:local contexico-web:local`.
+- **Adresy:** rozhraní nově funguje na každé adrese, která vede na server, nejen na `APP_URL`. Má-li fungovat jen na
+  některých, vyjmenujte je v `SANCTUM_STATEFUL_DOMAINS` ([Nastavení pro produkci](#nastavení-pro-produkci)).
+- Externí API, webhooky a moduly se nemění.
+
 ### Když selže migrace
 
 - Aplikaci nespouštějte proti napůl migrované databázi; chybu najdete ve výstupu příkazu a v `storage/logs`.
@@ -2989,7 +3032,8 @@ jazyka projeví jen u uživatelů bez vlastní volby a v prohlížečích bez co
   instalace. Uložená volba Čeština nebo English platí i po pozdější změně `APP_LOCALE`; Podle instalace se změně
   přizpůsobí (po změně `.env` jako vždy `php artisan config:cache`).
 - **Při instalaci určí uložené názvy systémových rolí:** `cs` = Správce a Uživatel, `en` = Administrator a User.
-  Pozdější změna `APP_LOCALE` je nepřejmenuje. Na obrazovkách se systémové role ukazují v jazyce čtenáře (níže),
+  [První nastavení v prohlížeči](#první-přihlášení) je přejmenuje do jazyka, který se v něm zvolí, a uloží ho jako
+  výchozí jazyk. Pozdější změna `APP_LOCALE` je nepřejmenuje. Na obrazovkách se systémové role ukazují v jazyce čtenáře (níže),
   uložený název je vidět v textech auditu.
 - **Příkazy na serveru** (`php artisan contexico:doctor`, `contexico:install`, `contexico:demo-seed`), fronta
   a plánovač běží vždy v `APP_LOCALE`. Výchozí jazyk z Administrace je nemění (připomíná to i poznámka v panelu).

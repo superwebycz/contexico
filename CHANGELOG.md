@@ -4,12 +4,22 @@ English · [Česky](CHANGELOG.cs.md)
 
 ## [Unreleased]
 
+### Added
+- **Ready-made Docker images:** `docker compose up -d` downloads Contexico from GitHub (amd64 and arm64) instead of
+  building it on your computer.
+- **First setup in the browser:** a new installation opens a page where you choose the language and create the
+  administrator. `contexico:install` in the terminal still works.
+
 ### Changed
-- **The installation check in both languages:** `composer install-check` installs Contexico twice, in English with the
-  language from `.env.example` and in Czech, and checks the language of the pages, the system roles and the demo data.
-  `bash scripts/install-check.sh --locale=en` (or `cs`) runs one language.
+- **Any address:** you can sign in at every address that leads to the server, for example from another computer in the
+  network, without setting `APP_URL` first. `SANCTUM_STATEFUL_DOMAINS` limits the addresses.
+- **The installation check in both languages:** `composer install-check` installs Contexico in English with the language
+  from `.env.example`, in Czech, and with the first setup in the browser, and checks the language of the pages, the system
+  roles and the demo data. `bash scripts/install-check.sh --locale=en` (or `--locale=cs`, `--browser`) runs one of them.
 
 ### Fixed
+- **Demo data without an administrator:** `contexico:demo-seed` stops and asks you to create the administrator first.
+  Before, the demo users took the place of the first account and nobody could manage the instance.
 - **Installation in the administrator manual:** the package command works on Ubuntu 24.04 and Debian 13 and also installs
   git, Composer, unzip, nginx and ImageMagick; the code directory is created with `sudo`; the manual steps include the web
   server and permissions; nginx starts with the example even without a certificate and certbot adds HTTPS. The manual also

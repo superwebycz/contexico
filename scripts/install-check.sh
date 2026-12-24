@@ -7,10 +7,11 @@
 # The database user from .env needs the right to create such databases, once, as the MariaDB administrator:
 #   GRANT ALL PRIVILEGES ON `contexico\_installcheck\_%`.* TO '<DB_USERNAME>'@'localhost';
 #
-# Two installations, one after the other: in English with the language of .env.example (what a new installation gets)
-# and in Czech (APP_LOCALE=cs). The second one runs even when the first one fails.
+# Three installations, one after the other: in English with the language of .env.example (what a new installation gets),
+# in Czech (APP_LOCALE=cs), and with the first setup in the browser, where Czech is chosen in an English installation
+# (what Docker does). The next one runs even when the previous one fails.
 #
-# Usage: composer install-check   (or bash scripts/install-check.sh [--locale=en|cs] for one language)
+# Usage: composer install-check   (or bash scripts/install-check.sh [--locale=en|cs] [--browser] for one of them)
 set -uo pipefail
 cd "$(dirname "$0")/.."
 root=$(pwd)
@@ -18,30 +19,35 @@ root=$(pwd)
 env_value() { grep -E "^\s*$1\s*=" .env 2>/dev/null | tail -1 | cut -d= -f2- | tr -d "\"' "; }
 say() { printf '%s\n' "$*"; }
 
-locale=''
+locale='' browser=''
 for arg in "$@"; do
     case "$arg" in
         --locale=en | --locale=cs) locale=${arg#*=} ;;
-        *) say "unknown option $arg (only --locale=en or --locale=cs)"; exit 2 ;;
+        --browser) browser=1 ;;
+        *) say "unknown option $arg (only --locale=en, --locale=cs and --browser)"; exit 2 ;;
     esac
 done
+if [ -n "$browser" ]; then
+    [ "$locale" != en ] || { say 'the first setup in the browser is checked in Czech only'; exit 2; }
+    locale=cs
+fi
 if [ -z "$locale" ]; then
     failed=''
-    for each in en cs; do
-        say "=== Installation in the language $each"
-        bash "$root/scripts/install-check.sh" --locale="$each" || failed="$failed $each"
+    for each in --locale=en --locale=cs --browser; do
+        say "=== Installation $each"
+        bash "$root/scripts/install-check.sh" "$each" || failed="$failed $each"
     done
-    [ -z "$failed" ] || { say "INSTALL CHECK: FAIL (language:$failed)"; exit 1; }
-    say "INSTALL CHECK: PASS (languages en, cs)"
+    [ -z "$failed" ] || { say "INSTALL CHECK: FAIL ($failed )"; exit 1; }
+    say "INSTALL CHECK: PASS (languages en, cs; first setup in the browser)"
     exit 0
 fi
 
 # Artifacts of every run (output, server/queue/scheduler logs, Playwright report, traces, screenshots) stay in
-# storage/e2e/runs/install-check/<time>_<language>/; only the newest 10 (5 of both languages) are kept.
+# storage/e2e/runs/install-check/<time>_<language>/; only the newest 12 are kept.
 runs=storage/e2e/runs/install-check
-run_dir="$runs/$(date +%Y-%m-%d_%H%M%S)_$locale"
+run_dir="$runs/$(date +%Y-%m-%d_%H%M%S)_$locale${browser:+-browser}"
 mkdir -p "$run_dir"
-ls -1d "$runs"/*/ | sort | head -n -10 | xargs -r rm -rf
+ls -1d "$runs"/*/ | sort | head -n -12 | xargs -r rm -rf
 exec > >(tee -a "$run_dir/install-check.log") 2>&1
 say "Artifacts: $run_dir"
 
@@ -85,9 +91,9 @@ if ! err=$(db "CREATE DATABASE \`$database\` CHARACTER SET utf8mb4 COLLATE utf8m
     exit 1
 fi
 
-if [ "$locale" = en ]; then
+if [ "$locale" = en ] || [ -n "$browser" ]; then
     locale_line=$(grep -E '^APP_LOCALE=' .env.example)
-    admin_name='Installation check'
+    admin_name=$([ -n "$browser" ] && echo 'Správce kontroly' || echo 'Installation check')
 else
     locale_line="APP_LOCALE=$locale"
     admin_name='Správce kontroly'
@@ -124,9 +130,13 @@ export APP_ENV=installcheck
 say "==> IC-2 contexico:install and contexico:demo-seed"
 password="Instalace-$RANDOM-2026"
 printf '%s\n' "$password" >"$work/password"
-php artisan contexico:install --no-interaction --name="$admin_name" --email=install-check@example.test --password-file="$work/password" || { say "FAILED: contexico:install"; exit 1; }
+if [ -n "$browser" ]; then
+    php artisan key:generate --force && php artisan migrate --force || { say "FAILED: key and migrations"; exit 1; }
+else
+    php artisan contexico:install --no-interaction --name="$admin_name" --email=install-check@example.test --password-file="$work/password" || { say "FAILED: contexico:install"; exit 1; }
+fi
 grep -qE '^APP_KEY=base64:' "$envfile" || { say "FAILED: APP_KEY was not created"; exit 1; }
-php artisan contexico:demo-seed || { say "FAILED: contexico:demo-seed"; exit 1; }
+[ -n "$browser" ] || php artisan contexico:demo-seed || { say "FAILED: contexico:demo-seed"; exit 1; }
 
 say "==> IC-3 web server, queue and scheduler on $url"
 php artisan serve --host=127.0.0.1 --port="$port" >"$work/serve.log" 2>&1 & pids+=($!)
@@ -135,17 +145,26 @@ php artisan schedule:work >"$work/schedule.log" 2>&1 & pids+=($!)
 for _ in $(seq 1 60); do curl -sf -o /dev/null "$url/api/health" && break; sleep 1; done
 curl -sf -o /dev/null "$url/api/health" || { say "FAILED: the web server did not start"; tail -20 "$work/serve.log"; exit 1; }
 
+playwright() { # spec: runs one spec against the installation
+    INSTALL_CHECK_URL="$url" INSTALL_CHECK_NAME="$admin_name" INSTALL_CHECK_EMAIL=install-check@example.test INSTALL_CHECK_PASSWORD="$password" INSTALL_CHECK_INBOX="$work/inbox" INSTALL_CHECK_LOCALE="$locale" \
+        INSTALL_CHECK_OUTPUT_DIR="$run_dir/results-$1" INSTALL_CHECK_JSON_REPORT="$run_dir/report-$1.json" \
+        PLAYWRIGHT_BROWSERS_PATH=0 npx playwright test -c playwright.installcheck.config.ts "$1.spec.ts"
+}
+if [ -n "$browser" ]; then
+    say "==> IC-3b first setup in the browser, then contexico:demo-seed"
+    playwright setup || { say "FAILED: first setup"; tail -n 25 "$work/serve.log"; say "INSTALL CHECK (browser): FAIL"; exit 1; }
+    php artisan contexico:demo-seed || { say "FAILED: contexico:demo-seed"; exit 1; }
+fi
+
 say "==> IC-4 Playwright smoke test"
-INSTALL_CHECK_URL="$url" INSTALL_CHECK_EMAIL=install-check@example.test INSTALL_CHECK_PASSWORD="$password" INSTALL_CHECK_INBOX="$work/inbox" INSTALL_CHECK_LOCALE="$locale" \
-    INSTALL_CHECK_OUTPUT_DIR="$run_dir/results" INSTALL_CHECK_JSON_REPORT="$run_dir/report.json" \
-    PLAYWRIGHT_BROWSERS_PATH=0 npx playwright test -c playwright.installcheck.config.ts
+playwright smoke
 code=$?
 if [ "$code" -ne 0 ]; then
     say "FAILED: smoke test (logs: serve, queue, scheduler follow)"
     for log in serve queue schedule; do say "--- $log"; tail -n 25 "$work/$log.log"; done
     say "--- inbox directory"; ls -la "$work/inbox"
     say "--- incoming items"; php artisan tinker --execute 'echo json_encode(DB::table("inbox_items")->get(["original_name", "status", "error_code"]));'
-    say "INSTALL CHECK ($locale): FAIL"
+    say "INSTALL CHECK ($locale${browser:+, browser}): FAIL"
     exit 1
 fi
-say "INSTALL CHECK ($locale): PASS"
+say "INSTALL CHECK ($locale${browser:+, browser}): PASS"

@@ -41,6 +41,7 @@ class LocalizationTest extends TestCase
     #[DataProvider('locales')]
     public function test_login_page_texts_follow_the_locale(string $locale, string $other): void
     {
+        User::factory()->create();
         app()->setLocale($locale);
         $page = $this->get('/login')->assertOk();
 

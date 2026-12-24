@@ -35,6 +35,18 @@ return [
         'deactivated' => 'The account is deactivated. Contact the administrator.',
         'password_change_required' => 'Change your temporary password first.',
     ],
+    'setup' => [
+        'title' => 'First setup',
+        'intro' => 'Welcome. Choose a language and create the administrator account. This page will not appear again afterwards.',
+        'language_hint' => 'Other users will see the chosen language too. Everyone can change it.',
+        'name' => 'Your name',
+        'name_attribute' => 'name',
+        'email_hint' => 'You will sign in with this e-mail.',
+        'password_again' => 'Password again',
+        'submit' => 'Finish setup',
+        'done' => 'Contexico already has an administrator. Please sign in.',
+        'browser_only' => 'The first setup can only be finished in a browser on the page of this Contexico.',
+    ],
     'nav' => [
         'dashboard' => 'Dashboard',
         'documents' => 'Documents',
@@ -1658,6 +1670,7 @@ return [
     'demo' => [
         'already' => 'The demo data is already in the database; nothing changes.',
         'refused' => [
+            'no_administrator' => 'Create the administrator first: open Contexico in a browser, or run php artisan contexico:install.',
             'documents' => 'The database already contains documents — demo data is never mixed with real data.',
             'document_types' => 'The database already contains document types — demo data is never mixed with real data.',
             'users' => 'The database contains users other than the first administrator — demo data is never mixed with real data.',

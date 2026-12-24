@@ -7,6 +7,7 @@ use App\Http\Middleware\AuthenticateApiClient;
 use App\Http\Middleware\EnsureAccountUsable;
 use App\Http\Middleware\EnsureCanProcessInbox;
 use App\Http\Middleware\EnsureUserIsAdmin;
+use App\Http\Middleware\FirstSetup;
 use App\Http\Middleware\RequireClientScope;
 use App\Http\Middleware\ResolveClientDocument;
 use App\Http\Middleware\SecurityHeaders;
@@ -34,7 +35,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->api(append: SetRequestLocale::class);
         $middleware->encryptCookies(except: [Locales::COOKIE]);
         $middleware->trimStrings(except: ['secret']);
-        $middleware->alias(['admin' => EnsureUserIsAdmin::class, 'account' => EnsureAccountUsable::class, 'ext.client' => AuthenticateApiClient::class, 'ext.scope' => RequireClientScope::class, 'ext.own-document' => ResolveClientDocument::class, 'inbox' => EnsureCanProcessInbox::class]);
+        $middleware->alias(['admin' => EnsureUserIsAdmin::class, 'account' => EnsureAccountUsable::class, 'ext.client' => AuthenticateApiClient::class, 'ext.scope' => RequireClientScope::class, 'ext.own-document' => ResolveClientDocument::class, 'inbox' => EnsureCanProcessInbox::class, 'first-setup' => FirstSetup::class]);
         $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: EnsureUserIsAdmin::class);
         $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: EnsureCanProcessInbox::class);
         $middleware->prependToPriorityList(before: EnsureUserIsAdmin::class, prepend: EnsureAccountUsable::class);

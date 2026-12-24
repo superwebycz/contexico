@@ -6,6 +6,12 @@ FROM composer:2 AS composer
 
 FROM php:8.3-fpm-bookworm AS app
 
+LABEL org.opencontainers.image.title="Contexico" \
+    org.opencontainers.image.description="Contexico, a document management system: application, queue workers and scheduler" \
+    org.opencontainers.image.source="https://github.com/superwebycz/contexico" \
+    org.opencontainers.image.url="https://contexico.com" \
+    org.opencontainers.image.licenses="AGPL-3.0-or-later"
+
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         poppler-utils tesseract-ocr tesseract-ocr-ces tesseract-ocr-eng imagemagick libzip-dev unzip \
@@ -36,5 +42,12 @@ CMD ["php-fpm"]
 
 FROM nginx:stable-alpine AS web
 
+LABEL org.opencontainers.image.title="Contexico web" \
+    org.opencontainers.image.description="Contexico, a document management system: web server with the public files" \
+    org.opencontainers.image.source="https://github.com/superwebycz/contexico" \
+    org.opencontainers.image.url="https://contexico.com" \
+    org.opencontainers.image.licenses="AGPL-3.0-or-later"
+
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=app /var/www/contexico/LICENSE /var/www/contexico/THIRD-PARTY-LICENSES.md /var/www/contexico/
 COPY --from=app /var/www/contexico/public /var/www/contexico/public

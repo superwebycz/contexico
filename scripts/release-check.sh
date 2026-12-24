@@ -19,6 +19,9 @@ while [ $# -gt 0 ]; do
     esac
 done
 
+# A git hook in a linked worktree exports GIT_DIR of the real repository; the canary repository must never write there.
+unset $(git rev-parse --local-env-vars)
+
 if [ "$self_test" = 1 ]; then
     # A canary repository with planted findings in the tree and only in the history; the check must report all.
     tmp=$(mktemp -d)

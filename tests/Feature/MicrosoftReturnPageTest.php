@@ -98,7 +98,8 @@ class MicrosoftReturnPageTest extends TestCase
     {
         $this->assertSame(MicrosoftSignIn::REDIRECT_PATH, route('inbox.import.microsoft', [], false));
         $this->post(self::ADDRESS)->assertStatus(405);
+        $admin = User::factory()->admin()->create();
         $this->get('/login')->assertOk()->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-        $this->actingAs(User::factory()->admin()->create(), 'web')->get('/inbox/import')->assertOk()->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+        $this->actingAs($admin, 'web')->get('/inbox/import')->assertOk()->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     }
 }

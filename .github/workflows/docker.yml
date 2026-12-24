@@ -1,0 +1,82 @@
+# Ready-made Docker images of a release (ghcr.io/superwebycz/contexico and contexico-web) for amd64 and arm64. A pushed
+# version tag builds them, installs Contexico from them (scripts/docker-check.sh) and only then publishes them. A branch
+# docker-… and a manual run build and check without publishing.
+name: Docker images
+
+on:
+  push:
+    tags: ['v*']
+    branches: ['docker-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMAGES: ghcr.io/superwebycz/contexico ghcr.io/superwebycz/contexico-web
+  BUILDX_NO_DEFAULT_ATTESTATIONS: '1'
+
+jobs:
+  build:
+    name: Build and check (${{ matrix.arch }})
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: One version in the tag, the application and docker-compose.yml
+        id: version
+        run: |
+          version=$(sed -nE "s/^ *'version' => '([^']+)',$/\1/p" config/contexico.php)
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+          for image in $IMAGES; do grep -qF "image: $image:$version" docker-compose.yml; done
+          if [ "$GITHUB_REF_TYPE" = tag ]; then [ "$GITHUB_REF_NAME" = "v$version" ]; fi
+
+      - name: Build the images, install Contexico from them and sign in
+        run: bash scripts/docker-check.sh
+
+      - name: Upload the images of this architecture
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for image in $IMAGES; do
+            docker tag "$image:$VERSION" "$image:$VERSION-$ARCH"
+            docker push "$image:$VERSION-$ARCH"
+          done
+
+  publish:
+    name: Publish the version
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      packages: write
+    steps:
+      - name: Join both architectures under the version and latest
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for image in $IMAGES; do
+            docker buildx imagetools create -t "$image:$VERSION" -t "$image:latest" "$image:$VERSION-amd64" "$image:$VERSION-arm64"
+          done

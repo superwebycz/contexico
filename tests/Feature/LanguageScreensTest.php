@@ -130,10 +130,10 @@ class LanguageScreensTest extends TestCase
 
     public function test_the_switcher_is_on_every_signed_in_page_also_with_a_temporary_password(): void
     {
+        $admin = $this->userWith(null, true);
         $login = (string) $this->get('/login')->assertOk()->getContent();
         $this->assertStringNotContainsString('id="locale-button"', $login, 'The sign-in page has its own links.');
 
-        $admin = $this->userWith(null, true);
         foreach (['/dashboard', '/documents', '/documents/create', '/settings', '/password'] as $uri) {
             $this->assertStringContainsString('id="locale-button"', $this->page($admin, $uri), $uri);
         }
@@ -223,6 +223,7 @@ class LanguageScreensTest extends TestCase
 
     public function test_the_cookie_helper_writes_only_a_supported_code_with_the_agreed_properties(): void
     {
+        User::factory()->create();
         $html = (string) $this->get('/login')->assertOk()->getContent();
         $dms = self::between($html, 'window.dms = {', "\n    };\n    document.addEventListener('alpine:init'");
 
@@ -243,6 +244,7 @@ class LanguageScreensTest extends TestCase
 
     public function test_the_sign_in_page_offers_the_other_languages_and_marks_the_current_one(): void
     {
+        User::factory()->create();
         $html = (string) $this->get('/login')->assertOk()->getContent();
 
         $this->assertStringContainsString('<button type="submit" id="login-submit" :disabled="busy">Přihlásit</button>', $html);
@@ -263,6 +265,7 @@ class LanguageScreensTest extends TestCase
 
     public function test_a_language_link_writes_only_the_cookie_and_reloads(): void
     {
+        User::factory()->create();
         $html = (string) $this->get('/login')->assertOk()->getContent();
 
         $choose = self::between($html, 'chooseLocale(code) {', 'dms.register({loginForm});');
@@ -275,6 +278,7 @@ class LanguageScreensTest extends TestCase
 
     public function test_after_a_sign_in_the_own_language_of_the_account_goes_into_the_cookie_before_the_redirect(): void
     {
+        User::factory()->create();
         $html = (string) $this->get('/login')->assertOk()->getContent();
 
         $submit = self::between($html, 'async submit() {', 'chooseLocale(code) {');

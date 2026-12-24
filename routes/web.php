@@ -14,7 +14,8 @@ use App\Http\Controllers\Web\SettingsPageController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard');
-Route::get('/login', [PageController::class, 'login'])->middleware('guest')->name('login');
+Route::get('/login', [PageController::class, 'login'])->middleware(['first-setup', 'guest'])->name('login');
+Route::get('/setup', [PageController::class, 'setup'])->middleware('first-setup')->name('setup');
 Route::get('/logout', [PageController::class, 'logout'])->name('logout');
 Route::get('/inbox/import/microsoft', [InboxPageController::class, 'microsoft'])->name('inbox.import.microsoft');
 Route::get('/dashboard', [PageController::class, 'dashboard'])->middleware(['auth', 'account'])->name('dashboard');

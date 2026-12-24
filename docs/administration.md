@@ -33,8 +33,8 @@ authors is [`modules.md`](modules.md) and releasing a new version is covered by 
   mailboxes, the card on the Dashboard, `APP_URL` and https, restarting the worker of the AI module), updating to 0.34
   (excluding the AI module in the Inbox as well, restarting the worker of the AI module), updating to 0.34.1 (fixes of
   the Symfony, Guzzle and phpdotenv libraries), updating to 0.34.4 (demo data in the language of the instance, English
-  options of the AI module, the `league/commonmark` fix), updating to 0.34.5 (new installations in English), a failed
-  migration, version policy
+  options of the AI module, the `league/commonmark` fix), updating to 0.34.5 (new installations in English), updating
+  to 0.34.6 (ready-made Docker images, first setup in the browser), a failed migration, version policy
 - [Working in Administration](#working-in-administration) — users, **roles and groups in the menu**, departments and
   workflow, document types, rules (precedence over the AI module, a wrong value from a field rule), Inbox (where
   a suggested value comes from), settings (Our company, remembered names of business partners), appearance, **language**,
@@ -74,31 +74,50 @@ ways:
 
 ### Installation in Docker
 
-You need Docker with Compose 2.24 or newer.
+You need Docker with Compose 2.24 or newer. On Ubuntu 24.04 and Linux Mint 22:
 
 ```bash
-git clone https://github.com/superwebycz/contexico contexico && cd contexico
-docker compose up -d
-docker compose exec app php artisan contexico:install
+sudo apt install git docker.io docker-compose-v2 docker-buildx
 ```
 
-The first `up` builds the images. It then creates `.env` with `APP_KEY` and the database passwords and runs the
-migrations. `contexico:install` asks for the first administrator. Contexico then runs at `http://localhost:8080`.
+On Debian 13:
 
-- **Address and port:** set them in the `.env` file next to `docker-compose.yml`, for example:
+```bash
+sudo apt install git docker.io docker-cli docker-compose docker-buildx
+```
+
+With Docker from docker.com, the package with Compose is called `docker-compose-plugin`. Then:
+
+```bash
+git clone https://github.com/superwebycz/contexico
+cd contexico
+sudo docker compose up -d
+```
+
+The first start downloads the ready-made images and creates the configuration with random passwords. When the command
+finishes, open `http://localhost:8080`, or `http://<server address>:8080` from another computer. The first page lets you
+choose the language and create the administrator; then you are signed in.
+
+**Finish the first setup right away.** Until the administrator exists, anyone who can open the address can create it.
+Afterwards the page is closed for good.
+
+- **Without a browser:** `sudo docker compose exec app php artisan contexico:install` asks for the administrator in the
+  terminal instead.
+- **`sudo`** is not needed for a user in the group `docker`. The commands below are written without it.
+- **Port:** when 8080 is taken, choose another one in the `.env` file next to `docker-compose.yml` and run
+  `docker compose up -d` again:
 
   ```dotenv
-  CONTEXICO_URL=http://192.168.1.20:8080
-  CONTEXICO_PORT=8080
+  CONTEXICO_PORT=8090
   ```
 
-  `CONTEXICO_URL` is the address at which users open Contexico (`APP_URL`). The interface works only at that address.
-  `CONTEXICO_PORT` is the port on the host. `docker compose up -d` applies the change.
+- **Address:** Contexico works at every address of the server. Set `CONTEXICO_URL=https://dms.example.org` in the same
+  file when it has a permanent address: Contexico uses it for modules and for signing in to
+  [Microsoft 365 mailboxes](#the-address-of-contexico-and-https).
 - **Other settings** from `.env.example` (inbox directory, modules, limits) belong in the file `contexico.env` next to
   `docker-compose.yml`. `docker compose up -d` applies them.
-- **Language:** a new installation is in English. For Czech, put the line `APP_LOCALE=cs` into `contexico.env` before
-  the first `docker compose up -d`; the first start already creates the system roles in the language of the installation
-  ([Language](#language)).
+- **Language:** chosen in the first setup; it becomes the [default language](#language) of the instance. Commands in the
+  terminal are in English; for Czech, put the line `APP_LOCALE=cs` into `contexico.env`.
 - **Services:** `web` (nginx), `app` (PHP-FPM), `queue` (the worker for light jobs), `extraction` (the attachment
   worker), `scheduler` (the scheduler) and `db` (MariaDB 10.11). The one-off services `setup` and `migrate` run at every
   `up` before the others. Do not switch on [Services at startup](#services-at-startup) in Docker. In the Job queue row,
@@ -115,10 +134,13 @@ migrations. `contexico:install` asks for the first administrator. Contexico then
   docker compose exec -T app tar -czf - -C /var/www/contexico storage /config > contexico-files.tar.gz
   ```
 
-- **Demo data** (only on a clean installation): `docker compose exec app php artisan contexico:demo-seed`.
+- **Demo data** (only on a clean installation, after the first setup): `docker compose exec app php artisan contexico:demo-seed`.
 - **Check:** `docker compose exec app php artisan contexico:doctor`.
-- **Updating:** after a backup, run `git pull` and `docker compose up -d --build`. The `migrate` service runs the
-  migrations.
+- **Updating:** after a backup, run `git pull` and `docker compose up -d`. Docker downloads the images of the new version
+  and the `migrate` service runs the migrations.
+- **Images:** `ghcr.io/superwebycz/contexico` and `ghcr.io/superwebycz/contexico-web` for amd64 and arm64, one version per
+  release. To build them from your own copy of the code instead, use `docker compose up -d --build`, also after every
+  `git pull`. When the images cannot be downloaded, `docker compose up -d` builds them too, which takes longer.
 - **HTTPS:** a reverse proxy in front of the port `CONTEXICO_PORT`. Put the `https://…` address into `CONTEXICO_URL`, and
   into `contexico.env` put `SESSION_SECURE_COOKIE=true` and `TRUSTED_PROXIES` with the address from which the proxy
   reaches the `web` container. For a proxy on the same machine this is the gateway of the Docker network, for example
@@ -224,7 +246,8 @@ names a package, a service or a path with `php8.3`, use `php8.4` on Debian 13.
    asks for the name, email and password of the **first administrator** (a password of at least 10 characters, with both
    letters and digits). Without a terminal: `--name=… --email=… --password-file=<password file>` — the password is never
    given on the command line. The default installation **contains no predefined credentials**. Running it again is
-   safe: when the database already contains users, no administrator is created.
+   safe: when the database already contains users, no administrator is created. While there is no user at all, Contexico
+   offers the [first setup in the browser](#first-sign-in) instead of the sign-in page.
 
 5. **The web server and permissions:** set up the [web server](#web-server-nginx-and-php-fpm) and the
    [directory permissions](#directory-permissions). From this step on, run `php artisan` as the user of the web server:
@@ -250,6 +273,12 @@ names a package, a service or a path with `php8.3`, use `php8.4` on Debian 13.
 Open `APP_URL`, sign in with the administrator's email and password from step 4 and continue in Administration in this
 order: departments and their approval workflow, document types, groups in the menu, roles, users (see
 [Working in Administration](#working-in-administration)).
+
+**First setup in the browser:** when nobody has an account yet (a new installation in Docker), Contexico opens the page
+First setup instead of the sign-in page. It asks for the language and for the name, email and password of the first
+administrator, and signs them in. The language becomes the [default language](#language) of the instance and the system
+roles get their names in it. As soon as the first account exists, even a deactivated one, the page only leads to the
+sign-in page. The audit records the new account and the language with the IP address.
 
 ### Trying it with demo data
 
@@ -338,8 +367,8 @@ php artisan config:cache && php artisan route:cache && php artisan view:cache &&
   ([The address of Contexico and https](#the-address-of-contexico-and-https)). Do not use `TRUSTED_PROXIES=*` — a client
   could forge the `X-Forwarded-*` headers.
 - **Session cookies** are `HttpOnly` and `SameSite=Lax`; with `SESSION_SECURE_COOKIE=true` they are sent only over HTTPS.
-  The site must run on the host from `APP_URL` (or `SANCTUM_STATEFUL_DOMAINS`), otherwise the interface does not get the
-  session cookie.
+  The interface works at every address that leads to the server. `SANCTUM_STATEFUL_DOMAINS` in `.env` limits it to the
+  listed hosts.
 - **Signing in** is limited to `LOGIN_PER_MINUTE` attempts per minute per email and IP (default 5), the API to
   `API_PER_MINUTE` requests per minute per user (default 300); creating tokens and passwords, saving module settings with
   keys and verifying connectors to `USER_SECRETS_PER_MINUTE` per minute per administrator (default 10).
@@ -2765,6 +2794,19 @@ language.
   (`APP_LOCALE=cs` in `contexico.env` before the first start). See [Language](#language).
 - The external API, the webhooks and the modules do not change.
 
+### Updating to 0.34.6
+
+Version 0.34.6 brings ready-made Docker images and the first setup in the browser. Existing installations do not change.
+
+- No migration, no new variable in `.env` and no new package. The general update procedure with `queue:restart` is
+  enough.
+- **Docker:** run `git pull` and `docker compose up -d`, now without `--build`. The images are downloaded from GitHub;
+  the configuration, the database and the attachments stay in their volumes. The old images `contexico-app:local` and
+  `contexico-web:local` are no longer needed: `docker image rm contexico-app:local contexico-web:local`.
+- **Addresses:** the interface now works at every address that leads to the server, not only at `APP_URL`. When it should
+  work only at some, list them in `SANCTUM_STATEFUL_DOMAINS` ([Production settings](#production-settings)).
+- The external API, the webhooks and the modules do not change.
+
 ### When a migration fails
 
 - Do not run the application against a half-migrated database; you find the error in the output of the command and in
@@ -3204,7 +3246,8 @@ language cookie.
   or when they choose As installed. A saved choice of Čeština or English also applies after a later change of
   `APP_LOCALE`; As installed follows the change (after a change of `.env`, run `php artisan config:cache` as always).
 - **At installation it determines the stored names of the system roles:** `cs` = Správce and Uživatel, `en` =
-  Administrator and User. A later change of `APP_LOCALE` does not rename them. On the screens the system roles are shown
+  Administrator and User. The [first setup in the browser](#first-sign-in) renames them to the language chosen there and
+  saves it as the default language. A later change of `APP_LOCALE` does not rename them. On the screens the system roles are shown
   in the language of the reader (below); the stored name can be seen in the texts of the audit.
 - **Commands on the server** (`php artisan contexico:doctor`, `contexico:install`, `contexico:demo-seed`), the queue and
   the scheduler always run in `APP_LOCALE`. The default language from Administration does not change them (a note in the

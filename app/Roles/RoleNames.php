@@ -70,6 +70,25 @@ final class RoleNames
         return self::isSystemUser($role) && in_array($role->name_key, $userKeys, true) && in_array(Role::key($name), $userKeys, true) ? $role->name : $name;
     }
 
+    /**
+     * Stores the names of both system roles in the given language (the first setup in the browser); a renamed Uživatel
+     * keeps its name.
+     */
+    public static function storeSystemNames(string $locale): void
+    {
+        $userKeys = self::userKeys();
+
+        foreach (Role::query()->where('is_system', true)->orderBy('id')->get() as $role) {
+            if (! $role->is_admin && ! in_array($role->name_key, $userKeys, true)) {
+                continue;
+            }
+            $name = trans($role->is_admin ? 'dms.users.roles.admin' : 'dms.users.roles.user', [], $locale);
+            if (is_string($name)) {
+                $role->forceFill(['name' => $name, 'name_key' => Role::key($name)])->save();
+            }
+        }
+    }
+
     private static function isSystemUser(Role $role): bool
     {
         return $role->is_system && ! $role->is_admin;

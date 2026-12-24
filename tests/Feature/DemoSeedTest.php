@@ -192,6 +192,19 @@ class DemoSeedTest extends TestCase
 
     }
 
+    public function test_without_an_administrator_the_demo_is_refused_and_the_first_setup_stays_open(): void
+    {
+        $this->admin->delete();
+
+        [$code, $output] = $this->demoSeed();
+
+        $this->assertSame(1, $code);
+        $this->assertStringContainsString('Nejdřív založte správce', $output);
+        $this->assertStringNotContainsString('migrate:fresh', $output, 'The database is already clean.');
+        $this->assertSame([0, 0], [User::query()->count(), Department::query()->count()]);
+        $this->get('/login')->assertRedirect('/setup');
+    }
+
     public function test_the_demo_rules_suggest_the_type_and_values_of_the_demo_files(): void
     {
         $this->demoSeed();

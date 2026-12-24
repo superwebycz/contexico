@@ -90,6 +90,7 @@ class SessionAuthTest extends TestCase
 
     public function test_root_sends_guests_through_dashboard_to_login(): void
     {
+        User::factory()->create();
         $this->followingRedirects()->get('/')->assertOk()->assertSee('Přihlásit');
     }
 

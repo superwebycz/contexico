@@ -29,6 +29,7 @@ class WebPagesTest extends TestCase
 
     public function test_login_page_renders_form(): void
     {
+        User::factory()->create();
         $this->get('/login')
             ->assertOk()
             ->assertSee('type="email"', false)
@@ -40,11 +41,13 @@ class WebPagesTest extends TestCase
 
     public function test_login_page_uses_api_endpoint(): void
     {
+        User::factory()->create();
         $this->get('/login')->assertSee("dms.api + '/login'", false)->assertDontSee('sessionStorage', false)->assertSee('name="csrf-token"', false);
     }
 
     public function test_login_page_shows_error_messages_for_known_failures(): void
     {
+        User::factory()->create();
         $this->get('/login')
             ->assertSee('Nesprávný e-mail nebo heslo.')
             ->assertSee('Příliš mnoho pokusů')
@@ -114,6 +117,7 @@ class WebPagesTest extends TestCase
 
     public function test_layout_has_language_title_alpine_and_stylesheet(): void
     {
+        User::factory()->create();
         $this->get('/login')
             ->assertSee('<html lang="cs" data-theme="teal">', false)
             ->assertSee('<title>Přihlášení – '.config('app.name').'</title>', false)
@@ -129,12 +133,15 @@ class WebPagesTest extends TestCase
     public function test_pages_do_not_run_any_database_query(): void
     {
         DB::enableQueryLog();
+        $this->get('/setup')->assertOk();
+        User::factory()->create();
+        DB::flushQueryLog();
 
         foreach (['/login', '/logout'] as $uri) {
             $this->get($uri)->assertOk();
         }
 
-        $this->assertSame([], self::queriesOtherThanTheme(), 'Web layer must not access the database directly.');
+        $this->assertSame(['select exists(select * from `users`) as `exists`'], array_column(self::queriesOtherThanTheme(), 'query'), 'Web layer must not access the database directly; the sign-in page only asks whether anybody has an account (the first setup).');
         $this->assertSame(2, self::themeQueryCount(), 'The only exception: one query per page for the appearance theme and the default language (milestones 17 and 21).');
 
         $user = User::factory()->create();
@@ -147,8 +154,11 @@ class WebPagesTest extends TestCase
 
     public function test_pages_do_not_leak_secrets(): void
     {
-        foreach (['/login', '/logout'] as $uri) {
-            $content = (string) $this->get($uri)->getContent();
+        foreach (['/setup', '/login', '/logout'] as $uri) {
+            if ($uri === '/login') {
+                User::factory()->create();
+            }
+            $content = (string) $this->get($uri)->assertOk()->getContent();
             $this->assertStringNotContainsString((string) config('database.connections.mariadb.password'), $content);
             $this->assertStringNotContainsString((string) config('app.key'), $content);
         }

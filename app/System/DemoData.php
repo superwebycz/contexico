@@ -146,7 +146,8 @@ class DemoData
     }
 
     /**
-     * Why the database is not suitable, or null when it is (empty, or only the first administrator).
+     * Why the database is not suitable, or null when it is (only the first administrator). Without the administrator
+     * the demo users would close the first setup and nobody could administer the instance.
      */
     public function refusal(): ?string
     {
@@ -155,7 +156,8 @@ class DemoData
         return match (true) {
             Document::query()->exists() => 'documents',
             DocumentType::query()->exists() => 'document_types',
-            $users->count() > 1 || ($users->count() === 1 && $users->first()?->isAdmin() !== true) => 'users',
+            $users->isEmpty() => 'no_administrator',
+            $users->count() > 1 || $users->first()->isAdmin() !== true => 'users',
             default => null,
         };
     }

@@ -15,6 +15,7 @@ h2,h3,h4{color:var(--color-heading);font-weight:600}
 .box button:hover:not(:disabled){background:var(--color-login-button-hover)}
 .login-stack{width:100%;max-width:380px}
 .login-languages{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem 1rem;margin-top:1rem;font-size:.9rem;color:var(--color-text-muted)}
+.setup-languages{margin:0 0 1rem}
 .login-language-current{font-weight:600;color:var(--color-text)}
 button.login-language{padding:.3rem .6rem;background:transparent;color:var(--color-link);font-size:.9rem;text-decoration:underline;border-radius:var(--radius-m)}
 button.login-language:hover:not(:disabled){background:var(--color-primary-soft)}

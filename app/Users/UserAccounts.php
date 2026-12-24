@@ -11,6 +11,8 @@ use App\Models\ClassificationRule;
 use App\Models\InboxItem;
 use App\Models\Role;
 use App\Models\User;
+use App\Roles\RoleNames;
+use App\Settings\AppSettings;
 use App\Settings\Locales;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
@@ -27,7 +29,15 @@ use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
  */
 class UserAccounts
 {
-    public function __construct(private readonly AuditLog $audit) {}
+    public function __construct(private readonly AuditLog $audit, private readonly AppSettings $settings) {}
+
+    /**
+     * A fresh installation: nobody has an account yet, so the first administrator may still be created.
+     */
+    public function noneExist(): bool
+    {
+        return ! User::query()->exists();
+    }
 
     /**
      * @param  array{name: string, email: string, role_id: int, password?: string|null}  $data
@@ -195,12 +205,15 @@ class UserAccounts
      * Own password change: every other token and session of the user stops working, the current one stays.
      */
     /**
-     * The first administrator of a fresh installation (contexico:install): same rules as the user administration,
-     * no temporary password (the installer chose it), audited as a system action.
+     * The first administrator of a fresh installation (contexico:install, or the page /setup in the browser): same
+     * rules as the user administration, no temporary password (the installer chose it), audited as a system action.
+     * The browser also chooses the language: the system roles get their names in it and it becomes the default language
+     * of the instance. The row of the role Správce is locked first, so two simultaneous attempts never both succeed.
      *
      * @throws ValidationException
+     * @throws ConflictHttpException when somebody already has an account
      */
-    public function createFirstAdministrator(string $name, string $email, string $password): User
+    public function createFirstAdministrator(string $name, string $email, string $password, ?Request $request = null, ?string $locale = null): User
     {
         $data = Validator::make(['name' => trim($name), 'email' => trim($email), 'password' => $password], [
             'name' => ['required', 'string', 'max:255'],
@@ -208,11 +221,22 @@ class UserAccounts
             'password' => ['required', 'string', PasswordPolicy::rule()],
         ])->validate();
 
-        return DB::transaction(function () use ($data) {
+        return DB::transaction(function () use ($data, $request, $locale) {
+            Role::query()->whereKey(Role::administrator()->id)->lockForUpdate()->firstOrFail();
+            if (User::query()->lockForUpdate()->exists()) {
+                throw new ConflictHttpException(__('dms.setup.done'));
+            }
+            if ($locale !== null) {
+                RoleNames::storeSystemNames($locale);
+            }
+
             $user = new User;
             $role = Role::administrator();
             $user->forceFill([...$data, 'role_id' => $role->id, 'active' => true, 'must_change_password' => false, 'password_changed_at' => Carbon::now()])->save();
-            $this->audit->recordUser(null, AuditEventType::UserCreated, $user->id, ['role' => $role->name, 'generated_password' => false, 'via' => 'install']);
+            $this->audit->recordUser($request, AuditEventType::UserCreated, $user->id, ['role' => $role->name, 'generated_password' => false, 'via' => $request === null ? 'install' : 'setup']);
+            if ($request !== null && $locale !== null) {
+                $this->settings->set($request, $user, AppSettings::DEFAULT_LOCALE, $locale);
+            }
 
             return $user;
         });

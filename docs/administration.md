@@ -2796,7 +2796,7 @@ language.
 
 ### Updating to 0.34.6
 
-Version 0.34.6 brings ready-made Docker images and the first setup in the browser. Existing installations do not change.
+Version 0.34.6 brings ready-made Docker images and the first setup in the browser. Your data and settings do not change.
 
 - No migration, no new variable in `.env` and no new package. The general update procedure with `queue:restart` is
   enough.
@@ -2805,6 +2805,8 @@ Version 0.34.6 brings ready-made Docker images and the first setup in the browse
   `contexico-web:local` are no longer needed: `docker image rm contexico-app:local contexico-web:local`.
 - **Addresses:** the interface now works at every address that leads to the server, not only at `APP_URL`. When it should
   work only at some, list them in `SANCTUM_STATEFUL_DOMAINS` ([Production settings](#production-settings)).
+- **Prefilled currency:** when the default language of the instance is English, a new amount starts with EUR instead of
+  CZK. Saved documents do not change.
 - The external API, the webhooks and the modules do not change.
 
 ### When a migration fails
@@ -3237,6 +3239,9 @@ language cookie.
 **The default language of the instance** applies to:
 
 - users without their own choice and without the cookie, and the sign-in page in a new browser;
+- the currency prefilled with amounts in the document form, in the Inbox and in bulk changes: CZK for Czech, EUR for
+  English. Another currency is chosen with the amount; saved documents do not change. The filter of the Documents list
+  uses it only until someone filters by a currency in that browser;
 - the separators in the CSV files of reports ([CSV export](#csv-export));
 - the responses of the external API to modules ([Module texts in English](#module-texts-in-english)).
 
@@ -3292,7 +3297,8 @@ comma between thousands and a decimal point (`12,345.5`). Dates and amounts in t
 - **Writing numbers and amounts** in the document form and in the Inbox: in English a decimal point, and a comma only as
   a thousands separator after every three digits (`1,250.50`). The form refuses the notation `1,25` as a field error; it
   never takes it as 125. Czech is unchanged (decimal comma). The placeholder in the field shows a sample (`1 250,50` /
-  `1,250.50`). The default currency of a new amount is CZK in both languages.
+  `1,250.50`). The currency prefilled with a new amount follows the [default language of the instance](#language), not
+  the language of the user: CZK for Czech, EUR for English.
 - **The calendar at date fields** is the calendar of the browser. Its language and the order of day and month follow the
   settings of the browser or the system, not the language of Contexico.
 
@@ -3706,7 +3712,8 @@ Department, Status, Linking and Author. The panel offers:
   - **number** — from–to, written as in the document form (Czech “1 000,50”, English “1,000.50”);
   - **amount** — currency and from–to. For a range the currency is required, and amounts in another currency are not
     converted; when the user fills in from or to, the currency is preselected (the last one used in this browser,
-    otherwise the first active currency). A currency chosen on its own is a filter too (“only in EUR”);
+    otherwise the currency of the default language of the instance). A currency chosen on its own is a filter too
+    (“only in EUR”);
   - **select from list** — the options of the current version; “Any” = no filter;
   - **text** — **contains words** (each word must be the beginning of a word in the field, case and diacritics do not
     matter, and endings are treated as in Search: the inflected “Netkraje” finds “Netkraj Studio”; words are split at

@@ -358,6 +358,7 @@ test.describe.serial('Jazyk rozhraní', () => {
         const documentName = uid('Faktura čísel');
         const restoreAuthor = await useLocale(authorPage, 'en');
         await fillDocument(authorPage, typeName, department, documentName, { amount: '1,250.50', pieces: '12,000', due_date: '2026-10-17' });
+        await authorPage.locator('#meta-amount + select').selectOption('CZK');
         await expect(authorPage.locator('#meta-amount')).toHaveAttribute('placeholder', '1,250.50');
         await authorPage.getByRole('button', { name: 'Save', exact: true }).click();
         await authorPage.waitForURL(/\/documents\/\d+$/);

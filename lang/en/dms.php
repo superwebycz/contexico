@@ -2521,7 +2521,7 @@ return [
         ],
         'locale' => [
             'title' => 'Default language',
-            'intro' => 'Applies to users who have not chosen a language in the top bar or on the sign-in page, to the sign-in page in a new browser, to the separators in CSV files of reports and to the responses sent to modules.',
+            'intro' => 'Applies to users who have not chosen a language in the top bar or on the sign-in page, to the sign-in page in a new browser, to the prefilled currency of amounts (Czech CZK, English EUR), to the separators in CSV files of reports and to the responses sent to modules.',
             'install' => 'As installed (:name)',
             'save' => 'Save default language',
             'saved' => 'The default language was saved. It applies the next time a page is loaded.',
@@ -2533,7 +2533,7 @@ return [
         'menu' => 'Language',
         'current' => 'Language: :name',
         'save_failed' => 'The language could not be changed. Please try again.',
-        'format' => ['decimal' => '.', 'thousands' => ',', 'date' => 'n/j/Y', 'csv_separator' => ','],
+        'format' => ['decimal' => '.', 'thousands' => ',', 'date' => 'n/j/Y', 'csv_separator' => ',', 'currency' => 'EUR'],
     ],
     'validation' => [
         'options_required' => 'A select field needs at least one option.',

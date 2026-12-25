@@ -2521,7 +2521,7 @@ return [
         ],
         'locale' => [
             'title' => 'Výchozí jazyk',
-            'intro' => 'Platí pro uživatele, kteří si jazyk nevybrali v horní liště ani na přihlašovací stránce, pro přihlašovací stránku v novém prohlížeči, pro oddělovače v CSV reportů a pro odpovědi modulům.',
+            'intro' => 'Platí pro uživatele, kteří si jazyk nevybrali v horní liště ani na přihlašovací stránce, pro přihlašovací stránku v novém prohlížeči, pro předvyplněnou měnu částek (čeština CZK, angličtina EUR), pro oddělovače v CSV reportů a pro odpovědi modulům.',
             'install' => 'Podle instalace (:name)',
             'save' => 'Uložit výchozí jazyk',
             'saved' => 'Výchozí jazyk byl uložen. Projeví se při dalším načtení stránky.',
@@ -2533,7 +2533,7 @@ return [
         'menu' => 'Jazyk',
         'current' => 'Jazyk: :name',
         'save_failed' => 'Jazyk se nepodařilo změnit. Zkuste to prosím znovu.',
-        'format' => ['decimal' => ',', 'thousands' => ' ', 'date' => 'j. n. Y', 'csv_separator' => ';'],
+        'format' => ['decimal' => ',', 'thousands' => ' ', 'date' => 'j. n. Y', 'csv_separator' => ';', 'currency' => 'CZK'],
     ],
     'validation' => [
         'options_required' => 'Pole typu výběr musí mít alespoň jednu možnost.',

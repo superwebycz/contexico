@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Currency;
 use App\Models\User;
+use App\Settings\Locales;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -17,6 +18,8 @@ class CurrencyApiTest extends TestCase
     use RefreshDatabase, SeparatesThemeQuery;
 
     private const CODES = ['CZK', 'EUR', 'USD', 'GBP', 'JPY', 'CNY', 'AUD', 'CAD', 'CHF', 'HKD', 'SGD', 'SEK', 'KRW', 'NOK', 'NZD', 'INR', 'MXN', 'TWD', 'ZAR', 'BRL', 'DKK'];
+
+    private const EURO_FIRST = ['EUR', 'CZK', 'USD', 'GBP', 'JPY', 'CNY', 'AUD', 'CAD', 'CHF', 'HKD', 'SGD', 'SEK', 'KRW', 'NOK', 'NZD', 'INR', 'MXN', 'TWD', 'ZAR', 'BRL', 'DKK'];
 
     public function test_catalog_exists_after_migrations_without_seeding(): void
     {
@@ -93,7 +96,8 @@ class CurrencyApiTest extends TestCase
         /** @var list<array{code: string, name: string, symbol: string}> $data */
         $data = $this->actingAs(User::factory()->create())->getJson('/api/currencies')->json('data');
 
-        $this->assertSame(['code' => 'CZK', 'name' => 'Czech koruna', 'symbol' => 'CZK'], $data[0]);
+        $this->assertSame(['code' => 'EUR', 'name' => 'Euro', 'symbol' => 'EUR'], $data[0]);
+        $this->assertSame(['code' => 'CZK', 'name' => 'Czech koruna', 'symbol' => 'CZK'], $data[1]);
         $this->assertSame('USD', $data[2]['code']);
         $this->assertSame('US dollar', $data[2]['name']);
     }
@@ -108,15 +112,46 @@ class CurrencyApiTest extends TestCase
         $this->assertSame(['CZK'], $data->filter(fn (array $c) => $c['symbol'] !== $c['code'])->pluck('code')->values()->all());
     }
 
-    public function test_the_code_is_stable_across_locales(): void
+    public function test_the_codes_and_their_order_do_not_depend_on_the_language_of_the_user(): void
     {
-        $user = User::factory()->create();
-        app()->setLocale('cs');
-        $cs = $this->actingAs($user)->getJson('/api/currencies')->json('data.*.code');
-        app()->setLocale('en');
-        $en = $this->actingAs($user)->getJson('/api/currencies')->json('data.*.code');
+        foreach (['cs' => 'Česká koruna', 'en' => 'Czech koruna'] as $locale => $name) {
+            $data = $this->actingAs(User::factory()->create(['locale' => $locale]))->getJson('/api/currencies')->assertOk();
 
-        $this->assertSame($cs, $en);
+            $data->assertJsonPath('data.0.name', $name);
+            $this->assertSame(self::CODES, $data->json('data.*.code'), "An account in $locale");
+        }
+    }
+
+    public function test_the_currency_of_the_installation_language_comes_first_and_the_others_keep_their_order(): void
+    {
+        config(['app.locale' => 'en']);
+
+        $this->assertSame(self::EURO_FIRST, $this->actingAs(User::factory()->create())->getJson('/api/currencies')->assertOk()->json('data.*.code'));
+        $this->assertSame(self::EURO_FIRST, $this->actingAs(User::factory()->create(['locale' => 'cs']))->getJson('/api/currencies')->assertOk()->json('data.*.code'), 'An account in Czech');
+    }
+
+    public function test_the_default_language_of_the_instance_decides_over_the_language_of_the_installation(): void
+    {
+        $admin = User::factory()->admin()->create(['locale' => 'cs']);
+
+        foreach (['en' => self::EURO_FIRST, 'cs' => self::CODES] as $locale => $codes) {
+            $this->actingAs($admin)->putJson('/api/admin/settings', ['default_locale' => $locale])->assertOk();
+            $this->assertSame($codes, $this->actingAs($admin)->getJson('/api/currencies')->assertOk()->json('data.*.code'), "The default language $locale");
+        }
+    }
+
+    public function test_an_inactive_currency_of_the_default_language_leaves_the_first_place_to_the_next_one(): void
+    {
+        Currency::query()->whereKey('CZK')->update(['active' => false]);
+
+        $this->assertSame(array_slice(self::CODES, 1), $this->actingAs(User::factory()->create())->getJson('/api/currencies')->assertOk()->json('data.*.code'));
+    }
+
+    public function test_the_default_currency_of_every_language_is_in_the_catalog(): void
+    {
+        foreach (Locales::codes() as $locale) {
+            $this->assertContains(Locales::format('currency', $locale), self::CODES, "dms.locale.format.currency of $locale");
+        }
     }
 
     public function test_inactive_currencies_are_hidden(): void
@@ -167,6 +202,13 @@ class CurrencyApiTest extends TestCase
 
         $this->assertCount(1, self::queriesOtherThanTheme());
         $this->assertSame(1, self::themeQueryCount(), 'A user without an own language and without the cookie gets the default language of the instance (milestone 21).');
+
+        $withLanguage = User::factory()->create(['locale' => 'en']);
+        DB::flushQueryLog();
+        $this->actingAs($withLanguage)->getJson('/api/currencies')->assertOk();
+
+        $this->assertCount(1, self::queriesOtherThanTheme());
+        $this->assertSame(1, self::themeQueryCount(), 'The default language of the instance puts its currency first.');
     }
 
     public function test_every_currency_has_name_and_symbol_in_every_locale(): void

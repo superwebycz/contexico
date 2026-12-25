@@ -75,8 +75,8 @@ final class Locales
     }
 
     /**
-     * A format of the language from lang (dms.locale.format.*: decimal, thousands, date, csv_separator), so a new
-     * language needs no change of the code; without a language the language of the request.
+     * A format of the language from lang (dms.locale.format.*: decimal, thousands, date, csv_separator,
+     * currency), so a new language needs no change of the code; without a language the language of the request.
      */
     public static function format(string $name, ?string $locale = null): string
     {

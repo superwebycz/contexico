@@ -2,7 +2,7 @@
 
 English · [Česky](CHANGELOG.cs.md)
 
-## [Unreleased]
+## [0.34.6] - 2026-12-25
 
 ### Added
 - **Ready-made Docker images:** `docker compose up -d` downloads Contexico from GitHub (amd64 and arm64) instead of
@@ -24,6 +24,13 @@ English · [Česky](CHANGELOG.cs.md)
   git, Composer, unzip, nginx and ImageMagick; the code directory is created with `sudo`; the manual steps include the web
   server and permissions; nginx starts with the example even without a certificate and certbot adds HTTPS. The manual also
   says as which user to run the `php artisan` commands on a server.
+- **The prefilled currency in English installations:** a new amount starts with EUR instead of CZK in the document form,
+  in the Inbox, in bulk changes and in the filter of the Documents list. The default language of the instance decides
+  (Czech CZK, English EUR), not the language of the user; Czech installations do not change.
+
+### After updating
+- No migration, no new variable in `.env` and no new package. In Docker, `git pull` and `docker compose up -d` are now
+  enough, without `--build` ([Updating to 0.34.6](docs/administration.md#updating-to-0346)).
 
 ## [0.34.5] - 2026-12-22
 

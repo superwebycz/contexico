@@ -2,7 +2,7 @@
 
 [English](CHANGELOG.md) · Česky
 
-## [Nevydáno]
+## [0.34.6] - 2026-12-25
 
 ### Přidáno
 - **Hotové obrazy pro Docker:** `docker compose up -d` stáhne Contexico z GitHubu (amd64 a arm64), místo aby ho
@@ -24,6 +24,13 @@
   Composer, unzip, nginx a ImageMagick; adresář pro kód se zakládá se `sudo`; ruční postup obsahuje webový server
   a oprávnění; s ukázkovou konfigurací se nginx spustí i bez certifikátu a HTTPS doplní certbot. Příručka také říká, pod
   kterým uživatelem na serveru spouštět příkazy `php artisan`.
+- **Předvyplněná měna v anglických instalacích:** nová částka začíná měnou EUR místo CZK ve formuláři dokladu,
+  v Příchozích, v hromadných změnách a ve filtru seznamu Dokumenty. Rozhoduje výchozí jazyk instance (čeština CZK,
+  angličtina EUR), ne jazyk uživatele; české instalace se nemění.
+
+### Po aktualizaci
+- Žádná migrace, nová proměnná v `.env` ani balík. V Dockeru stačí nově `git pull` a `docker compose up -d`, bez
+  `--build` ([Aktualizace na 0.34.6](docs/administrace.md#aktualizace-na-0346)).
 
 ## [0.34.5] - 2026-12-22
 

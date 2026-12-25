@@ -111,7 +111,7 @@ class ProjectRulesTest extends TestCase
     /**
      * The formats of a language read by Locales::format() (milestone 21).
      */
-    private const FORMATS = ['decimal', 'thousands', 'date', 'csv_separator'];
+    private const FORMATS = ['decimal', 'thousands', 'date', 'csv_separator', 'currency'];
 
     /**
      * The languages of config/contexico.php, sorted; Czech must be one of them.

@@ -2631,7 +2631,7 @@ Verze 0.34.5 instaluje Contexico anglicky, pokud se nezvolí jiný jazyk. Stáva
 
 ### Aktualizace na 0.34.6
 
-Verze 0.34.6 přináší hotové obrazy pro Docker a první nastavení v prohlížeči. Stávající instalace se nemění.
+Verze 0.34.6 přináší hotové obrazy pro Docker a první nastavení v prohlížeči. Vaše data ani nastavení se nemění.
 
 - Žádná migrace, nová proměnná v `.env` ani balík. Stačí obecný postup aktualizace s `queue:restart`.
 - **Docker:** spusťte `git pull` a `docker compose up -d`, nově bez `--build`. Obrazy se stáhnou z GitHubu;
@@ -2639,6 +2639,8 @@ Verze 0.34.6 přináší hotové obrazy pro Docker a první nastavení v prohlí
   a `contexico-web:local` už nejsou potřeba: `docker image rm contexico-app:local contexico-web:local`.
 - **Adresy:** rozhraní nově funguje na každé adrese, která vede na server, nejen na `APP_URL`. Má-li fungovat jen na
   některých, vyjmenujte je v `SANCTUM_STATEFUL_DOMAINS` ([Nastavení pro produkci](#nastavení-pro-produkci)).
+- **Předvyplněná měna:** když je výchozí jazyk instance angličtina, začíná nová částka měnou EUR místo CZK. Uložené
+  doklady se nemění.
 - Externí API, webhooky a moduly se nemění.
 
 ### Když selže migrace
@@ -3023,6 +3025,9 @@ jazyka projeví jen u uživatelů bez vlastní volby a v prohlížečích bez co
 **Výchozí jazyk instance** platí pro:
 
 - uživatele bez vlastní volby a bez cookie a pro přihlašovací stránku v novém prohlížeči;
+- měnu předvyplněnou u částek ve formuláři dokladu, v Příchozích a v hromadných změnách: čeština CZK, angličtina EUR.
+  Jiná měna se vybere u částky; uložené doklady se nemění. Filtr seznamu Dokumenty ji použije, jen dokud se v daném
+  prohlížeči podle měny nefiltrovalo;
 - oddělovače v CSV reportů ([Export CSV](#export-csv));
 - odpovědi externího API modulům ([Texty modulů v angličtině](#texty-modulů-v-angličtině)).
 
@@ -3074,8 +3079,9 @@ a desetinnou tečkou (`12,345.5`). Stejný formát mají data a částky v histo
 
 - **Zápis čísel a částek** ve formuláři dokladu a v Příchozích: v angličtině desetinná tečka a čárka jen jako
   oddělovač tisíců po třech číslicích (`1,250.50`). Zápis `1,25` formulář odmítne jako chybu pole, nikdy ho nevezme
-  jako 125. Česky beze změny (desetinná čárka). Zástupný text v poli ukáže vzor (`1 250,50` / `1,250.50`). Výchozí
-  měna nové částky je v obou jazycích CZK.
+  jako 125. Česky beze změny (desetinná čárka). Zástupný text v poli ukáže vzor (`1 250,50` / `1,250.50`). Měna
+  předvyplněná u nové částky se řídí [výchozím jazykem instance](#jazyk), ne jazykem uživatele: čeština CZK,
+  angličtina EUR.
 - **Kalendář u polí data** je kalendář prohlížeče. Jeho jazyk a pořadí dne a měsíce se řídí nastavením prohlížeče
   nebo systému, ne jazykem Contexica.
 
@@ -3448,8 +3454,8 @@ tlačítko **Další filtry**. Panel nabízí:
   - **datum** — stejné předvolby jako Založeno, nebo od–do;
   - **číslo** — od–do, píše se jako ve formuláři dokladu (česky „1 000,50“, anglicky „1,000.50“);
   - **částka** — měna a od–do. Měna je u rozsahu povinná a částky v jiné měně se nepřepočítávají; když uživatel
-    vyplní od nebo do, měna se předvybere (naposledy použitá v tomto prohlížeči, jinak první aktivní měna). Samotná
-    zvolená měna je také filtr („jen v EUR“);
+    vyplní od nebo do, měna se předvybere (naposledy použitá v tomto prohlížeči, jinak měna výchozího
+    jazyka instance). Samotná zvolená měna je také filtr („jen v EUR“);
   - **výběr** — volby aktuální verze; „Libovolná“ = bez filtru;
   - **text** — **obsahuje slova** (každé slovo musí být začátkem slova v poli, na velikosti písmen a diakritice
     nezáleží, koncovky se berou jako v Hledání: „Netkraje“ najde „Netkraj Studio“; slova se dělí na všem kromě písmen

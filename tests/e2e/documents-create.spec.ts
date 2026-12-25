@@ -214,3 +214,30 @@ test.describe('Založení dokladu', () => {
         await expect(asAlice.locator('#meta-contract_number')).toHaveValue('');
     });
 });
+
+test.describe('Měna podle výchozího jazyka instance', () => {
+    function setDefaultLanguage(admin: Page, locale: string | null): Promise<number> {
+        return admin.evaluate(async (value) => {
+            const dms = (window as unknown as { dms: { request: (method: string, path: string, body: unknown) => Promise<{ status: number }> } }).dms;
+            return (await dms.request('PUT', '/admin/settings', { default_locale: value })).status;
+        }, locale);
+    }
+
+    test.beforeEach(async ({ asAdmin }) => {
+        await asAdmin.goto('/dashboard');
+    });
+
+    test.afterEach(async ({ asAdmin }) => {
+        expect(await setDefaultLanguage(asAdmin, null)).toBe(200);
+    });
+
+    test('DOC-C-15 měnu předvyplní výchozí jazyk instance: angličtina EUR, čeština CZK', async ({ asAdmin, asAlice }) => {
+        for (const [locale, first, second] of [['en', 'EUR', 'CZK'], ['cs', 'CZK', 'EUR']]) {
+            expect(await setDefaultLanguage(asAdmin, locale)).toBe(200);
+            await openNewDocument(asAlice, 'Faktura');
+            const currency = asAlice.locator('#meta-amount_total + select');
+            await expect(currency).toHaveValue(first);
+            await expect(currency.locator('option').nth(1)).toHaveAttribute('value', second);
+        }
+    });
+});

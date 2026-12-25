@@ -48,7 +48,7 @@
                 const values = {};
                 r.data.data.fields.forEach(f => {
                     const stored = this.original[f.key];
-                    if (f.data_type === 'amount') values[f.key] = stored ? {value: String(stored.value), currency: stored.currency} : {value: '', currency: 'CZK'};
+                    if (f.data_type === 'amount') values[f.key] = stored ? {value: String(stored.value), currency: stored.currency} : {value: '', currency: this.currencies.length ? this.currencies[0].code : ''};
                     else values[f.key] = stored === undefined || stored === null ? '' : String(stored);
                 });
                 this.values = values;

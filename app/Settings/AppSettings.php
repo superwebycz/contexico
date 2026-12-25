@@ -80,8 +80,8 @@ class AppSettings
 
     /**
      * The appearance theme and the stored default language read by ONE query and kept in the request for the language
-     * middleware and the layout (the single exception of P-1). Kept only for the request and forgotten by set();
-     * theme(), defaultLocale() and all() read the database themselves.
+     * middleware, the layout (the single exception of P-1) and the order of the currencies. Kept only for the request
+     * and forgotten by set(); theme(), defaultLocale() and all() read the database themselves.
      *
      * @return array{theme: string, default_locale: string|null}
      *

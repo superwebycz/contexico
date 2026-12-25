@@ -46,6 +46,7 @@ class LocalesTest extends TestCase
         app()->setLocale('en');
         $this->assertSame([',', '.'], [Locales::format('csv_separator'), Locales::format('decimal')], 'Without a language the language of the request.');
         $this->assertSame([';', ',', ' ', 'j. n. Y'], [Locales::format('csv_separator', 'cs'), Locales::format('decimal', 'cs'), Locales::format('thousands', 'cs'), Locales::format('date', 'cs')]);
+        $this->assertSame(['EUR', 'CZK'], [Locales::format('currency'), Locales::format('currency', 'cs')]);
 
         $this->assertSame(['10/15/2026', '15. 10. 2026', '1/5/2027'], [Locales::date('2026-10-15'), Locales::date('2026-10-15', 'cs'), Locales::date('2027-01-05')]);
         $this->assertSame(['12,345.50 CZK', '12 345,50 CZK', '-1,250.00 EUR', '0.40'], [Locales::amount(12345.5, 'CZK'), Locales::amount(12345.5, 'CZK', 'cs'), Locales::amount(-1250, 'EUR'), Locales::amount(0.4)]);
